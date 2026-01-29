@@ -1,6 +1,6 @@
 # Tokens and Themes
 
-This design system is built on CSS variables.
+The Thales design system is built on CSS variables.
 
 ## Core tokens
 

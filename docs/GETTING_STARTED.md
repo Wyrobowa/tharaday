@@ -1,6 +1,6 @@
 # Getting Started
 
-This design system is a standalone React package built with Vite, Storybook, CSS Modules, and CSS variables.
+The Thales design system is a standalone React package built with Vite, Storybook, CSS Modules, and CSS variables.
 
 ## Prerequisites
 

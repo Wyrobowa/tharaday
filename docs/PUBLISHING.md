@@ -48,4 +48,4 @@ From a consuming app, point to the local path:
 }
 ```
 
-Rebuild the design system after changes so the consumer picks up new output.
+Rebuild the Thales design system after changes so the consumer picks up new output.
