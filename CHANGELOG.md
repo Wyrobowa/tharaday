@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### 0.0.2 (2026-01-29)
 
+### 0.0.2 (2026-01-29)
+
 ## 0.0.1 (2026-01-29)
 
 - Initial release.
