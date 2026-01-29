@@ -28,9 +28,9 @@ Push the commit + tags:
 git push --follow-tags
 ```
 
-The GitHub Actions release workflow publishes the package when it sees a `v*` tag.
+The GitHub Actions release workflow publishes the package and creates a GitHub Release when it sees a `v*` tag. CI itself does not run on tag pushes.
 
-To publish manually:
+To publish manually (skip CI):
 
 ```bash
 npm publish
