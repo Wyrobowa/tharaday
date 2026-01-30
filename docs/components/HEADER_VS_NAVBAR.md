@@ -1,4 +1,4 @@
-# Header vs NavBar
+# Header vs Navbar
 
 In the Thales design system, we provide two components for the top area of your application: `Header` and `NavBar`. While they might look similar, they serve different purposes.
 
