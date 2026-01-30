@@ -12,7 +12,7 @@ import { Text } from '../../components/Text/Text.tsx';
 import { Textarea } from '../../components/Textarea/Textarea.tsx';
 
 const meta = {
-  title: 'Examples/Layouts/Settings',
+  title: 'Layouts/Settings',
   component: SettingsLayout,
   parameters: {
     layout: 'fullscreen',

@@ -11,7 +11,7 @@ import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
 import { Text } from '../../components/Text/Text.tsx';
 
 const meta = {
-  title: 'Examples/Layouts/Dashboard',
+  title: 'Layouts/Dashboard',
   component: DashboardLayout,
   parameters: {
     layout: 'fullscreen',

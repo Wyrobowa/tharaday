@@ -7,7 +7,7 @@ import { Input } from '../../components/Input/Input.tsx';
 import { Text } from '../../components/Text/Text.tsx';
 
 const meta = {
-  title: 'Examples/Layouts/Auth',
+  title: 'Layouts/Auth',
   component: AuthLayout,
   parameters: {
     layout: 'fullscreen',

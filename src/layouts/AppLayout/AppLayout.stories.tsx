@@ -8,7 +8,7 @@ import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
 import { Text } from '../../components/Text/Text.tsx';
 
 const meta = {
-  title: 'Examples/Layouts/AppLayout',
+  title: 'Layouts/AppLayout',
   component: AppLayout,
   parameters: {
     layout: 'fullscreen',
