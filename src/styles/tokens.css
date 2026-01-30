@@ -65,6 +65,26 @@
   --orange-900: #78350f;
   --orange-950: #451a03;
 
+  /* Retro palette */
+  --retro-yellow-50: #fefce8;
+  --retro-yellow-500: #eab308;
+  --retro-yellow-600: #ca8a04;
+  --retro-orange-500: #f97316;
+  --retro-brown-500: #78350f;
+  --retro-brown-900: #451a03;
+  --retro-teal-50: #e6fffa;
+  --retro-teal-500: #14b8a6;
+  --retro-gray-50: #f7f7f5;
+  --retro-gray-100: #e3e3dc;
+  --retro-gray-200: #cfcfc5;
+  --retro-gray-300: #b9b9ae;
+  --retro-gray-400: #a3a398;
+  --retro-gray-500: #8d8d82;
+  --retro-gray-600: #717168;
+  --retro-gray-700: #56564f;
+  --retro-gray-800: #3c3c37;
+  --retro-gray-900: #21211e;
+
   /* --- TYPOGRAPHY SCALE --- */
 
   --ds-font-family-base:

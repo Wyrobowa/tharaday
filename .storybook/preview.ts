@@ -25,6 +25,7 @@ const preview: Preview = {
         items: [
           { value: 'light', title: 'Light' },
           { value: 'dark', title: 'Dark' },
+          { value: 'retro', title: 'Retro' },
         ],
       },
     },
@@ -32,14 +33,13 @@ const preview: Preview = {
 
   decorators: [
     (Story, context) => {
-      const theme = context.globals.theme as 'light' | 'dark';
-
-      // <html data-theme="dark"> ... </html>
+      const theme = context.globals.theme as 'light' | 'dark' | 'retro';
       const root = document.documentElement;
-      if (theme === 'dark') {
-        root.dataset.theme = 'dark';
-      } else {
+
+      if (theme === 'light') {
         delete root.dataset.theme;
+      } else {
+        root.dataset.theme = theme;
       }
 
       return Story();
