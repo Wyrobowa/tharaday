@@ -20,31 +20,31 @@
   --ds-ref-ring-offset: var(--ds-ref-surface-0);
 
   /* Intents (base) */
-  --ds-ref-info: var(--blue-400);
-  --ds-ref-success: var(--green-400);
-  --ds-ref-warning: var(--orange-400);
-  --ds-ref-danger: var(--red-400);
-  --ds-ref-neutral: var(--neutral-400);
+  --ds-ref-info: var(--blue-500);
+  --ds-ref-success: var(--green-500);
+  --ds-ref-warning: var(--orange-500);
+  --ds-ref-danger: var(--red-500);
+  --ds-ref-neutral: var(--neutral-500);
 
   /* Intents (states) */
-  --ds-ref-info-hover: var(--blue-300);
-  --ds-ref-info-active: var(--blue-200);
+  --ds-ref-info-hover: var(--blue-400);
+  --ds-ref-info-active: var(--blue-300);
   --ds-ref-info-subtle: var(--blue-950);
 
-  --ds-ref-success-hover: var(--green-300);
-  --ds-ref-success-active: var(--green-200);
+  --ds-ref-success-hover: var(--green-400);
+  --ds-ref-success-active: var(--green-300);
   --ds-ref-success-subtle: var(--green-950);
 
-  --ds-ref-warning-hover: var(--orange-300);
-  --ds-ref-warning-active: var(--orange-200);
+  --ds-ref-warning-hover: var(--orange-400);
+  --ds-ref-warning-active: var(--orange-300);
   --ds-ref-warning-subtle: var(--orange-950);
 
-  --ds-ref-danger-hover: var(--red-300);
-  --ds-ref-danger-active: var(--red-200);
+  --ds-ref-danger-hover: var(--red-400);
+  --ds-ref-danger-active: var(--red-300);
   --ds-ref-danger-subtle: var(--red-950);
 
-  --ds-ref-neutral-hover: var(--neutral-300);
-  --ds-ref-neutral-active: var(--neutral-200);
+  --ds-ref-neutral-hover: var(--neutral-400);
+  --ds-ref-neutral-active: var(--neutral-300);
   --ds-ref-neutral-subtle: var(--neutral-900);
 
   /* Disabled */

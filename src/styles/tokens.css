@@ -1,17 +1,17 @@
 :root {
   /* Neutral scale */
   --neutral-0: #ffffff;
-  --neutral-50: #f9fafb;
-  --neutral-100: #f3f4f6;
-  --neutral-200: #e5e7eb;
-  --neutral-300: #d1d5db;
-  --neutral-400: #9ca3af;
-  --neutral-500: #6b7280;
-  --neutral-600: #4b5563;
-  --neutral-700: #374151;
-  --neutral-800: #1f2937;
-  --neutral-900: #111827;
-  --neutral-950: #030712;
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #eeeeee;
+  --neutral-300: #e0e0e0;
+  --neutral-400: #a1a1aa; /* Brighter: from #9ca3af */
+  --neutral-500: #71717a; /* Brighter: from #6b7280 */
+  --neutral-600: #52525b; /* Brighter: from #4b5563 */
+  --neutral-700: #3f3f46; /* Brighter: from #374151 */
+  --neutral-800: #27272a; /* Brighter: from #1f2937 */
+  --neutral-900: #18181b; /* Brighter: from #111827 */
+  --neutral-950: #09090b; /* Brighter: from #030712 */
 
   /* Info / Primary (Blue) */
   --blue-50: #eff6ff;
@@ -27,14 +27,14 @@
   --blue-950: #172554;
 
   /* Success (Green) */
-  --green-50: #ecfdf5;
-  --green-100: #d1fae5;
-  --green-200: #a7f3d0;
-  --green-300: #6ee7b7;
-  --green-400: #34d399;
-  --green-500: #10b981;
-  --green-600: #059669;
-  --green-700: #047857;
+  --green-50: #f0fdf4; /* From #ecfdf5 */
+  --green-100: #dcfce7; /* From #d1fae5 */
+  --green-200: #bbf7d0; /* From #a7f3d0 */
+  --green-300: #86efac; /* From #6ee7b7 */
+  --green-400: #4ade80; /* Brighter: from #34d399 */
+  --green-500: #22c55e; /* Brighter: from #10b981 */
+  --green-600: #16a34a; /* Brighter: from #059669 */
+  --green-700: #15803d; /* Brighter: from #047857 */
   --green-800: #166534;
   --green-900: #14532d;
   --green-950: #052e16;
@@ -52,18 +52,18 @@
   --red-900: #7f1d1d;
   --red-950: #450a0a;
 
-  /* Warning (Orange) */
-  --orange-50: #fff7ed;
-  --orange-100: #ffedd5;
-  --orange-200: #fed7aa;
-  --orange-300: #fdba74;
-  --orange-400: #fb923c;
-  --orange-500: #f97316;
-  --orange-600: #ea580c;
-  --orange-700: #c2410c;
-  --orange-800: #9a3412;
-  --orange-900: #7c2d12;
-  --orange-950: #431407;
+  /* Warning (Amber/Orange) */
+  --orange-50: #fffbeb;
+  --orange-100: #fef3c7;
+  --orange-200: #fde68a;
+  --orange-300: #fcd34d;
+  --orange-400: #fbbf24;
+  --orange-500: #f59e0b;
+  --orange-600: #d97706;
+  --orange-700: #b45309;
+  --orange-800: #92400e;
+  --orange-900: #78350f;
+  --orange-950: #451a03;
 
   /* --- TYPOGRAPHY SCALE --- */
 
