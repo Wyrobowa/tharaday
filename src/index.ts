@@ -71,6 +71,13 @@ export { RadioButton } from './components/RadioButton/RadioButton.tsx';
 export type { RadioButtonProps } from './components/RadioButton/RadioButton.types.ts';
 export { Skeleton } from './components/Skeleton/Skeleton.tsx';
 export type { SkeletonProps } from './components/Skeleton/Skeleton.types.ts';
+export { Stepper } from './components/Stepper/Stepper.tsx';
+export type {
+  StepperProps,
+  StepperOrientation,
+  StepperSize,
+} from './components/Stepper/Stepper.types.ts';
+export type { StepOptions, StepperStatus } from './components/Stepper/Step.types.ts';
 export { Select } from './components/Select/Select.tsx';
 export type { SelectProps, SelectOption, SelectSize } from './components/Select/Select.types.ts';
 export { Switch } from './components/Switch/Switch.tsx';
