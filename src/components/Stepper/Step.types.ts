@@ -15,4 +15,5 @@ export interface StepProps {
   isInteractive: boolean;
   onStepClick?: (step: StepOptions, index: number) => void;
   isLast: boolean;
+  id?: string;
 }

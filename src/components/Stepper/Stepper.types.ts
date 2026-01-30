@@ -12,4 +12,5 @@ export interface StepperProps extends HTMLAttributes<HTMLOListElement> {
   size?: StepperSize;
   onStepClick?: (step: StepOptions, index: number) => void;
   ariaLabel?: string;
+  id?: string;
 }
