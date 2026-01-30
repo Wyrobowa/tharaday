@@ -44,6 +44,12 @@ export type {
 } from './components/Card/Card.types.ts';
 export { Checkbox } from './components/Checkbox/Checkbox.tsx';
 export type { CheckboxProps } from './components/Checkbox/Checkbox.types.ts';
+export { Dropdown } from './components/Dropdown/Dropdown.tsx';
+export type {
+  DropdownProps,
+  DropdownOption,
+  DropdownSize,
+} from './components/Dropdown/Dropdown.types.ts';
 export { Header } from './components/Header/Header.tsx';
 export type { HeaderProps } from './components/Header/Header.types.ts';
 export { NavBar } from './components/NavBar/NavBar.tsx';
