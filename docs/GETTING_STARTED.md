@@ -21,12 +21,6 @@ npm run storybook
 
 Open http://localhost:6006 to explore components and tokens.
 
-## Run the dev preview
-
-```bash
-npm run dev
-```
-
 ## Build the package
 
 ```bash

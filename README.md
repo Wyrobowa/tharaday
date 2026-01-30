@@ -52,9 +52,16 @@ The Thales design system uses CSS Modules and CSS Variables for styling.
 
 ## Available Scripts
 
-- `npm run dev` - Run Vite in development mode
 - `npm run build` - Build the Thales design system for production (outputs to `dist/`)
-- `npm run storybook` - Start Storybook
 - `npm run build-storybook` - Build static Storybook site
+- `npm run storybook` - Start Storybook
 - `npm run lint` - Run ESLint
+- `npm run lint:fix` - Run ESLint with auto-fix
+- `npm run format` - Check formatting with Prettier
 - `npm run format:fix` - Format code with Prettier
+- `npm run release` - Bump version, update changelog, and tag a release
+- `npm run release:alpha` - Create an alpha prerelease tag
+- `npm run release:beta` - Create a beta prerelease tag
+- `npm run release:patch` - Release a patch version
+- `npm run release:minor` - Release a minor version
+- `npm run release:major` - Release a major version
