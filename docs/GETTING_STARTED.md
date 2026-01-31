@@ -13,6 +13,9 @@ The Thales design system is a standalone React package built with Vite, Storyboo
 npm install
 ```
 
+Husky runs on install and sets up a pre-commit hook that runs `npm run lint` and
+`npm run format`.
+
 ## Run Storybook
 
 ```bash

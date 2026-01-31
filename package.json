@@ -1,9 +1,10 @@
 {
   "name": "@wyrobowa/thales",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Ania Wyroba",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "repository": {
     "type": "git",
@@ -63,6 +64,7 @@
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
     "release:patch": "standard-version --release-as patch",
+    "publish:npm": "npm publish --access public --registry https://registry.npmjs.org --userconfig /dev/null",
     "prepare": "husky"
   },
   "dependencies": {

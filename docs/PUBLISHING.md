@@ -28,13 +28,18 @@ Push the commit + tags:
 git push --follow-tags
 ```
 
-The GitHub Actions release workflow publishes the package and creates a GitHub Release when it sees a `v*` tag. CI itself does not run on tag pushes.
+The GitHub Actions release workflow publishes to npmjs and creates a GitHub Release when it sees a `v*` tag. CI itself does not run on tag pushes. The workflow checks whether the version already exists on npmjs and skips publishing if it does.
 
 To publish manually (skip CI):
 
 ```bash
-npm publish
+npm run publish:npm
 ```
+
+## Notes on registries
+
+This repo keeps a `.npmrc` for `@wyrobowa/*` GitHub Packages installs. Publishing to npmjs uses
+`npm run publish:npm`, which bypasses local `.npmrc` to avoid accidental GitHub Packages publishing.
 
 ## Using a local package in another repo
 

@@ -65,3 +65,9 @@ The Thales design system uses CSS Modules and CSS Variables for styling.
 - `npm run release:patch` - Release a patch version
 - `npm run release:minor` - Release a minor version
 - `npm run release:major` - Release a major version
+- `npm run publish:npm` - Publish to npmjs (bypasses local .npmrc)
+
+## Git Hooks
+
+Husky runs on install and enforces a pre-commit hook that runs `npm run lint` and
+`npm run format`. Use `npm run format:fix` to resolve formatting issues locally.
