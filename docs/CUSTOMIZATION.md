@@ -1,6 +1,6 @@
 # Customization Guide
 
-The Thales design system is intentionally small. Most changes happen in tokens, themes, and components.
+The Tharaday design system is intentionally small. Most changes happen in tokens, themes, and components.
 
 ## Where to customize
 

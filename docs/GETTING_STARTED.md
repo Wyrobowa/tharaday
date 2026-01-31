@@ -1,6 +1,6 @@
 # Getting Started
 
-The Thales design system is a standalone React package built with Vite, Storybook, CSS Modules, and CSS variables.
+The Tharaday design system is a standalone React package built with Vite, Storybook, CSS Modules, and CSS variables.
 
 ## Prerequisites
 
@@ -37,9 +37,9 @@ The build output is in `dist/`.
 If this package is published, install it and import styles once at the app root.
 
 ```tsx
-import 'thales/styles.css';
+import 'tharaday/styles.css';
 
-import { Button } from 'thales';
+import { Button } from 'tharaday';
 
 export function Example() {
   return <Button>Click me</Button>;

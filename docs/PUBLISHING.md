@@ -48,9 +48,9 @@ From a consuming app, point to the local path:
 ```json
 {
   "dependencies": {
-    "thales": "file:../path-to-your-ds"
+    "tharaday": "file:../path-to-your-ds"
   }
 }
 ```
 
-Rebuild the Thales design system after changes so the consumer picks up new output.
+Rebuild the Tharaday design system after changes so the consumer picks up new output.

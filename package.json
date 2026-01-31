@@ -1,5 +1,5 @@
 {
-  "name": "thales",
+  "name": "tharaday",
   "version": "0.1.0",
   "author": "Ania Wyroba",
   "publishConfig": {
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wyrobowa/thales.git"
+    "url": "git+https://github.com/wyrobowa/tharaday.git"
   },
   "type": "module",
   "main": "./dist/ds.js",
