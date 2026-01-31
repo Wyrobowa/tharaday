@@ -1,12 +1,13 @@
 {
   "name": "@wyrobowa/thales",
   "version": "0.1.0",
+  "author": "Ania Wyroba",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aniawyroba/thales.git"
+    "url": "git+https://github.com/wyrobowa/thales.git"
   },
   "type": "module",
   "main": "./dist/ds.js",
