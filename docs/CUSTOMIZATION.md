@@ -11,10 +11,10 @@ The Thales design system is intentionally small. Most changes happen in tokens, 
 
 ## Add a new component
 
-1) Create a folder under `src/components/YourComponent/`
-2) Add `YourComponent.tsx`, `YourComponent.module.css`, and `YourComponent.types.ts`
-3) Add `YourComponent.stories.tsx` for docs and usage
-4) Export the component and types from `src/index.ts`
+1. Create a folder under `src/components/YourComponent/`
+2. Add `YourComponent.tsx`, `YourComponent.module.css`, and `YourComponent.types.ts`
+3. Add `YourComponent.stories.tsx` for docs and usage
+4. Export the component and types from `src/index.ts`
 
 ## Update global styles
 

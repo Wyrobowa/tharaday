@@ -31,7 +31,7 @@ Theme values live in `src/styles/themes/`:
 You can add more themes and swap them by setting a `data-theme` attribute.
 
 ```html
-<body data-theme="dark">
+<body data-theme="dark"></body>
 ```
 
 ## How styles are assembled

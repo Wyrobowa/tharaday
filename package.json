@@ -62,7 +62,8 @@
     "release:beta": "standard-version --prerelease beta",
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
-    "release:patch": "standard-version --release-as patch"
+    "release:patch": "standard-version --release-as patch",
+    "prepare": "husky"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -85,6 +86,7 @@
     "eslint-plugin-react-refresh": "^0.4.26",
     "eslint-plugin-storybook": "^10.2.1",
     "globals": "^17.2.0",
+    "husky": "^9.1.7",
     "prettier": "^3.8.1",
     "standard-version": "^9.5.0",
     "storybook": "^10.2.1",
