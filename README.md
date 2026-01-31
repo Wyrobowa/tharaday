@@ -16,9 +16,9 @@ Storybook is available at http://localhost:6006.
 Import the styles once at your app root and use the components.
 
 ```tsx
-import '@wyrobowa/thales/styles.css';
+import 'thales/styles.css';
 
-import { Button } from '@wyrobowa/thales';
+import { Button } from 'thales';
 
 export function Example() {
   return <Button>Click me</Button>;

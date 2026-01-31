@@ -37,9 +37,9 @@ The build output is in `dist/`.
 If this package is published, install it and import styles once at the app root.
 
 ```tsx
-import '@wyrobowa/thales/styles.css';
+import 'thales/styles.css';
 
-import { Button } from '@wyrobowa/thales';
+import { Button } from 'thales';
 
 export function Example() {
   return <Button>Click me</Button>;

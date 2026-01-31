@@ -38,8 +38,8 @@ npm run publish:npm
 
 ## Notes on registries
 
-This repo keeps a `.npmrc` for `@wyrobowa/*` GitHub Packages installs. Publishing to npmjs uses
-`npm run publish:npm`, which bypasses local `.npmrc` to avoid accidental GitHub Packages publishing.
+Publishing to npmjs uses `npm run publish:npm`, which bypasses local `.npmrc` to avoid accidental
+registry overrides.
 
 ## Using a local package in another repo
 
@@ -48,7 +48,7 @@ From a consuming app, point to the local path:
 ```json
 {
   "dependencies": {
-    "@wyrobowa/thales": "file:../path-to-your-ds"
+    "thales": "file:../path-to-your-ds"
   }
 }
 ```
