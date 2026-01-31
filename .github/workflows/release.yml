@@ -28,6 +28,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Ensure npm token is available
+        run: |
+          if [ -z "${{ secrets.NPM_TOKEN }}" ]; then
+            echo "NPM_TOKEN is missing" && exit 1
+          fi
+
       - name: Check if version already exists on npmjs
         id: npm_version
         run: |
@@ -54,7 +60,7 @@ jobs:
 
       - name: Publish to npmjs
         if: steps.npm_version.outputs.exists != 'true'
-        run: npm publish --access public --registry https://registry.npmjs.org --userconfig /dev/null
+        run: npm publish --access public --registry https://registry.npmjs.org
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
