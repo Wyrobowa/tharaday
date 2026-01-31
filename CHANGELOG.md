@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.1](https://github.com/wyrobowa/tharaday/compare/v0.1.0...v0.1.1) (2026-01-31)
+
+
+### Features
+
+* update pkg name ([ada6bb6](https://github.com/wyrobowa/tharaday/commit/ada6bb68c38919238b97acc908752c0d2acfdef0))
+
 ## [0.1.0](https://github.com/wyrobowa/tharaday/compare/v0.0.2...v0.1.0) (2026-01-31)
 
 ### Features
