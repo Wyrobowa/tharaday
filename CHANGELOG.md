@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.2.0](https://github.com/wyrobowa/tharaday/compare/v0.1.1...v0.2.0) (2026-02-02)
+
+
+### Features
+
+* update modal styles and add new css token ([2ec76c3](https://github.com/wyrobowa/tharaday/commit/2ec76c3c7e2cfa016b78585c7b4c3780ec50e302))
+
+
+### Bug Fixes
+
+* loosing focus from input in modal ([a0e83a9](https://github.com/wyrobowa/tharaday/commit/a0e83a9e6089e56c50798c48a245b72d42126f95))
+
 ### [0.1.1](https://github.com/wyrobowa/tharaday/compare/v0.1.0...v0.1.1) (2026-01-31)
 
 
