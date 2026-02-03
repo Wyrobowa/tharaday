@@ -27,11 +27,15 @@ Theme values live in `src/styles/themes/`:
 
 - `light.css`
 - `dark.css`
+- `retro-light.css`
+- `retro-dark.css`
+- `sanzo-152-light.css`
+- `sanzo-152-dark.css`
 
 You can add more themes and swap them by setting a `data-theme` attribute.
 
 ```html
-<body data-theme="dark"></body>
+<body data-theme="retro-dark"></body>
 ```
 
 ## How styles are assembled

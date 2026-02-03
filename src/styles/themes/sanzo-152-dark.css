@@ -1,0 +1,58 @@
+[data-theme='sanzo-152-dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ds-ref-surface-0: #0f1a16;
+  --ds-ref-surface-1: color-mix(in srgb, var(--sanzo-teal) 65%, #000000);
+  --ds-ref-surface-2: color-mix(in srgb, var(--sanzo-teal) 50%, #000000);
+
+  /* Text */
+  --ds-ref-text-1: #f6efe6;
+  --ds-ref-text-2: color-mix(in srgb, #f6efe6 70%, var(--sanzo-sand));
+  --ds-ref-text-on-brand: #0f1a16;
+
+  /* Borders */
+  --ds-ref-border-1: color-mix(in srgb, var(--sanzo-blue-dark-500) 45%, #000000);
+  --ds-ref-border-2: color-mix(in srgb, var(--sanzo-teal) 45%, #000000);
+
+  /* Focus */
+  --ds-ref-ring: var(--sanzo-ochre);
+  --ds-ref-ring-offset: var(--ds-ref-surface-0);
+
+  /* Intents (base) */
+  --ds-ref-info: color-mix(in srgb, var(--sanzo-blue-dark-500) 70%, #ffffff);
+  --ds-ref-success: color-mix(in srgb, var(--sanzo-teal) 80%, #ffffff);
+  --ds-ref-warning: var(--sanzo-ochre);
+  --ds-ref-danger: var(--sanzo-rose-400);
+  --ds-ref-neutral: var(--sanzo-sand-300);
+
+  /* Intents (states) */
+  --ds-ref-info-hover: color-mix(in srgb, var(--sanzo-blue-dark-500) 80%, #ffffff);
+  --ds-ref-info-active: color-mix(in srgb, var(--sanzo-blue-dark-500) 65%, #ffffff);
+  --ds-ref-info-subtle: color-mix(in srgb, var(--sanzo-blue-dark-500) 22%, #000000);
+
+  --ds-ref-success-hover: color-mix(in srgb, var(--sanzo-teal) 70%, #ffffff);
+  --ds-ref-success-active: color-mix(in srgb, var(--sanzo-teal) 60%, #ffffff);
+  --ds-ref-success-subtle: color-mix(in srgb, var(--sanzo-teal) 18%, #000000);
+
+  --ds-ref-warning-hover: color-mix(in srgb, var(--sanzo-ochre) 85%, #ffffff);
+  --ds-ref-warning-active: color-mix(in srgb, var(--sanzo-ochre) 70%, #ffffff);
+  --ds-ref-warning-subtle: color-mix(in srgb, var(--sanzo-ochre) 20%, #000000);
+
+  --ds-ref-danger-hover: var(--sanzo-rose-300);
+  --ds-ref-danger-active: var(--sanzo-rose-200);
+  --ds-ref-danger-subtle: var(--sanzo-rose-900);
+
+  --ds-ref-neutral-hover: var(--sanzo-sand-200);
+  --ds-ref-neutral-active: var(--sanzo-sand-100);
+  --ds-ref-neutral-subtle: var(--sanzo-sand-900);
+
+  /* Disabled */
+  --ds-ref-text-disabled: color-mix(in srgb, var(--sanzo-sand) 40%, #000000);
+  --ds-ref-surface-disabled: color-mix(in srgb, var(--sanzo-teal) 30%, #000000);
+  --ds-ref-border-disabled: color-mix(in srgb, var(--sanzo-teal) 35%, #000000);
+
+  /* Skeleton */
+  --ds-ref-skeleton: color-mix(in srgb, var(--sanzo-teal) 35%, #000000);
+  --ds-ref-skeleton-highlight: rgba(255, 255, 255, 0.08);
+}

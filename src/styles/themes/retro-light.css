@@ -1,4 +1,4 @@
-[data-theme='retro'] {
+[data-theme='retro-light'] {
   color-scheme: light;
 
   /* Surfaces */
@@ -27,17 +27,17 @@
   --ds-ref-neutral: var(--retro-gray-500);
 
   /* Intents (states) */
-  --ds-ref-info-hover: var(--retro-teal-500);
-  --ds-ref-info-active: var(--retro-teal-500);
-  --ds-ref-info-subtle: var(--retro-teal-50);
+  --ds-ref-info-hover: var(--retro-teal-600);
+  --ds-ref-info-active: var(--retro-teal-700);
+  --ds-ref-info-subtle: var(--retro-teal-100);
 
   --ds-ref-success-hover: var(--green-700);
   --ds-ref-success-active: var(--green-800);
   --ds-ref-success-subtle: var(--green-50);
 
-  --ds-ref-warning-hover: var(--retro-orange-500);
-  --ds-ref-warning-active: var(--retro-orange-500);
-  --ds-ref-warning-subtle: var(--orange-50);
+  --ds-ref-warning-hover: var(--retro-orange-600);
+  --ds-ref-warning-active: var(--retro-orange-700);
+  --ds-ref-warning-subtle: var(--retro-orange-100);
 
   --ds-ref-danger-hover: var(--red-700);
   --ds-ref-danger-active: var(--red-800);

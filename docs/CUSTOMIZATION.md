@@ -6,7 +6,7 @@ The Tharaday design system is intentionally small. Most changes happen in tokens
 
 - `src/styles/tokens.css` for core scales (colors, spacing, typography)
 - `src/styles/semantic.css` for semantic tokens (intent, text, surface)
-- `src/styles/themes/` for light and dark theme values
+- `src/styles/themes/` for theme values
 - `src/components/` for component APIs and styles
 
 ## Add a new component
