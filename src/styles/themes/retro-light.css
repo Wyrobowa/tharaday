@@ -3,17 +3,17 @@
 
   /* Surfaces */
   --ds-ref-surface-0: var(--retro-yellow-50);
-  --ds-ref-surface-1: var(--retro-gray-50);
-  --ds-ref-surface-2: var(--retro-gray-100);
+  --ds-ref-surface-1: var(--retro-yellow-100);
+  --ds-ref-surface-2: var(--retro-yellow-200);
 
   /* Text */
-  --ds-ref-text-1: var(--retro-brown-900);
-  --ds-ref-text-2: var(--retro-gray-600);
+  --ds-ref-text-1: var(--retro-brown-800);
+  --ds-ref-text-2: var(--retro-brown-600);
   --ds-ref-text-on-brand: var(--retro-yellow-50);
 
   /* Borders */
-  --ds-ref-border-1: var(--retro-gray-200);
-  --ds-ref-border-2: var(--retro-gray-100);
+  --ds-ref-border-1: var(--retro-brown-200);
+  --ds-ref-border-2: var(--retro-brown-100);
 
   /* Focus */
   --ds-ref-ring: var(--retro-teal-500);
@@ -21,38 +21,38 @@
 
   /* Intents (base) */
   --ds-ref-info: var(--retro-teal-500);
-  --ds-ref-success: var(--green-600);
+  --ds-ref-success: var(--retro-green-600);
   --ds-ref-warning: var(--retro-orange-500);
-  --ds-ref-danger: var(--red-600);
-  --ds-ref-neutral: var(--retro-gray-500);
+  --ds-ref-danger: var(--retro-red-600);
+  --ds-ref-neutral: var(--retro-brown-600);
 
   /* Intents (states) */
   --ds-ref-info-hover: var(--retro-teal-600);
   --ds-ref-info-active: var(--retro-teal-700);
   --ds-ref-info-subtle: var(--retro-teal-100);
 
-  --ds-ref-success-hover: var(--green-700);
-  --ds-ref-success-active: var(--green-800);
-  --ds-ref-success-subtle: var(--green-50);
+  --ds-ref-success-hover: var(--retro-green-700);
+  --ds-ref-success-active: var(--retro-green-800);
+  --ds-ref-success-subtle: var(--retro-green-100);
 
   --ds-ref-warning-hover: var(--retro-orange-600);
   --ds-ref-warning-active: var(--retro-orange-700);
   --ds-ref-warning-subtle: var(--retro-orange-100);
 
-  --ds-ref-danger-hover: var(--red-700);
-  --ds-ref-danger-active: var(--red-800);
-  --ds-ref-danger-subtle: var(--red-50);
+  --ds-ref-danger-hover: var(--retro-red-700);
+  --ds-ref-danger-active: var(--retro-red-800);
+  --ds-ref-danger-subtle: var(--retro-red-100);
 
-  --ds-ref-neutral-hover: var(--retro-gray-600);
-  --ds-ref-neutral-active: var(--retro-gray-700);
-  --ds-ref-neutral-subtle: var(--retro-gray-50);
+  --ds-ref-neutral-hover: var(--retro-brown-700);
+  --ds-ref-neutral-active: var(--retro-brown-800);
+  --ds-ref-neutral-subtle: var(--retro-brown-100);
 
   /* Disabled */
-  --ds-ref-text-disabled: var(--retro-gray-300);
-  --ds-ref-surface-disabled: var(--retro-gray-100);
-  --ds-ref-border-disabled: var(--retro-gray-200);
+  --ds-ref-text-disabled: var(--retro-brown-300);
+  --ds-ref-surface-disabled: var(--retro-yellow-100);
+  --ds-ref-border-disabled: var(--retro-brown-200);
 
   /* Skeleton */
-  --ds-ref-skeleton: var(--retro-gray-100);
+  --ds-ref-skeleton: var(--retro-yellow-100);
   --ds-ref-skeleton-highlight: rgba(255, 255, 255, 0.4);
 }

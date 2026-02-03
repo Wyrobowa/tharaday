@@ -66,10 +66,12 @@
   --orange-950: #451a03;
 
   /* Retro palette */
-  --retro-yellow: #eab308;
-  --retro-orange: #f97316;
-  --retro-brown: #78350f;
-  --retro-teal: #14b8a6;
+  --retro-yellow: #faca78;
+  --retro-orange: #f48028;
+  --retro-red: #dd5544;
+  --retro-brown: #7f5344;
+  --retro-teal: #68c7c1;
+  --retro-green: #787c54;
   --retro-gray-50: #f7f7f5;
   --retro-gray-100: #e3e3dc;
   --retro-gray-200: #cfcfc5;
@@ -126,6 +128,28 @@
   --retro-teal-800: color-mix(in srgb, var(--retro-teal) 55%, #000000);
   --retro-teal-900: color-mix(in srgb, var(--retro-teal) 40%, #000000);
 
+  --retro-green-50: color-mix(in srgb, var(--retro-green) 10%, #ffffff);
+  --retro-green-100: color-mix(in srgb, var(--retro-green) 20%, #ffffff);
+  --retro-green-200: color-mix(in srgb, var(--retro-green) 35%, #ffffff);
+  --retro-green-300: color-mix(in srgb, var(--retro-green) 55%, #ffffff);
+  --retro-green-400: color-mix(in srgb, var(--retro-green) 75%, #ffffff);
+  --retro-green-500: var(--retro-green);
+  --retro-green-600: color-mix(in srgb, var(--retro-green) 85%, #000000);
+  --retro-green-700: color-mix(in srgb, var(--retro-green) 70%, #000000);
+  --retro-green-800: color-mix(in srgb, var(--retro-green) 55%, #000000);
+  --retro-green-900: color-mix(in srgb, var(--retro-green) 40%, #000000);
+
+  --retro-red-50: color-mix(in srgb, var(--retro-red) 10%, #ffffff);
+  --retro-red-100: color-mix(in srgb, var(--retro-red) 20%, #ffffff);
+  --retro-red-200: color-mix(in srgb, var(--retro-red) 35%, #ffffff);
+  --retro-red-300: color-mix(in srgb, var(--retro-red) 55%, #ffffff);
+  --retro-red-400: color-mix(in srgb, var(--retro-red) 75%, #ffffff);
+  --retro-red-500: var(--retro-red);
+  --retro-red-600: color-mix(in srgb, var(--retro-red) 85%, #000000);
+  --retro-red-700: color-mix(in srgb, var(--retro-red) 70%, #000000);
+  --retro-red-800: color-mix(in srgb, var(--retro-red) 55%, #000000);
+  --retro-red-900: color-mix(in srgb, var(--retro-red) 40%, #000000);
+
   /* Sanzo-152 palette */
   --sanzo-rose: #a0585e;
   --sanzo-mauve: #ab6469;
@@ -138,60 +162,60 @@
   --sanzo-brown: #351d0b;
 
   /* Sanzo-152 scales (for stateful UI usage) */
-  --sanzo-rose-50: color-mix(in srgb, #a0585e 30%, #ffffff);
-  --sanzo-rose-100: color-mix(in srgb, #a0585e 45%, #ffffff);
-  --sanzo-rose-200: color-mix(in srgb, #a0585e 60%, #ffffff);
-  --sanzo-rose-300: color-mix(in srgb, #a0585e 70%, #ffffff);
-  --sanzo-rose-400: color-mix(in srgb, #a0585e 85%, #ffffff);
-  --sanzo-rose-500: #a0585e;
-  --sanzo-rose-600: color-mix(in srgb, #a0585e 80%, #000000);
-  --sanzo-rose-700: color-mix(in srgb, #a0585e 65%, #000000);
-  --sanzo-rose-800: color-mix(in srgb, #a0585e 50%, #000000);
-  --sanzo-rose-900: color-mix(in srgb, #a0585e 35%, #000000);
+  --sanzo-rose-50: color-mix(in srgb, var(--sanzo-rose) 30%, #ffffff);
+  --sanzo-rose-100: color-mix(in srgb, var(--sanzo-rose) 45%, #ffffff);
+  --sanzo-rose-200: color-mix(in srgb, var(--sanzo-rose) 60%, #ffffff);
+  --sanzo-rose-300: color-mix(in srgb, var(--sanzo-rose) 70%, #ffffff);
+  --sanzo-rose-400: color-mix(in srgb, var(--sanzo-rose) 85%, #ffffff);
+  --sanzo-rose-500: var(--sanzo-rose);
+  --sanzo-rose-600: color-mix(in srgb, var(--sanzo-rose) 80%, #000000);
+  --sanzo-rose-700: color-mix(in srgb, var(--sanzo-rose) 65%, #000000);
+  --sanzo-rose-800: color-mix(in srgb, var(--sanzo-rose) 50%, #000000);
+  --sanzo-rose-900: color-mix(in srgb, var(--sanzo-rose) 35%, #000000);
 
-  --sanzo-sand-50: color-mix(in srgb, #baa28f 30%, #ffffff);
-  --sanzo-sand-100: color-mix(in srgb, #baa28f 40%, #ffffff);
-  --sanzo-sand-200: color-mix(in srgb, #baa28f 50%, #ffffff);
-  --sanzo-sand-300: color-mix(in srgb, #baa28f 65%, #ffffff);
-  --sanzo-sand-400: color-mix(in srgb, #baa28f 80%, #ffffff);
-  --sanzo-sand-500: #baa28f;
-  --sanzo-sand-600: color-mix(in srgb, #baa28f 75%, #000000);
-  --sanzo-sand-700: color-mix(in srgb, #baa28f 65%, #000000);
-  --sanzo-sand-800: color-mix(in srgb, #baa28f 50%, #000000);
-  --sanzo-sand-900: color-mix(in srgb, #baa28f 30%, #000000);
+  --sanzo-sand-50: color-mix(in srgb, var(--sanzo-sand) 30%, #ffffff);
+  --sanzo-sand-100: color-mix(in srgb, var(--sanzo-sand) 40%, #ffffff);
+  --sanzo-sand-200: color-mix(in srgb, var(--sanzo-sand) 50%, #ffffff);
+  --sanzo-sand-300: color-mix(in srgb, var(--sanzo-sand) 65%, #ffffff);
+  --sanzo-sand-400: color-mix(in srgb, var(--sanzo-sand) 80%, #ffffff);
+  --sanzo-sand-500: var(--sanzo-sand);
+  --sanzo-sand-600: color-mix(in srgb, var(--sanzo-sand) 75%, #000000);
+  --sanzo-sand-700: color-mix(in srgb, var(--sanzo-sand) 65%, #000000);
+  --sanzo-sand-800: color-mix(in srgb, var(--sanzo-sand) 50%, #000000);
+  --sanzo-sand-900: color-mix(in srgb, var(--sanzo-sand) 30%, #000000);
 
-  --sanzo-ochre-50: color-mix(in srgb, #a97b01 30%, #ffffff);
-  --sanzo-ochre-100: color-mix(in srgb, #a97b01 50%, #ffffff);
-  --sanzo-ochre-200: color-mix(in srgb, #a97b01 60%, #ffffff);
-  --sanzo-ochre-300: color-mix(in srgb, #a97b01 70%, #ffffff);
-  --sanzo-ochre-400: color-mix(in srgb, #a97b01 80%, #ffffff);
-  --sanzo-ochre-500: #a97b01;
-  --sanzo-ochre-600: color-mix(in srgb, #a97b01 75%, #000000);
-  --sanzo-ochre-700: color-mix(in srgb, #a97b01 55%, #000000);
-  --sanzo-ochre-800: color-mix(in srgb, #a97b01 40%, #000000);
-  --sanzo-ochre-900: color-mix(in srgb, #a97b01 25%, #000000);
+  --sanzo-ochre-50: color-mix(in srgb, var(--sanzo-ochre) 30%, #ffffff);
+  --sanzo-ochre-100: color-mix(in srgb, var(--sanzo-ochre) 50%, #ffffff);
+  --sanzo-ochre-200: color-mix(in srgb, var(--sanzo-ochre) 60%, #ffffff);
+  --sanzo-ochre-300: color-mix(in srgb, var(--sanzo-ochre) 70%, #ffffff);
+  --sanzo-ochre-400: color-mix(in srgb, var(--sanzo-ochre) 80%, #ffffff);
+  --sanzo-ochre-500: var(--sanzo-ochre);
+  --sanzo-ochre-600: color-mix(in srgb, var(--sanzo-ochre) 75%, #000000);
+  --sanzo-ochre-700: color-mix(in srgb, var(--sanzo-ochre) 55%, #000000);
+  --sanzo-ochre-800: color-mix(in srgb, var(--sanzo-ochre) 40%, #000000);
+  --sanzo-ochre-900: color-mix(in srgb, var(--sanzo-ochre) 25%, #000000);
 
-  --sanzo-blue-dark-50: color-mix(in srgb, #1f3f66 50%, #ffffff);
-  --sanzo-blue-dark-100: color-mix(in srgb, #1f3f66 60%, #ffffff);
-  --sanzo-blue-dark-200: color-mix(in srgb, #1f3f66 70%, #ffffff);
-  --sanzo-blue-dark-300: color-mix(in srgb, #1f3f66 80%, #ffffff);
-  --sanzo-blue-dark-400: color-mix(in srgb, #1f3f66 90%, #ffffff);
-  --sanzo-blue-dark-500: #1f3f66;
-  --sanzo-blue-dark-600: color-mix(in srgb, #1f3f66 88%, #000000);
-  --sanzo-blue-dark-700: color-mix(in srgb, #1f3f66 76%, #000000);
-  --sanzo-blue-dark-800: color-mix(in srgb, #1f3f66 64%, #000000);
-  --sanzo-blue-dark-900: color-mix(in srgb, #1f3f66 52%, #000000);
+  --sanzo-blue-dark-50: color-mix(in srgb, var(--sanzo-blue-dark) 50%, #ffffff);
+  --sanzo-blue-dark-100: color-mix(in srgb, var(--sanzo-blue-dark) 60%, #ffffff);
+  --sanzo-blue-dark-200: color-mix(in srgb, var(--sanzo-blue-dark) 70%, #ffffff);
+  --sanzo-blue-dark-300: color-mix(in srgb, var(--sanzo-blue-dark) 80%, #ffffff);
+  --sanzo-blue-dark-400: color-mix(in srgb, var(--sanzo-blue-dark) 90%, #ffffff);
+  --sanzo-blue-dark-500: var(--sanzo-blue-dark);
+  --sanzo-blue-dark-600: color-mix(in srgb, var(--sanzo-blue-dark) 88%, #000000);
+  --sanzo-blue-dark-700: color-mix(in srgb, var(--sanzo-blue-dark) 76%, #000000);
+  --sanzo-blue-dark-800: color-mix(in srgb, var(--sanzo-blue-dark) 64%, #000000);
+  --sanzo-blue-dark-900: color-mix(in srgb, var(--sanzo-blue-dark) 52%, #000000);
 
-  --sanzo-teal-50: color-mix(in srgb, #2f4a3a 25%, #ffffff);
-  --sanzo-teal-100: color-mix(in srgb, #2f4a3a 40%, #ffffff);
-  --sanzo-teal-200: color-mix(in srgb, #2f4a3a 55%, #ffffff);
-  --sanzo-teal-300: color-mix(in srgb, #2f4a3a 70%, #ffffff);
-  --sanzo-teal-400: color-mix(in srgb, #2f4a3a 85%, #ffffff);
-  --sanzo-teal-500: #2f4a3a;
-  --sanzo-teal-600: color-mix(in srgb, #2f4a3a 85%, #000000);
-  --sanzo-teal-700: color-mix(in srgb, #2f4a3a 70%, #000000);
-  --sanzo-teal-800: color-mix(in srgb, #2f4a3a 55%, #000000);
-  --sanzo-teal-900: color-mix(in srgb, #2f4a3a 40%, #000000);
+  --sanzo-teal-50: color-mix(in srgb, var(--sanzo-teal) 25%, #ffffff);
+  --sanzo-teal-100: color-mix(in srgb, var(--sanzo-teal) 40%, #ffffff);
+  --sanzo-teal-200: color-mix(in srgb, var(--sanzo-teal) 55%, #ffffff);
+  --sanzo-teal-300: color-mix(in srgb, var(--sanzo-teal) 70%, #ffffff);
+  --sanzo-teal-400: color-mix(in srgb, var(--sanzo-teal) 85%, #ffffff);
+  --sanzo-teal-500: var(--sanzo-teal);
+  --sanzo-teal-600: color-mix(in srgb, var(--sanzo-teal) 85%, #000000);
+  --sanzo-teal-700: color-mix(in srgb, var(--sanzo-teal) 70%, #000000);
+  --sanzo-teal-800: color-mix(in srgb, var(--sanzo-teal) 55%, #000000);
+  --sanzo-teal-900: color-mix(in srgb, var(--sanzo-teal) 40%, #000000);
 
   /* --- TYPOGRAPHY SCALE --- */
 
