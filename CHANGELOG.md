@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.3.0](https://github.com/wyrobowa/tharaday/compare/v0.2.1...v0.3.0) (2026-02-04)
+
+
+### Features
+
+* add new themes ([13ad861](https://github.com/wyrobowa/tharaday/commit/13ad861dc85b07626527d4ae4e0880e4cf3a3c83))
+* update retro themes ([2c7d8ce](https://github.com/wyrobowa/tharaday/commit/2c7d8ce290768e1f77dbd49f30c9dbbe79a3984e))
+
 ### [0.2.1](https://github.com/wyrobowa/tharaday/compare/v0.2.0...v0.2.1) (2026-02-03)
 
 
