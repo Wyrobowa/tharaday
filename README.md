@@ -49,6 +49,7 @@ export function Example() {
 ## Styling
 
 The Tharaday design system uses CSS Modules and CSS Variables for styling.
+See [CUSTOMIZATION.md](docs/CUSTOMIZATION.md) for more information.
 
 ## Available Scripts
 
@@ -71,3 +72,15 @@ The Tharaday design system uses CSS Modules and CSS Variables for styling.
 
 Husky runs on install and enforces a pre-commit hook that runs `npm run lint` and
 `npm run format`. Use `npm run format:fix` to resolve formatting issues locally.
+
+## Why the name Tharaday?
+
+Tharaday is a blend of the names of my two Thai (old-type Siamese) cats: Thales (after Thales of Miletus) and Faraday (after Michael Faraday).
+The name nods to curiosity and experimentation, which is how this design system evolves.
+It also keeps the project a bit more personal and memorable. 🐈🐈
+
+Thales
+![Thales, Thai cat (girl)](docs/assets/thales.png)
+
+Faraday
+![Faraday, Thai cat (boy)](docs/assets/faraday.png)
