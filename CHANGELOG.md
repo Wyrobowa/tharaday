@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.2](https://github.com/wyrobowa/tharaday/compare/v0.3.1...v0.3.2) (2026-02-27)
+
+
+### Features
+
+* **navbar:** update margins ([67516f9](https://github.com/wyrobowa/tharaday/commit/67516f950a1bb54dbc29b2b9d76bb6cec5833ed1))
+
 ### [0.3.1](https://github.com/wyrobowa/tharaday/compare/v0.3.0...v0.3.1) (2026-02-26)
 
 
