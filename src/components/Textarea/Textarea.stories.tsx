@@ -21,6 +21,9 @@ const meta = {
     disabled: {
       control: 'boolean',
     },
+    fullWidth: {
+      control: 'boolean',
+    },
   },
 } satisfies Meta<typeof Textarea>;
 

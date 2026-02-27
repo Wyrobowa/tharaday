@@ -8,4 +8,5 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   label?: string;
   helperText?: string;
   rows?: number;
+  fullWidth?: boolean;
 }

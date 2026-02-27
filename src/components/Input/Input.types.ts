@@ -7,4 +7,5 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   error?: boolean;
   label?: string;
   helperText?: string;
+  fullWidth?: boolean;
 }

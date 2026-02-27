@@ -15,4 +15,5 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   helperText?: string;
   options?: SelectOption[];
   children?: ReactNode;
+  fullWidth?: boolean;
 }
