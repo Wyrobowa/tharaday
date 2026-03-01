@@ -2,13 +2,6 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-### [0.5.4](https://github.com/wyrobowa/tharaday/compare/v0.5.3...v0.5.4) (2026-03-01)
-
-
-### Features
-
-* **box:** add possibility to margin, padding and gap props to be a string ([7777777](https://github.com/wyrobowa/tharaday/commit/7777777777777777777777777777777777777777))
-
 ### [0.5.3](https://github.com/wyrobowa/tharaday/compare/v0.5.2...v0.5.3) (2026-03-01)
 
 

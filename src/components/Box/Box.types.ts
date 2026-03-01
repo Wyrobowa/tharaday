@@ -56,6 +56,7 @@ export interface BoxProps extends HTMLAttributes<HTMLElement> {
   textAlign?: 'left' | 'center' | 'right' | 'justify';
   width?: string | number;
   height?: string | number;
+  maxWidth?: string | number;
   gridTemplateColumns?: string;
   backgroundColor?: BoxBackgroundColor;
   border?: boolean;
