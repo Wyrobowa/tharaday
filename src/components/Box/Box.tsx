@@ -51,7 +51,35 @@ export const Box = ({
     width,
     height,
     gridTemplateColumns,
+    padding: typeof padding === 'string' ? padding : undefined,
+    paddingLeft: typeof paddingLeft === 'string' ? paddingLeft : undefined,
+    paddingRight: typeof paddingRight === 'string' ? paddingRight : undefined,
+    paddingTop: typeof paddingTop === 'string' ? paddingTop : undefined,
+    paddingBottom: typeof paddingBottom === 'string' ? paddingBottom : undefined,
+    margin: typeof margin === 'string' ? margin : undefined,
+    marginLeft: typeof marginLeft === 'string' ? marginLeft : undefined,
+    marginRight: typeof marginRight === 'string' ? marginRight : undefined,
+    marginTop: typeof marginTop === 'string' ? marginTop : undefined,
+    marginBottom: typeof marginBottom === 'string' ? marginBottom : undefined,
+    gap: typeof gap === 'string' ? gap : undefined,
   };
+
+  if (typeof paddingX === 'string') {
+    boxStyles.paddingLeft = paddingX;
+    boxStyles.paddingRight = paddingX;
+  }
+  if (typeof paddingY === 'string') {
+    boxStyles.paddingTop = paddingY;
+    boxStyles.paddingBottom = paddingY;
+  }
+  if (typeof marginX === 'string') {
+    boxStyles.marginLeft = marginX;
+    boxStyles.marginRight = marginX;
+  }
+  if (typeof marginY === 'string') {
+    boxStyles.marginTop = marginY;
+    boxStyles.marginBottom = marginY;
+  }
 
   return (
     <Component
@@ -59,21 +87,33 @@ export const Box = ({
         styles.box,
         display && styles[`display-${display}`],
         textAlign && styles[`textAlign-${textAlign}`],
-        padding !== undefined && styles[`p-${padding}`],
-        paddingX !== undefined && styles[`px-${paddingX}`],
-        paddingY !== undefined && styles[`py-${paddingY}`],
-        paddingTop !== undefined && styles[`pt-${paddingTop}`],
-        paddingBottom !== undefined && styles[`pb-${paddingBottom}`],
-        paddingLeft !== undefined && styles[`pl-${paddingLeft}`],
-        paddingRight !== undefined && styles[`pr-${paddingRight}`],
-        margin !== undefined && styles[`margin-${margin}`],
-        marginX !== undefined && styles[`marginX-${marginX}`],
-        marginY !== undefined && styles[`marginY-${marginY}`],
-        marginTop !== undefined && styles[`marginTop-${marginTop}`],
-        marginBottom !== undefined && styles[`marginBottom-${marginBottom}`],
-        marginLeft !== undefined && styles[`marginLeft-${marginLeft}`],
-        marginRight !== undefined && styles[`marginRight-${marginRight}`],
-        gap !== undefined && styles[`gap-${gap}`],
+        padding !== undefined && typeof padding === 'number' && styles[`p-${padding}`],
+        paddingX !== undefined && typeof paddingX === 'number' && styles[`px-${paddingX}`],
+        paddingY !== undefined && typeof paddingY === 'number' && styles[`py-${paddingY}`],
+        paddingTop !== undefined && typeof paddingTop === 'number' && styles[`pt-${paddingTop}`],
+        paddingBottom !== undefined &&
+          typeof paddingBottom === 'number' &&
+          styles[`pb-${paddingBottom}`],
+        paddingLeft !== undefined && typeof paddingLeft === 'number' && styles[`pl-${paddingLeft}`],
+        paddingRight !== undefined &&
+          typeof paddingRight === 'number' &&
+          styles[`pr-${paddingRight}`],
+        margin !== undefined && typeof margin === 'number' && styles[`margin-${margin}`],
+        marginX !== undefined && typeof marginX === 'number' && styles[`marginX-${marginX}`],
+        marginY !== undefined && typeof marginY === 'number' && styles[`marginY-${marginY}`],
+        marginTop !== undefined &&
+          typeof marginTop === 'number' &&
+          styles[`marginTop-${marginTop}`],
+        marginBottom !== undefined &&
+          typeof marginBottom === 'number' &&
+          styles[`marginBottom-${marginBottom}`],
+        marginLeft !== undefined &&
+          typeof marginLeft === 'number' &&
+          styles[`marginLeft-${marginLeft}`],
+        marginRight !== undefined &&
+          typeof marginRight === 'number' &&
+          styles[`marginRight-${marginRight}`],
+        gap !== undefined && typeof gap === 'number' && styles[`gap-${gap}`],
         flexDirection && styles[`flexDirection-${flexDirection}`],
         alignItems && styles[`alignItems-${alignItems}`],
         justifyContent && styles[`justifyContent-${justifyContent}`],
