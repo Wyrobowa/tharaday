@@ -32,6 +32,7 @@ export const Box = ({
   fullWidth,
   textAlign,
   width,
+  maxWidth,
   height,
   gridTemplateColumns,
   backgroundColor,
@@ -49,6 +50,7 @@ export const Box = ({
     flexShrink,
     flex,
     width,
+    maxWidth,
     height,
     gridTemplateColumns,
   };
