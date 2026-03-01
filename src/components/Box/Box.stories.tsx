@@ -19,15 +19,6 @@ const meta = {
       control: 'select',
       options: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14],
     },
-    width: {
-      control: 'text',
-    },
-    maxWidth: {
-      control: 'text',
-    },
-    height: {
-      control: 'text',
-    },
     flexDirection: {
       control: 'select',
       options: ['row', 'column', 'row-reverse', 'column-reverse'],
@@ -104,17 +95,6 @@ export const FlexColumn: Story = {
         </Box>
       </>
     ),
-  },
-};
-
-export const MaxWidth: Story = {
-  args: {
-    children: 'This box has a max-width of 200px and is centered with marginX={14}',
-    maxWidth: '200px',
-    marginX: 14,
-    padding: 4,
-    border: true,
-    backgroundColor: 'info-subtle',
   },
 };
 

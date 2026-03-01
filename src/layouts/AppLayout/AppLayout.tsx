@@ -26,42 +26,26 @@ export const AppLayout = ({
   className,
   maxWidth,
 }: AppLayoutProps) => {
-  const showHeader = !!(
-    headerLogo ||
-    headerTitle ||
-    user ||
-    onLogin ||
-    onLogout ||
-    onCreateAccount
-  );
-  const showNavBar = !!(navItems?.length || navActions);
-
   return (
     <div className={clsx(styles.root, className)}>
-      {showHeader && (
-        <Header
-          logo={headerLogo}
-          title={headerTitle}
-          user={user}
-          onLogin={onLogin}
-          onLogout={onLogout}
-          onCreateAccount={onCreateAccount}
-          maxWidth={maxWidth}
-        />
-      )}
-      {showNavBar && (
-        <NavBar
-          items={navItems}
-          activeId={activeNavId}
-          actions={navActions}
-          onItemClick={onNavItemClick}
-          maxWidth={maxWidth}
-        />
-      )}
+      <Header
+        logo={headerLogo}
+        title={headerTitle}
+        user={user}
+        onLogin={onLogin}
+        onLogout={onLogout}
+        onCreateAccount={onCreateAccount}
+        maxWidth={maxWidth}
+      />
+      <NavBar
+        items={navItems}
+        activeId={activeNavId}
+        actions={navActions}
+        onItemClick={onNavItemClick}
+        maxWidth={maxWidth}
+      />
       <main className={styles.main}>
-        <div className={styles.container} style={{ maxWidth }}>
-          {children}
-        </div>
+        <div className={styles.container}>{children}</div>
       </main>
     </div>
   );

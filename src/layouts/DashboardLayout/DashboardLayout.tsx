@@ -30,7 +30,7 @@ export const DashboardLayout = ({
         maxWidth={maxWidth}
       />
       <main className={styles.main}>
-        <div className={styles.container} style={{ maxWidth }}>
+        <div className={styles.container}>
           {(breadcrumbs || actions) && (
             <div className={styles.topBar}>
               <div className={styles.breadcrumbs}>{breadcrumbs}</div>

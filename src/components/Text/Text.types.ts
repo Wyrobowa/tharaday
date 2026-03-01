@@ -1,5 +1,8 @@
 import type { ReactNode, ElementType, HTMLAttributes } from 'react';
 
+export type BoxPadding = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14;
+export type BoxMargin = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14;
+
 export type TextVariant =
   | 'h1'
   | 'h2'
@@ -42,4 +45,31 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   color?: TextColor;
   /** If true, the text will not wrap and show ellipsis */
   noWrap?: boolean;
+  margin?: BoxMargin;
+  /** Horizontal margin */
+  marginX?: BoxMargin;
+  /** Vertical margin */
+  marginY?: BoxMargin;
+  /** Top margin */
+  marginTop?: BoxMargin;
+  /** Bottom margin */
+  marginBottom?: BoxMargin;
+  /** Left margin */
+  marginLeft?: BoxMargin;
+  /** Right margin */
+  marginRight?: BoxMargin;
+  /** Padding */
+  padding?: BoxPadding;
+  /** Horizontal padding */
+  paddingX?: BoxPadding;
+  /** Vertical padding */
+  paddingY?: BoxPadding;
+  /** Top padding */
+  paddingTop?: BoxPadding;
+  /** Bottom padding */
+  paddingBottom?: BoxPadding;
+  /** Left padding */
+  paddingLeft?: BoxPadding;
+  /** Right padding */
+  paddingRight?: BoxPadding;
 }
