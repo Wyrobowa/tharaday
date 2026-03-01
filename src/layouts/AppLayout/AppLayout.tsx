@@ -4,6 +4,7 @@ import styles from './AppLayout.module.css';
 import type { AppLayoutProps } from './AppLayout.types.ts';
 import { Header } from '../../components/Header/Header.tsx';
 import { NavBar } from '../../components/NavBar/NavBar.tsx';
+import { Box } from '../../components/Box/Box.tsx';
 
 /**
  * AppLayout provides a standard layout structure that includes both
@@ -24,7 +25,7 @@ export const AppLayout = ({
   onCreateAccount,
   onNavItemClick,
   className,
-  maxWidth,
+  maxWidth = '75rem',
 }: AppLayoutProps) => {
   return (
     <div className={clsx(styles.root, className)}>
@@ -45,7 +46,9 @@ export const AppLayout = ({
         maxWidth={maxWidth}
       />
       <main className={styles.main}>
-        <div className={styles.container}>{children}</div>
+        <Box className={styles.container} maxWidth={maxWidth}>
+          {children}
+        </Box>
       </main>
     </div>
   );
