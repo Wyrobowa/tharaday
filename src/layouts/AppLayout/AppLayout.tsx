@@ -2,9 +2,9 @@ import clsx from 'clsx';
 
 import styles from './AppLayout.module.css';
 import type { AppLayoutProps } from './AppLayout.types.ts';
+import { Box } from '../../components/Box/Box.tsx';
 import { Header } from '../../components/Header/Header.tsx';
 import { NavBar } from '../../components/NavBar/NavBar.tsx';
-import { Box } from '../../components/Box/Box.tsx';
 
 /**
  * AppLayout provides a standard layout structure that includes both
