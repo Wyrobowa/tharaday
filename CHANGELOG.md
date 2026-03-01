@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.7](https://github.com/wyrobowa/tharaday/compare/v0.5.6...v0.5.7) (2026-03-01)
+
+
+### Features
+
+* **app-layout:** update main container ([96eca91](https://github.com/wyrobowa/tharaday/commit/96eca9142f17428c7bce50baac64c1bf8c6c3db3))
+
 ### [0.5.6](https://github.com/wyrobowa/tharaday/compare/v0.5.5...v0.5.6) (2026-03-01)
 
 
