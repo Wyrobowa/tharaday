@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.1](https://github.com/wyrobowa/tharaday/compare/v0.5.0...v0.5.1) (2026-03-01)
+
+
+### Features
+
+* **box:** add maxWidth prop ([cbb8a76](https://github.com/wyrobowa/tharaday/commit/cbb8a7615359d3ad77f6b919ff83e5d6f642a987))
+
 ## [0.5.0](https://github.com/wyrobowa/tharaday/compare/v0.4.0...v0.5.0) (2026-03-01)
 
 
