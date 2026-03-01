@@ -19,10 +19,10 @@ export const Card = ({
   ...props
 }: CardProps) => {
   const paddingClass = {
-    none: styles.pNone,
-    sm: styles.pSm,
-    md: styles.pMd,
-    lg: styles.pLg,
+    none: styles.paddingNone,
+    sm: styles.paddingSm,
+    md: styles.paddingMd,
+    lg: styles.paddingLg,
   }[padding];
 
   const shadowClass = {

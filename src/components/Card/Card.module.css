@@ -62,16 +62,16 @@
 }
 
 /* Paddings */
-.pNone {
+.paddingNone {
   padding: 0;
 }
-.pSm {
+.paddingSm {
   padding: var(--ds-space-4);
 }
-.pMd {
+.paddingMd {
   padding: var(--ds-space-6);
 }
-.pLg {
+.paddingLg {
   padding: var(--ds-space-8);
 }
 

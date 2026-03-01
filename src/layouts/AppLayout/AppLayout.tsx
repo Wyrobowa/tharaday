@@ -59,7 +59,9 @@ export const AppLayout = ({
         />
       )}
       <main className={styles.main}>
-        <div className={styles.container}>{children}</div>
+        <div className={styles.container} style={{ maxWidth }}>
+          {children}
+        </div>
       </main>
     </div>
   );
