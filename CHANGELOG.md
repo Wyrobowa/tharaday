@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.4](https://github.com/wyrobowa/tharaday/compare/v0.5.3...v0.5.4) (2026-03-01)
+
+
+### Features
+
+* **box:** update margin and padding with strings ([6da3421](https://github.com/wyrobowa/tharaday/commit/6da34215b8a75be06856928dbd81819c46df5612))
+* refactor ([f27738e](https://github.com/wyrobowa/tharaday/commit/f27738edec2148c1bca4febd621ff56b2a04ae1b))
+
 ### [0.5.3](https://github.com/wyrobowa/tharaday/compare/v0.5.2...v0.5.3) (2026-03-01)
 
 
