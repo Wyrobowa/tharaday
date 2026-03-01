@@ -5,8 +5,9 @@
 }
 
 .container {
+  max-width: 75rem;
   margin: 0 auto;
-  padding: 0 var(--ds-space-16);
+  padding: 0 var(--ds-space-4);
   display: flex;
   align-items: stretch;
   height: 4rem;
