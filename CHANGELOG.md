@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.5.0](https://github.com/wyrobowa/tharaday/compare/v0.4.0...v0.5.0) (2026-03-01)
+
+
+### Features
+
+* add className props ([7aea98c](https://github.com/wyrobowa/tharaday/commit/7aea98c538ba86f6321a2115e36ff4f19876be04))
+* add maxWidth props ([5e61139](https://github.com/wyrobowa/tharaday/commit/5e61139f7b9f4a710534868fb0a0fef9befe4d1f))
+
 ## [0.4.0](https://github.com/wyrobowa/tharaday/compare/v0.3.2...v0.4.0) (2026-02-27)
 
 
