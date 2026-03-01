@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.3](https://github.com/wyrobowa/tharaday/compare/v0.5.2...v0.5.3) (2026-03-01)
+
+
+### Features
+
+* **box:** remove deprecated old margin prop ([1d573d0](https://github.com/wyrobowa/tharaday/commit/1d573d054cf1e25fb27a642d3b8b3d8ff7bb6833))
+* **text:** add margin and padding ([2e9fa83](https://github.com/wyrobowa/tharaday/commit/2e9fa839fbbb74f018d933d950eeb71c3d6332af))
+
 ### [0.5.2](https://github.com/wyrobowa/tharaday/compare/v0.5.1...v0.5.2) (2026-03-01)
 
 
