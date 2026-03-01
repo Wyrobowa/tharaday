@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.5](https://github.com/wyrobowa/tharaday/compare/v0.5.4...v0.5.5) (2026-03-01)
+
+
+### Features
+
+* **navbar:** update padding ([9fb9486](https://github.com/wyrobowa/tharaday/commit/9fb94867197a08172400df74f3692acc85b7a9ba))
+
 ### [0.5.4](https://github.com/wyrobowa/tharaday/compare/v0.5.3...v0.5.4) (2026-03-01)
 
 
