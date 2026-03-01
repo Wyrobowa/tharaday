@@ -43,6 +43,13 @@ export interface BoxProps extends HTMLAttributes<HTMLElement> {
   mb?: BoxMargin;
   ml?: BoxMargin;
   mr?: BoxMargin;
+  margin?: BoxMargin;
+  marginX?: BoxMargin;
+  marginY?: BoxMargin;
+  marginTop?: BoxMargin;
+  marginBottom?: BoxMargin;
+  marginLeft?: BoxMargin;
+  marginRight?: BoxMargin;
   gap?: BoxGap;
   flexDirection?: BoxFlexDirection;
   alignItems?: BoxAlignItems;

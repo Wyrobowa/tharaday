@@ -109,9 +109,9 @@ export const FlexColumn: Story = {
 
 export const MaxWidth: Story = {
   args: {
-    children: 'This box has a max-width of 200px and is centered with mx={14}',
+    children: 'This box has a max-width of 200px and is centered with marginX={14}',
     maxWidth: '200px',
-    mx: 14,
+    marginX: 14,
     padding: 4,
     border: true,
     backgroundColor: 'info-subtle',
