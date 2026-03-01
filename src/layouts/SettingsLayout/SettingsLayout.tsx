@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import styles from './SettingsLayout.module.css';
 import type { SettingsLayoutProps } from './SettingsLayout.types.tsx';
 import { Header } from '../../components/Header/Header.tsx';
@@ -12,9 +14,10 @@ export const SettingsLayout = ({
   onLogin,
   onLogout,
   onCreateAccount,
+  className,
 }: SettingsLayoutProps) => {
   return (
-    <div className={styles.root}>
+    <div className={clsx(styles.root, className)}>
       <Header
         logo={headerLogo}
         title={headerTitle}

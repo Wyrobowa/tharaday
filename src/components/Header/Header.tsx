@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import './Header.module.css';
 import styles from './Header.module.css';
 import type { HeaderProps } from './Header.types.ts';
@@ -12,11 +14,12 @@ export const Header = ({
   onLogin,
   onLogout,
   onCreateAccount,
+  className,
 }: HeaderProps) => {
   const buttonProps = { size: 'sm', intent: 'info' } as ButtonProps;
 
   return (
-    <header id={id} className={styles.root}>
+    <header id={id} className={clsx(styles.root, className)}>
       <div className={styles.container}>
         <div className={styles.sideContainer}>
           {logo}

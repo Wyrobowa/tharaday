@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import styles from './AppLayout.module.css';
 import type { AppLayoutProps } from './AppLayout.types.ts';
 import { Header } from '../../components/Header/Header.tsx';
@@ -21,9 +23,10 @@ export const AppLayout = ({
   onLogout,
   onCreateAccount,
   onNavItemClick,
+  className,
 }: AppLayoutProps) => {
   return (
-    <div className={styles.root}>
+    <div className={clsx(styles.root, className)}>
       <Header
         logo={headerLogo}
         title={headerTitle}

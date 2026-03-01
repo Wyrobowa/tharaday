@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import styles from './DashboardLayout.module.css';
 import type { DashboardLayoutProps } from './DashboardLayout.types.tsx';
 import { Header } from '../../components/Header/Header.tsx';
@@ -13,9 +15,10 @@ export const DashboardLayout = ({
   onLogin,
   onLogout,
   onCreateAccount,
+  className,
 }: DashboardLayoutProps) => {
   return (
-    <div className={styles.root}>
+    <div className={clsx(styles.root, className)}>
       <Header
         logo={headerLogo}
         title={headerTitle}

@@ -26,6 +26,8 @@ export type TextColor =
   | 'info';
 
 export interface TextProps extends HTMLAttributes<HTMLElement> {
+  /** Additional class name */
+  className?: string;
   /** The content to display */
   children: ReactNode;
   /** The typographic style to apply */

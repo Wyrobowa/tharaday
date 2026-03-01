@@ -9,6 +9,7 @@ export interface SelectOption {
 }
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+  className?: string;
   size?: SelectSize;
   error?: boolean;
   label?: string;

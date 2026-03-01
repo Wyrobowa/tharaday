@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 export interface DashboardLayoutProps {
+  className?: string;
   headerLogo?: ReactNode;
   headerTitle?: string;
   breadcrumbs?: ReactNode;
