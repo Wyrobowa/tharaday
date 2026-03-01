@@ -6,7 +6,7 @@ import { Header } from '../../components/Header/Header.tsx';
 
 export const SettingsLayout = ({
   headerLogo,
-  headerTitle = 'Tharaday',
+  headerTitle,
   breadcrumbs,
   sidebar,
   children,
@@ -15,6 +15,7 @@ export const SettingsLayout = ({
   onLogout,
   onCreateAccount,
   className,
+  maxWidth,
 }: SettingsLayoutProps) => {
   return (
     <div className={clsx(styles.root, className)}>
@@ -25,6 +26,7 @@ export const SettingsLayout = ({
         onLogin={onLogin}
         onLogout={onLogout}
         onCreateAccount={onCreateAccount}
+        maxWidth={maxWidth}
       />
       <main className={styles.main}>
         <div className={styles.container}>

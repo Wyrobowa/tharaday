@@ -15,12 +15,13 @@ export const Header = ({
   onLogout,
   onCreateAccount,
   className,
+  maxWidth,
 }: HeaderProps) => {
   const buttonProps = { size: 'sm', intent: 'info' } as ButtonProps;
 
   return (
     <header id={id} className={clsx(styles.root, className)}>
-      <div className={styles.container}>
+      <div className={styles.container} style={{ maxWidth }}>
         <div className={styles.sideContainer}>
           {logo}
           <h1 className={styles.title}>{title}</h1>

@@ -7,6 +7,7 @@ type User = {
 export interface HeaderProps {
   id?: string;
   className?: string;
+  maxWidth?: string | number;
   logo?: ReactNode;
   title?: string;
   user?: User;

@@ -6,7 +6,7 @@ import { Header } from '../../components/Header/Header.tsx';
 
 export const DashboardLayout = ({
   headerLogo,
-  headerTitle = 'Tharaday',
+  headerTitle,
   breadcrumbs,
   actions,
   stats,
@@ -16,6 +16,7 @@ export const DashboardLayout = ({
   onLogout,
   onCreateAccount,
   className,
+  maxWidth,
 }: DashboardLayoutProps) => {
   return (
     <div className={clsx(styles.root, className)}>
@@ -26,6 +27,7 @@ export const DashboardLayout = ({
         onLogin={onLogin}
         onLogout={onLogout}
         onCreateAccount={onCreateAccount}
+        maxWidth={maxWidth}
       />
       <main className={styles.main}>
         <div className={styles.container}>

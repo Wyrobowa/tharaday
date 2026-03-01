@@ -8,6 +8,10 @@ export interface AppLayoutProps {
    */
   className?: string;
   /**
+   * Max width for header and navbar containers
+   */
+  maxWidth?: string | number;
+  /**
    * Header logo element
    */
   headerLogo?: ReactNode;

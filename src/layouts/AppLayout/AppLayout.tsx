@@ -13,7 +13,7 @@ import { NavBar } from '../../components/NavBar/NavBar.tsx';
  */
 export const AppLayout = ({
   headerLogo,
-  headerTitle = 'Tharaday',
+  headerTitle,
   user,
   navItems,
   activeNavId,
@@ -24,6 +24,7 @@ export const AppLayout = ({
   onCreateAccount,
   onNavItemClick,
   className,
+  maxWidth,
 }: AppLayoutProps) => {
   return (
     <div className={clsx(styles.root, className)}>
@@ -34,12 +35,14 @@ export const AppLayout = ({
         onLogin={onLogin}
         onLogout={onLogout}
         onCreateAccount={onCreateAccount}
+        maxWidth={maxWidth}
       />
       <NavBar
         items={navItems}
         activeId={activeNavId}
         actions={navActions}
         onItemClick={onNavItemClick}
+        maxWidth={maxWidth}
       />
       <main className={styles.main}>
         <div className={styles.container}>{children}</div>
