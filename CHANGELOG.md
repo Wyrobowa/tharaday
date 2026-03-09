@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.9](https://github.com/wyrobowa/tharaday/compare/v0.5.8...v0.5.9) (2026-03-09)
+
+
+### Features
+
+* add spacing to divider ([2c15ce8](https://github.com/wyrobowa/tharaday/commit/2c15ce8c64f0658adfa2f299fe701d4d8f3bdfb5))
+
 ### [0.5.8](https://github.com/wyrobowa/tharaday/compare/v0.5.7...v0.5.8) (2026-03-09)
 
 
