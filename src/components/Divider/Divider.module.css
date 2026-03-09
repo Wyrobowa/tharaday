@@ -9,6 +9,7 @@
   display: block;
   height: var(--divider-thickness, 1px);
   width: var(--divider-length, 100%);
+  margin-block: var(--divider-spacing, 0);
   margin-inline: var(--divider-inset, 0);
 }
 
@@ -17,5 +18,6 @@
   width: var(--divider-thickness, 1px);
   height: var(--divider-length, 100%);
   min-height: 1rem;
+  margin-inline: var(--divider-spacing, 0);
   margin-block: var(--divider-inset, 0);
 }

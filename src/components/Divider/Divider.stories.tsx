@@ -25,11 +25,21 @@ export const Inset: Story = {
   },
 };
 
+export const Spacing: Story = {
+  render: () => (
+    <Box>
+      <Text>Above content</Text>
+      <Divider spacing="1rem" />
+      <Text>Below content</Text>
+    </Box>
+  ),
+};
+
 export const Vertical: Story = {
   render: () => (
     <Box display="flex" alignItems="center" gap={4} height="64px">
       <Text>Left section</Text>
-      <Divider orientation="vertical" />
+      <Divider orientation="vertical" spacing="1rem" />
       <Text>Right section</Text>
     </Box>
   ),

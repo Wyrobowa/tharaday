@@ -11,6 +11,7 @@ export const Divider = ({
   orientation = 'horizontal',
   thickness,
   length,
+  spacing,
   inset,
   className,
   style,
@@ -20,6 +21,7 @@ export const Divider = ({
     ...style,
     '--divider-thickness': toCssValue(thickness),
     '--divider-length': toCssValue(length),
+    '--divider-spacing': toCssValue(spacing),
     '--divider-inset': toCssValue(inset),
   } as CSSProperties;
 
