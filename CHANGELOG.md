@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.11](https://github.com/wyrobowa/tharaday/compare/v0.5.10...v0.5.11) (2026-03-09)
+
+
+### Features
+
+* add slider component ([0602ed4](https://github.com/wyrobowa/tharaday/commit/0602ed41a520d6b8b674d0886b25d1d904e39577))
+
 ### [0.5.10](https://github.com/wyrobowa/tharaday/compare/v0.5.9...v0.5.10) (2026-03-09)
 
 
