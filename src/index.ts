@@ -50,6 +50,8 @@ export type {
   DropdownOption,
   DropdownSize,
 } from './components/Dropdown/Dropdown.types.ts';
+export { Divider } from './components/Divider/Divider.tsx';
+export type { DividerProps, DividerOrientation } from './components/Divider/Divider.types.ts';
 export { Header } from './components/Header/Header.tsx';
 export type { HeaderProps } from './components/Header/Header.types.ts';
 export { NavBar } from './components/NavBar/NavBar.tsx';

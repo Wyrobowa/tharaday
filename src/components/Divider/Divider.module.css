@@ -1,0 +1,21 @@
+.root {
+  border: 0;
+  background-color: var(--ds-border-1);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.horizontal {
+  display: block;
+  height: var(--divider-thickness, 1px);
+  width: var(--divider-length, 100%);
+  margin-inline: var(--divider-inset, 0);
+}
+
+.vertical {
+  display: inline-block;
+  width: var(--divider-thickness, 1px);
+  height: var(--divider-length, 100%);
+  min-height: 1rem;
+  margin-block: var(--divider-inset, 0);
+}
