@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.10](https://github.com/wyrobowa/tharaday/compare/v0.5.9...v0.5.10) (2026-03-09)
+
+
+### Bug Fixes
+
+* divider styles ([fe64aea](https://github.com/wyrobowa/tharaday/commit/fe64aea16ab16fc40ed647cefc40d80a88287ff8))
+
 ### [0.5.9](https://github.com/wyrobowa/tharaday/compare/v0.5.8...v0.5.9) (2026-03-09)
 
 
