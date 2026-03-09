@@ -75,6 +75,8 @@ export type {
   ProgressBarSize,
   ProgressBarIntent,
 } from './components/ProgressBar/ProgressBar.types.ts';
+export { Slider } from './components/Slider/Slider.tsx';
+export type { SliderProps, SliderSize, SliderValue } from './components/Slider/Slider.types.ts';
 export { RadioButton } from './components/RadioButton/RadioButton.tsx';
 export type { RadioButtonProps } from './components/RadioButton/RadioButton.types.ts';
 export { Skeleton } from './components/Skeleton/Skeleton.tsx';
