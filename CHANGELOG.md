@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.8](https://github.com/wyrobowa/tharaday/compare/v0.5.7...v0.5.8) (2026-03-09)
+
+
+### Features
+
+* add divider component ([8b1b8bf](https://github.com/wyrobowa/tharaday/commit/8b1b8bf261d199b0917389b6f4811681c8b000b7))
+* update header ([d7c20a5](https://github.com/wyrobowa/tharaday/commit/d7c20a5a724a141cda27b6b0320ad479788ac82f))
+
 ### [0.5.7](https://github.com/wyrobowa/tharaday/compare/v0.5.6...v0.5.7) (2026-03-01)
 
 
