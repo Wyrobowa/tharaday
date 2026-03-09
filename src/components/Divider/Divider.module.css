@@ -1,4 +1,9 @@
 .root {
+  --divider-thickness: 1px;
+  --divider-length: 100%;
+  --divider-spacing: 0;
+  --divider-inset: 0;
+
   border: 0;
   background-color: var(--ds-border-1);
   margin: 0;
@@ -7,17 +12,17 @@
 
 .horizontal {
   display: block;
-  height: var(--divider-thickness, 1px);
-  width: var(--divider-length, 100%);
-  margin-block: var(--divider-spacing, 0);
-  margin-inline: var(--divider-inset, 0);
+  height: var(--divider-thickness);
+  width: var(--divider-length);
+  margin-block: var(--divider-spacing);
+  margin-inline: var(--divider-inset);
 }
 
 .vertical {
   display: inline-block;
-  width: var(--divider-thickness, 1px);
-  height: var(--divider-length, 100%);
+  width: var(--divider-thickness);
+  height: var(--divider-length);
   min-height: 1rem;
-  margin-inline: var(--divider-spacing, 0);
-  margin-block: var(--divider-inset, 0);
+  margin-inline: var(--divider-spacing);
+  margin-block: var(--divider-inset);
 }
