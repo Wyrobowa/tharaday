@@ -128,6 +128,10 @@ export { Textarea } from './components/Textarea/Textarea.tsx';
 export type { TextareaProps, TextareaSize } from './components/Textarea/Textarea.types.ts';
 export { Tooltip } from './components/Tooltip/Tooltip.tsx';
 export type { TooltipProps, TooltipPosition } from './components/Tooltip/Tooltip.types.ts';
+export { Tree } from './components/Tree/Tree.tsx';
+export { TreeItem } from './components/Tree/TreeItem.tsx';
+export type { TreeProps } from './components/Tree/Tree.types.ts';
+export type { TreeItemProps } from './components/Tree/TreeItem.types.ts';
 
 // layouts
 export { AppLayout } from './layouts/AppLayout/AppLayout.tsx';
