@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.6.0](https://github.com/wyrobowa/tharaday/compare/v0.5.11...v0.6.0) (2026-03-13)
+
+
+### Features
+
+* add list component ([3953122](https://github.com/wyrobowa/tharaday/commit/395312290cfc00671964e337c27be132e92d4bc3))
+* add tree component ([5d7b651](https://github.com/wyrobowa/tharaday/commit/5d7b6512db9af389ef5b3b778231266739ae6c98))
+* update slider ([2d79d26](https://github.com/wyrobowa/tharaday/commit/2d79d260994fa6758655a14f668ef9b121acdb1d))
+
 ### [0.5.11](https://github.com/wyrobowa/tharaday/compare/v0.5.10...v0.5.11) (2026-03-09)
 
 
