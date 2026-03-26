@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.6.3](https://github.com/wyrobowa/tharaday/compare/v0.6.2...v0.6.3) (2026-03-26)
+
 ### [0.6.2](https://github.com/wyrobowa/tharaday/compare/v0.6.1...v0.6.2) (2026-03-23)
 
 ### [0.6.1](https://github.com/wyrobowa/tharaday/compare/v0.6.0...v0.6.1) (2026-03-22)
