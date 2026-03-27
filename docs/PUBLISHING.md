@@ -10,27 +10,45 @@ npm run build
 
 ## Release and publish
 
-This repo uses `standard-version` to bump the version, update `CHANGELOG.md`, and create a git tag.
+This repo uses [`release-it`](https://github.com/release-it/release-it) with [`@release-it/conventional-changelog`](https://github.com/release-it/conventional-changelog) to bump the version, update `CHANGELOG.md`, commit, tag, and push — all in one command.
 
-1.  **Generate Release**: Pick one of the following to bump version and generate changelog:
+### How it works
+
+1. **Run a release command locally** (see options below)
+2. release-it bumps the version in `package.json`, updates `CHANGELOG.md` from conventional commits, creates a git commit and a `v*` tag, then pushes both to the remote automatically
+3. **The `release.yml` GitHub Actions workflow triggers on the `v*` tag** and handles the rest: creates a GitHub Release and publishes to npmjs
+
+### Release commands
 
 ```bash
+# Auto-detect bump from conventional commits (recommended)
 npm run release
-# or explicit bump
-npm run release:patch
-npm run release:minor
-npm run release:major
+
+# Explicit bump type
+npm run release:patch   # 0.0.x — bug fixes
+npm run release:minor   # 0.x.0 — new features
+npm run release:major   # x.0.0 — breaking changes
+
+# Pre-releases
+npm run release:alpha   # e.g. 1.0.0-alpha.0
+npm run release:beta    # e.g. 1.0.0-beta.0
 ```
 
-2.  **Push and Automate**: Push the commit and tags:
+release-it is interactive — it will show you what it's about to do and ask for confirmation before committing, tagging, and pushing.
 
-```bash
-git push --follow-tags
-```
+### Commit message convention
 
-**The GitHub Actions release workflow automatically publishes to npmjs** and creates a GitHub Release when it sees a `v*` tag. This is the **recommended** way to publish.
+Changelog generation reads [Conventional Commits](https://www.conventionalcommits.org/). Use these prefixes:
 
-### Manual publishing (Emergency only)
+| Prefix                                            | Changelog section      | Bump  |
+| ------------------------------------------------- | ---------------------- | ----- |
+| `feat:`                                           | Features               | minor |
+| `fix:`                                            | Bug Fixes              | patch |
+| `perf:`                                           | Performance            | patch |
+| `chore:`, `docs:`, `style:`, `refactor:`, `test:` | — (no changelog entry) | patch |
+| `BREAKING CHANGE:` (footer) or `feat!:` / `fix!:` | Breaking Changes       | major |
+
+### Manual publishing (emergency only)
 
 To publish manually from your local machine (bypassing CI):
 
@@ -38,7 +56,7 @@ To publish manually from your local machine (bypassing CI):
 npm run publish:npm
 ```
 
-**Note**: This command uses `--userconfig /dev/null` by default to prevent accidental overrides of your local `.npmrc`. If you genuinely need to publish manually, ensure you are logged in to npm (`npm login`) and be aware that you might need to provide a token or configuration if your environment requires it. Usually, manual publishing is discouraged in favor of the CI/CD flow.
+**Note**: This command uses `--userconfig /dev/null` to prevent accidental overrides from a local `.npmrc`. Ensure you are logged in to npm (`npm login`) and have the required token.
 
 ## Notes on registries
 
