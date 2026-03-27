@@ -1,12 +1,28 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 ### [0.6.3](https://github.com/wyrobowa/tharaday/compare/v0.6.2...v0.6.3) (2026-03-26)
 
+
+### Chores
+
+* update packages ([9e92120](https://github.com/wyrobowa/tharaday/commit/9e921205c64aa2f2a409f022ad823682f3f3ca73))
+
 ### [0.6.2](https://github.com/wyrobowa/tharaday/compare/v0.6.1...v0.6.2) (2026-03-23)
 
+
+### Chores
+
+* bump packages ([152a825](https://github.com/wyrobowa/tharaday/commit/152a8257d4ddc6e8054b79dbeeba153013ed7da3))
+* bump react, storybook, and type dependencies ([6e36ba1](https://github.com/wyrobowa/tharaday/commit/6e36ba1f3804a21d02cf65215d1418103ea96103))
+
 ### [0.6.1](https://github.com/wyrobowa/tharaday/compare/v0.6.0...v0.6.1) (2026-03-22)
+
+
+### Chores
+
+* bump eslint and typescript-eslint dependencies ([4edb727](https://github.com/wyrobowa/tharaday/commit/4edb72719d28402ae174932721b8a5aef1c13880))
 
 ## [0.6.0](https://github.com/wyrobowa/tharaday/compare/v0.5.11...v0.6.0) (2026-03-13)
 
@@ -16,6 +32,11 @@ All notable changes to this project will be documented in this file. See [standa
 * add list component ([3953122](https://github.com/wyrobowa/tharaday/commit/395312290cfc00671964e337c27be132e92d4bc3))
 * add tree component ([5d7b651](https://github.com/wyrobowa/tharaday/commit/5d7b6512db9af389ef5b3b778231266739ae6c98))
 * update slider ([2d79d26](https://github.com/wyrobowa/tharaday/commit/2d79d260994fa6758655a14f668ef9b121acdb1d))
+
+
+### Chores
+
+* update packages ([f98356c](https://github.com/wyrobowa/tharaday/commit/f98356c37ca8bf91535c79fd2fe69c055429de54))
 
 ### [0.5.11](https://github.com/wyrobowa/tharaday/compare/v0.5.10...v0.5.11) (2026-03-09)
 
@@ -83,6 +104,11 @@ All notable changes to this project will be documented in this file. See [standa
 * **box:** remove deprecated old margin prop ([1d573d0](https://github.com/wyrobowa/tharaday/commit/1d573d054cf1e25fb27a642d3b8b3d8ff7bb6833))
 * **text:** add margin and padding ([2e9fa83](https://github.com/wyrobowa/tharaday/commit/2e9fa839fbbb74f018d933d950eeb71c3d6332af))
 
+
+### Chores
+
+* update deprecated packages ([6cdf25d](https://github.com/wyrobowa/tharaday/commit/6cdf25d63e6c4688d03638752b5f4c26344b5431))
+
 ### [0.5.2](https://github.com/wyrobowa/tharaday/compare/v0.5.1...v0.5.2) (2026-03-01)
 
 
@@ -112,6 +138,12 @@ All notable changes to this project will be documented in this file. See [standa
 
 * **inputs:** add fullWidth prop to input, select and textarea ([0507354](https://github.com/wyrobowa/tharaday/commit/050735402e74664cc7ea09feb88016d02d928178))
 
+
+### Chores
+
+* update dependabot and packages ([6a218ca](https://github.com/wyrobowa/tharaday/commit/6a218caf8245ea7884dc4877a41e813536b7fd39))
+* bump the dependencies group across 1 directory with 4 updates ([f38b1b2](https://github.com/wyrobowa/tharaday/commit/f38b1b224356c4733119ddc002822971e404d447))
+
 ### [0.3.2](https://github.com/wyrobowa/tharaday/compare/v0.3.1...v0.3.2) (2026-02-27)
 
 
@@ -119,12 +151,22 @@ All notable changes to this project will be documented in this file. See [standa
 
 * **navbar:** update margins ([67516f9](https://github.com/wyrobowa/tharaday/commit/67516f950a1bb54dbc29b2b9d76bb6cec5833ed1))
 
+
+### Chores
+
+* update documentation ([461ab05](https://github.com/wyrobowa/tharaday/commit/461ab05b2148ec780f7ac335eecbc1b4db73e657))
+
 ### [0.3.1](https://github.com/wyrobowa/tharaday/compare/v0.3.0...v0.3.1) (2026-02-26)
 
 
 ### Features
 
 * update css tokens for primary pallete ([99225e9](https://github.com/wyrobowa/tharaday/commit/99225e9fd906d16e5aba7d8c5ce7b0ee89ebafcf))
+
+
+### Chores
+
+* update packages ([1dc7715](https://github.com/wyrobowa/tharaday/commit/1dc771529a730da6ae774176df16c28c0853e5e9))
 
 ## [0.3.0](https://github.com/wyrobowa/tharaday/compare/v0.2.1...v0.3.0) (2026-02-04)
 
@@ -134,12 +176,23 @@ All notable changes to this project will be documented in this file. See [standa
 * add new themes ([13ad861](https://github.com/wyrobowa/tharaday/commit/13ad861dc85b07626527d4ae4e0880e4cf3a3c83))
 * update retro themes ([2c7d8ce](https://github.com/wyrobowa/tharaday/commit/2c7d8ce290768e1f77dbd49f30c9dbbe79a3984e))
 
+
+### Chores
+
+* update release scripts ([c3490c5](https://github.com/wyrobowa/tharaday/commit/c3490c5c9493f8bc6affe482f9f20e9493dd7471))
+
 ### [0.2.1](https://github.com/wyrobowa/tharaday/compare/v0.2.0...v0.2.1) (2026-02-03)
 
 
 ### Features
 
 * update box props - gap ([c42af52](https://github.com/wyrobowa/tharaday/commit/c42af52d0b724609a0f4527c944047d9c2d6c9c3))
+
+
+### Chores
+
+* update packages ([bff57fe](https://github.com/wyrobowa/tharaday/commit/bff57fe43f6ebefa8ae5f32d2f6aad9c45cc23e8))
+* update packages ([9896251](https://github.com/wyrobowa/tharaday/commit/9896251ded9023fb3f4f69ac0ff2cba20f6eb702))
 
 ## [0.2.0](https://github.com/wyrobowa/tharaday/compare/v0.1.1...v0.2.0) (2026-02-02)
 
@@ -153,30 +206,52 @@ All notable changes to this project will be documented in this file. See [standa
 
 * loosing focus from input in modal ([a0e83a9](https://github.com/wyrobowa/tharaday/commit/a0e83a9e6089e56c50798c48a245b72d42126f95))
 
-### [0.1.1](https://github.com/wyrobowa/tharaday/compare/v0.1.0...v0.1.1) (2026-01-31)
+### [0.1.1](https://github.com/wyrobowa/tharaday/compare/v0.1.0...v0.1.1) (2026-02-01)
 
 
 ### Features
 
 * update pkg name ([ada6bb6](https://github.com/wyrobowa/tharaday/commit/ada6bb68c38919238b97acc908752c0d2acfdef0))
 
-## [0.1.0](https://github.com/wyrobowa/tharaday/compare/v0.0.2...v0.1.0) (2026-01-31)
-
-### Features
-
-- add dropdown component ([82d40e1](https://github.com/wyrobowa/tharaday/commit/82d40e1590ad2a1920ac77761f2ea483c9d118aa))
-- add retro theme ([31a5c79](https://github.com/wyrobowa/tharaday/commit/31a5c79115352b4f4381f76e741bf9a316a4ae0e))
-- add stepper component ([70817bc](https://github.com/wyrobowa/tharaday/commit/70817bcd14f84bd687efc296a367d952fc1b6f2d))
-- update default colors ([c150ea9](https://github.com/wyrobowa/tharaday/commit/c150ea971c027f1d23e723a9da81a7348510fc96))
-- update dropdown component with accessibility ([1ed449c](https://github.com/wyrobowa/tharaday/commit/1ed449c44250b1f4dd92fd47f5020043a00cece4))
-- update stepper component with accessibility ([4b199aa](https://github.com/wyrobowa/tharaday/commit/4b199aa2b2535de97615f3e3e2486cbdbd457dff))
-
-## [0.0.2](https://github.com/wyrobowa/tharaday/compare/v0.0.1...v0.0.2) (2026-01-29)
 
 ### Chores
 
-- update release action and docs ([8f49137](https://github.com/Wyrobowa/tharaday/commit/8f491377be9376d52a3a5ad74d460e2e9cf2a246))
+* add prettier ignore ([22e5dc6](https://github.com/wyrobowa/tharaday/commit/22e5dc660042cb3aea623fae77af5e3fbe260fb6))
+* adjust publishing to npm ([d6c7670](https://github.com/wyrobowa/tharaday/commit/d6c767005fa1c3fe45cbe051965687b8b72bf61a))
+* remove pkg scope ([d9a2012](https://github.com/wyrobowa/tharaday/commit/d9a2012d0572cc06638f44a109402aed799ebf91))
+* cleanup version and changelog ([c623034](https://github.com/wyrobowa/tharaday/commit/c623034e287e710d707dccb0d58f1a8707fcf61c))
+* add publishing to npm ([3128960](https://github.com/wyrobowa/tharaday/commit/3128960a69aae6858f9f9e2df7916efbbfa71b3e))
+* add husky and checks before committing + code prettier fixes ([d1c4b5c](https://github.com/wyrobowa/tharaday/commit/d1c4b5cc89fe3bad532189fef739f3bad1db8730))
+* update packages ([1978611](https://github.com/wyrobowa/tharaday/commit/19786118bb9eee22a8f447dc3a9b2f8d9c6562c7))
+* add author and update packages ([b27e5ab](https://github.com/wyrobowa/tharaday/commit/b27e5abf5e3f4aaa3f366a4426be3f5dcc06d694))
+* update changelog ([58ca4ad](https://github.com/wyrobowa/tharaday/commit/58ca4adafb42f6e9fb68337aa5dd47d335397b8a))
+
+## [0.1.0](https://github.com/wyrobowa/tharaday/compare/v0.0.2...v0.1.0) (2026-01-31)
+
+
+### Features
+
+* add dropdown component ([82d40e1](https://github.com/wyrobowa/tharaday/commit/82d40e1590ad2a1920ac77761f2ea483c9d118aa))
+* add retro theme ([31a5c79](https://github.com/wyrobowa/tharaday/commit/31a5c79115352b4f4381f76e741bf9a316a4ae0e))
+* add stepper component ([70817bc](https://github.com/wyrobowa/tharaday/commit/70817bcd14f84bd687efc296a367d952fc1b6f2d))
+* update default colors ([c150ea9](https://github.com/wyrobowa/tharaday/commit/c150ea971c027f1d23e723a9da81a7348510fc96))
+* update dropdown component with accessibility ([1ed449c](https://github.com/wyrobowa/tharaday/commit/1ed449c44250b1f4dd92fd47f5020043a00cece4))
+* update stepper component with accessibility ([4b199aa](https://github.com/wyrobowa/tharaday/commit/4b199aa2b2535de97615f3e3e2486cbdbd457dff))
+
+
+### Chores
+
+* update docs ([c802929](https://github.com/wyrobowa/tharaday/commit/c802929e546ee36f6241df626f15cd4d05aa8a91))
+* update layout stories path ([029d3b3](https://github.com/wyrobowa/tharaday/commit/029d3b39b5f3eb6079d8e25eb387a94c0a626054))
+* update docs ([c3801f8](https://github.com/wyrobowa/tharaday/commit/c3801f838e5c6c47dfae611d987bda378ca15cdf))
+
+## [0.0.2](https://github.com/wyrobowa/tharaday/compare/v0.0.1...v0.0.2) (2026-01-29)
+
+
+### Chores
+
+* update release action and docs ([8f49137](https://github.com/Wyrobowa/tharaday/commit/8f491377be9376d52a3a5ad74d460e2e9cf2a246))
 
 ## 0.0.1 (2026-01-29)
 
-- init project ([4ee19ab](https://github.com/Wyrobowa/tharaday/commit/4ee19abd8474742d6cde350a255396dc7dec0823))
+* init project ([4ee19ab](https://github.com/Wyrobowa/tharaday/commit/4ee19abd8474742d6cde350a255396dc7dec0823))
