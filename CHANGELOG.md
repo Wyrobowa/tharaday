@@ -1,5 +1,21 @@
 # Changelog
 
+# [0.7.0](https://github.com/Wyrobowa/tharaday/compare/v0.6.3...v0.7.0) (2026-03-27)
+
+
+### Bug Fixes
+
+* **build:** exclude test files from build tsconfig and add tsconfig.test.json ([52c45ce](https://github.com/Wyrobowa/tharaday/commit/52c45ce629d521ebab46dbf03a8fbca0a8b68cb3))
+* **deps:** scope undici override to release-it and add missing @testing-library/dom ([717d502](https://github.com/Wyrobowa/tharaday/commit/717d5024646818af3cbaab5bd9860a89df2d1600))
+* **dropdown:** replace React.KeyboardEvent namespace with named import ([0214c20](https://github.com/Wyrobowa/tharaday/commit/0214c20af0b6790f85d0d804ccbb247cec6ea599))
+* **tokens:** replace hardcoded orange scale with color-mix() ([5f3d2b4](https://github.com/Wyrobowa/tharaday/commit/5f3d2b46283c116c824a36c381b7f17f72c1b193))
+* **tooltip:** always render tooltip in DOM to fix aria-describedby ([9cef5b7](https://github.com/Wyrobowa/tharaday/commit/9cef5b74e806d8cebf62e5bf3ba2263f6b4020ae))
+
+
+### Features
+
+* **button:** implement isLoading prop with spinner and aria-busy ([81c2879](https://github.com/Wyrobowa/tharaday/commit/81c2879d3127d701ec060701a200e3193166622f))
+
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 ### [0.6.3](https://github.com/wyrobowa/tharaday/compare/v0.6.2...v0.6.3) (2026-03-26)
