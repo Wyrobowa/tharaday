@@ -1,7 +1,8 @@
 /* Explicit layer order: tokens < theme */
 @layer ds.tokens, ds.theme;
 
-/* Design tokens: primitives (tokens.css) → theme semantics (themes/*.css) */
+/* Design tokens: primitives (palette.css, tokens.css) → theme semantics (themes/*.css) */
+@import 'palette.css' layer(ds.tokens);
 @import 'tokens.css' layer(ds.tokens);
 @import 'themes/light.css' layer(ds.theme);
 @import 'themes/dark.css' layer(ds.theme);

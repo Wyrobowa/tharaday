@@ -20,8 +20,8 @@
 }
 
 .dark {
-  background-color: var(--neutral-900);
-  color: var(--neutral-0);
+  background-color: var(--ds-p-neutral-900);
+  color: var(--ds-p-neutral-0);
 }
 
 .light {
@@ -75,7 +75,7 @@
 }
 
 .top.dark::after {
-  border-color: var(--neutral-900) transparent transparent transparent;
+  border-color: var(--ds-p-neutral-900) transparent transparent transparent;
 }
 
 .top.light::after {
@@ -89,7 +89,7 @@
 }
 
 .bottom.dark::after {
-  border-color: transparent transparent var(--neutral-900) transparent;
+  border-color: transparent transparent var(--ds-p-neutral-900) transparent;
 }
 
 .bottom.light::after {
@@ -103,7 +103,7 @@
 }
 
 .left.dark::after {
-  border-color: transparent transparent transparent var(--neutral-900);
+  border-color: transparent transparent transparent var(--ds-p-neutral-900);
 }
 
 .left.light::after {
@@ -117,7 +117,7 @@
 }
 
 .right.dark::after {
-  border-color: transparent var(--neutral-900) transparent transparent;
+  border-color: transparent var(--ds-p-neutral-900) transparent transparent;
 }
 
 .right.light::after {

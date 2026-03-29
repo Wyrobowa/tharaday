@@ -1,0 +1,71 @@
+:root {
+  /* Neutral */
+  --ds-p-neutral-0: #ffffff;
+  --ds-p-neutral-50: #fafafa;
+  --ds-p-neutral-100: #f5f5f5;
+  --ds-p-neutral-200: #eeeeee;
+  --ds-p-neutral-300: #e0e0e0;
+  --ds-p-neutral-400: #a5a5ae;
+  --ds-p-neutral-500: #7b7b85;
+  --ds-p-neutral-600: #63636e;
+  --ds-p-neutral-700: #424249;
+  --ds-p-neutral-800: #323237;
+  --ds-p-neutral-900: #242429;
+  --ds-p-neutral-950: #09090b;
+
+  /* Blue */
+  --ds-p-blue: #637ab3;
+  --ds-p-blue-50: color-mix(in srgb, var(--ds-p-blue) 10%, #ffffff);
+  --ds-p-blue-100: color-mix(in srgb, var(--ds-p-blue) 20%, #ffffff);
+  --ds-p-blue-200: color-mix(in srgb, var(--ds-p-blue) 35%, #ffffff);
+  --ds-p-blue-300: color-mix(in srgb, var(--ds-p-blue) 55%, #ffffff);
+  --ds-p-blue-400: color-mix(in srgb, var(--ds-p-blue) 75%, #ffffff);
+  --ds-p-blue-500: var(--ds-p-blue);
+  --ds-p-blue-600: color-mix(in srgb, var(--ds-p-blue) 85%, #000000);
+  --ds-p-blue-700: color-mix(in srgb, var(--ds-p-blue) 70%, #000000);
+  --ds-p-blue-800: color-mix(in srgb, var(--ds-p-blue) 55%, #000000);
+  --ds-p-blue-900: color-mix(in srgb, var(--ds-p-blue) 40%, #000000);
+  --ds-p-blue-950: color-mix(in srgb, var(--ds-p-blue) 25%, #000000);
+
+  /* Green */
+  --ds-p-green: #64af76;
+  --ds-p-green-50: color-mix(in srgb, var(--ds-p-green) 10%, #ffffff);
+  --ds-p-green-100: color-mix(in srgb, var(--ds-p-green) 20%, #ffffff);
+  --ds-p-green-200: color-mix(in srgb, var(--ds-p-green) 35%, #ffffff);
+  --ds-p-green-300: color-mix(in srgb, var(--ds-p-green) 55%, #ffffff);
+  --ds-p-green-400: color-mix(in srgb, var(--ds-p-green) 75%, #ffffff);
+  --ds-p-green-500: var(--ds-p-green);
+  --ds-p-green-600: color-mix(in srgb, var(--ds-p-green) 85%, #000000);
+  --ds-p-green-700: color-mix(in srgb, var(--ds-p-green) 70%, #000000);
+  --ds-p-green-800: color-mix(in srgb, var(--ds-p-green) 55%, #000000);
+  --ds-p-green-900: color-mix(in srgb, var(--ds-p-green) 40%, #000000);
+  --ds-p-green-950: color-mix(in srgb, var(--ds-p-green) 25%, #000000);
+
+  /* Red */
+  --ds-p-red: #d55a5a;
+  --ds-p-red-50: color-mix(in srgb, var(--ds-p-red) 10%, #ffffff);
+  --ds-p-red-100: color-mix(in srgb, var(--ds-p-red) 20%, #ffffff);
+  --ds-p-red-200: color-mix(in srgb, var(--ds-p-red) 35%, #ffffff);
+  --ds-p-red-300: color-mix(in srgb, var(--ds-p-red) 55%, #ffffff);
+  --ds-p-red-400: color-mix(in srgb, var(--ds-p-red) 75%, #ffffff);
+  --ds-p-red-500: var(--ds-p-red);
+  --ds-p-red-600: color-mix(in srgb, var(--ds-p-red) 85%, #000000);
+  --ds-p-red-700: color-mix(in srgb, var(--ds-p-red) 70%, #000000);
+  --ds-p-red-800: color-mix(in srgb, var(--ds-p-red) 55%, #000000);
+  --ds-p-red-900: color-mix(in srgb, var(--ds-p-red) 40%, #000000);
+  --ds-p-red-950: color-mix(in srgb, var(--ds-p-red) 25%, #000000);
+
+  /* Orange */
+  --ds-p-orange: #bf914f;
+  --ds-p-orange-50: color-mix(in srgb, var(--ds-p-orange) 10%, #ffffff);
+  --ds-p-orange-100: color-mix(in srgb, var(--ds-p-orange) 20%, #ffffff);
+  --ds-p-orange-200: color-mix(in srgb, var(--ds-p-orange) 35%, #ffffff);
+  --ds-p-orange-300: color-mix(in srgb, var(--ds-p-orange) 55%, #ffffff);
+  --ds-p-orange-400: color-mix(in srgb, var(--ds-p-orange) 75%, #ffffff);
+  --ds-p-orange-500: var(--ds-p-orange);
+  --ds-p-orange-600: color-mix(in srgb, var(--ds-p-orange) 85%, #000000);
+  --ds-p-orange-700: color-mix(in srgb, var(--ds-p-orange) 70%, #000000);
+  --ds-p-orange-800: color-mix(in srgb, var(--ds-p-orange) 55%, #000000);
+  --ds-p-orange-900: color-mix(in srgb, var(--ds-p-orange) 40%, #000000);
+  --ds-p-orange-950: color-mix(in srgb, var(--ds-p-orange) 25%, #000000);
+}
