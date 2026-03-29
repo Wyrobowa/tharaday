@@ -95,13 +95,13 @@
 }
 
 [data-orientation='horizontal'] .connector {
-  height: 2px;
+  height: var(--ds-border-width-2);
   flex: 1;
   margin-left: var(--ds-space-3);
 }
 
 [data-orientation='vertical'] .connector {
-  width: 2px;
+  width: var(--ds-border-width-2);
   height: var(--ds-space-8);
   margin-left: calc(var(--stepper-marker-size) / 2 - 1px);
   margin-top: var(--ds-space-2);
