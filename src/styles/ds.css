@@ -4,6 +4,8 @@
 /* Design tokens: primitives (palette.css, tokens.css) → theme semantics (themes/*.css) */
 @import 'palette.css' layer(ds.tokens);
 @import 'tokens.css' layer(ds.tokens);
+@import 'themes/retro-palette.css' layer(ds.tokens);
+@import 'themes/sanzo-152-palette.css' layer(ds.tokens);
 @import 'themes/light.css' layer(ds.theme);
 @import 'themes/dark.css' layer(ds.theme);
 @import 'themes/retro-light.css' layer(ds.theme);

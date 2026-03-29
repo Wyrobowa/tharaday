@@ -1,0 +1,85 @@
+:root {
+  --retro-yellow: #faca78;
+  --retro-orange: #f48028;
+  --retro-red: #dd5544;
+  --retro-brown: #7f5344;
+  --retro-teal: #68c7c1;
+  --retro-green: #787c54;
+
+  --retro-gray-50: #f7f7f5;
+  --retro-gray-100: #e3e3dc;
+  --retro-gray-200: #cfcfc5;
+  --retro-gray-300: #b9b9ae;
+  --retro-gray-400: #a3a398;
+  --retro-gray-500: #8d8d82;
+  --retro-gray-600: #717168;
+  --retro-gray-700: #56564f;
+  --retro-gray-800: #3c3c37;
+  --retro-gray-900: #21211e;
+
+  --retro-yellow-50: color-mix(in srgb, var(--retro-yellow) 10%, #ffffff);
+  --retro-yellow-100: color-mix(in srgb, var(--retro-yellow) 20%, #ffffff);
+  --retro-yellow-200: color-mix(in srgb, var(--retro-yellow) 35%, #ffffff);
+  --retro-yellow-300: color-mix(in srgb, var(--retro-yellow) 55%, #ffffff);
+  --retro-yellow-400: color-mix(in srgb, var(--retro-yellow) 75%, #ffffff);
+  --retro-yellow-500: var(--retro-yellow);
+  --retro-yellow-600: color-mix(in srgb, var(--retro-yellow) 85%, #000000);
+  --retro-yellow-700: color-mix(in srgb, var(--retro-yellow) 70%, #000000);
+  --retro-yellow-800: color-mix(in srgb, var(--retro-yellow) 55%, #000000);
+  --retro-yellow-900: color-mix(in srgb, var(--retro-yellow) 40%, #000000);
+
+  --retro-orange-50: color-mix(in srgb, var(--retro-orange) 10%, #ffffff);
+  --retro-orange-100: color-mix(in srgb, var(--retro-orange) 20%, #ffffff);
+  --retro-orange-200: color-mix(in srgb, var(--retro-orange) 35%, #ffffff);
+  --retro-orange-300: color-mix(in srgb, var(--retro-orange) 55%, #ffffff);
+  --retro-orange-400: color-mix(in srgb, var(--retro-orange) 75%, #ffffff);
+  --retro-orange-500: var(--retro-orange);
+  --retro-orange-600: color-mix(in srgb, var(--retro-orange) 85%, #000000);
+  --retro-orange-700: color-mix(in srgb, var(--retro-orange) 70%, #000000);
+  --retro-orange-800: color-mix(in srgb, var(--retro-orange) 55%, #000000);
+  --retro-orange-900: color-mix(in srgb, var(--retro-orange) 40%, #000000);
+
+  --retro-brown-50: color-mix(in srgb, var(--retro-brown) 10%, #ffffff);
+  --retro-brown-100: color-mix(in srgb, var(--retro-brown) 20%, #ffffff);
+  --retro-brown-200: color-mix(in srgb, var(--retro-brown) 35%, #ffffff);
+  --retro-brown-300: color-mix(in srgb, var(--retro-brown) 55%, #ffffff);
+  --retro-brown-400: color-mix(in srgb, var(--retro-brown) 75%, #ffffff);
+  --retro-brown-500: var(--retro-brown);
+  --retro-brown-600: color-mix(in srgb, var(--retro-brown) 85%, #000000);
+  --retro-brown-700: color-mix(in srgb, var(--retro-brown) 70%, #000000);
+  --retro-brown-800: color-mix(in srgb, var(--retro-brown) 55%, #000000);
+  --retro-brown-900: color-mix(in srgb, var(--retro-brown) 40%, #000000);
+
+  --retro-teal-50: color-mix(in srgb, var(--retro-teal) 10%, #ffffff);
+  --retro-teal-100: color-mix(in srgb, var(--retro-teal) 20%, #ffffff);
+  --retro-teal-200: color-mix(in srgb, var(--retro-teal) 35%, #ffffff);
+  --retro-teal-300: color-mix(in srgb, var(--retro-teal) 55%, #ffffff);
+  --retro-teal-400: color-mix(in srgb, var(--retro-teal) 75%, #ffffff);
+  --retro-teal-500: var(--retro-teal);
+  --retro-teal-600: color-mix(in srgb, var(--retro-teal) 85%, #000000);
+  --retro-teal-700: color-mix(in srgb, var(--retro-teal) 70%, #000000);
+  --retro-teal-800: color-mix(in srgb, var(--retro-teal) 55%, #000000);
+  --retro-teal-900: color-mix(in srgb, var(--retro-teal) 40%, #000000);
+
+  --retro-green-50: color-mix(in srgb, var(--retro-green) 10%, #ffffff);
+  --retro-green-100: color-mix(in srgb, var(--retro-green) 20%, #ffffff);
+  --retro-green-200: color-mix(in srgb, var(--retro-green) 35%, #ffffff);
+  --retro-green-300: color-mix(in srgb, var(--retro-green) 55%, #ffffff);
+  --retro-green-400: color-mix(in srgb, var(--retro-green) 75%, #ffffff);
+  --retro-green-500: var(--retro-green);
+  --retro-green-600: color-mix(in srgb, var(--retro-green) 85%, #000000);
+  --retro-green-700: color-mix(in srgb, var(--retro-green) 70%, #000000);
+  --retro-green-800: color-mix(in srgb, var(--retro-green) 55%, #000000);
+  --retro-green-900: color-mix(in srgb, var(--retro-green) 40%, #000000);
+
+  --retro-red-50: color-mix(in srgb, var(--retro-red) 10%, #ffffff);
+  --retro-red-100: color-mix(in srgb, var(--retro-red) 20%, #ffffff);
+  --retro-red-200: color-mix(in srgb, var(--retro-red) 35%, #ffffff);
+  --retro-red-300: color-mix(in srgb, var(--retro-red) 55%, #ffffff);
+  --retro-red-400: color-mix(in srgb, var(--retro-red) 75%, #ffffff);
+  --retro-red-500: var(--retro-red);
+  --retro-red-600: color-mix(in srgb, var(--retro-red) 85%, #000000);
+  --retro-red-700: color-mix(in srgb, var(--retro-red) 70%, #000000);
+  --retro-red-800: color-mix(in srgb, var(--retro-red) 55%, #000000);
+  --retro-red-900: color-mix(in srgb, var(--retro-red) 40%, #000000);
+}
