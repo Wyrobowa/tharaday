@@ -1,25 +1,32 @@
-.list {
-  list-style: none;
-  padding-left: var(--ds-space-4);
-  margin: 0;
+.item {
+  outline: none;
 }
 
-.item {
-  margin: 0;
+.item:focus-visible > .itemHeader {
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+  border-radius: var(--ds-radius-sm);
 }
 
 .itemHeader {
   display: flex;
   align-items: center;
   min-height: var(--ds-space-6);
+  padding: 0 var(--ds-space-1);
+  border-radius: var(--ds-radius-sm);
+  cursor: default;
 }
 
-.toggleButton {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
+.branch > .itemHeader {
   cursor: pointer;
+}
+
+.itemHeader:hover {
+  background-color: var(--ds-surface-1);
+}
+
+.toggleIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,11 +34,6 @@
   width: var(--ds-space-5);
   height: var(--ds-space-5);
   flex-shrink: 0;
-  transition: transform var(--ds-transition-fast);
-}
-
-.toggleButton:hover {
-  color: var(--ds-text-1);
 }
 
 .key {
@@ -50,14 +52,6 @@
   margin-left: var(--ds-space-1);
 }
 
-.collapsibleContent {
-  display: none;
-}
-
-.expanded {
-  display: block;
-}
-
-.rootList {
-  padding-left: 0;
+.childGroup {
+  padding-left: var(--ds-space-4);
 }

@@ -13,4 +13,10 @@ export interface TreeItemProps {
   collapseIcon?: ReactNode;
   /** Whether the tree item is a root element */
   isRoot?: boolean;
+  /** ARIA level (depth in the tree, 1-based) */
+  level: number;
+  /** Total number of siblings at this level */
+  setSize: number;
+  /** 1-based position among siblings */
+  posInSet: number;
 }

@@ -1,7 +1,20 @@
 import clsx from 'clsx';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type { FocusEvent, KeyboardEvent, MouseEvent } from 'react';
 import type { TreeItemProps } from './TreeItem.types';
 import styles from './TreeItem.module.css';
+
+function focusTreeItem(item: HTMLElement) {
+  const tree = item.closest('[role="tree"]');
+  if (!tree) {
+    return;
+  }
+  tree.querySelectorAll<HTMLElement>('[role="treeitem"]').forEach((el) => {
+    el.tabIndex = -1;
+  });
+  item.tabIndex = 0;
+  item.focus();
+}
 
 export const TreeItem = ({
   data,
@@ -10,14 +23,91 @@ export const TreeItem = ({
   expandIcon,
   collapseIcon,
   isRoot,
+  level,
+  setSize,
+  posInSet,
 }: TreeItemProps) => {
   const [isExpanded, setIsExpanded] = useState(isRoot ? true : (defaultExpanded ?? false));
+  const itemRef = useRef<HTMLDivElement>(null);
 
   const isObject = data !== null && typeof data === 'object';
   const hasChildren =
-    isObject && (Array.isArray(data) ? data.length > 0 : Object.keys(data).length > 0);
+    isObject && (Array.isArray(data) ? data.length > 0 : Object.keys(data as object).length > 0);
 
-  const toggle = () => setIsExpanded(!isExpanded);
+  const childLevel = isRoot ? level : level + 1;
+
+  const getChildren = (): { key: string; value: unknown }[] => {
+    if (!isObject) {
+      return [];
+    }
+    if (Array.isArray(data)) {
+      return (data as unknown[]).map((v, i) => ({ key: String(i), value: v }));
+    }
+    return Object.entries(data as Record<string, unknown>).map(([k, v]) => ({ key: k, value: v }));
+  };
+
+  const children = getChildren();
+
+  const handleClick = (e: MouseEvent) => {
+    e.stopPropagation();
+    if (hasChildren) {
+      setIsExpanded((prev) => !prev);
+    }
+    if (itemRef.current) {
+      focusTreeItem(itemRef.current);
+    }
+  };
+
+  const handleFocus = (e: FocusEvent) => {
+    e.stopPropagation();
+    if (!itemRef.current) {
+      return;
+    }
+    const tree = itemRef.current.closest('[role="tree"]');
+    if (!tree) {
+      return;
+    }
+    tree.querySelectorAll<HTMLElement>('[role="treeitem"]').forEach((el) => {
+      el.tabIndex = -1;
+    });
+    itemRef.current.tabIndex = 0;
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    switch (e.key) {
+      case 'Enter':
+      case ' ':
+        e.preventDefault();
+        if (hasChildren) {
+          setIsExpanded((prev) => !prev);
+        }
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        e.stopPropagation();
+        if (hasChildren && !isExpanded) {
+          setIsExpanded(true);
+        } else if (hasChildren && isExpanded) {
+          const firstChild = itemRef.current?.querySelector<HTMLElement>('[role="treeitem"]');
+          if (firstChild) {
+            focusTreeItem(firstChild);
+          }
+        }
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        e.stopPropagation();
+        if (hasChildren && isExpanded) {
+          setIsExpanded(false);
+        } else {
+          const parent = itemRef.current?.parentElement?.closest<HTMLElement>('[role="treeitem"]');
+          if (parent) {
+            focusTreeItem(parent);
+          }
+        }
+        break;
+    }
+  };
 
   const defaultExpandIcon = (
     <svg
@@ -49,98 +139,73 @@ export const TreeItem = ({
     </svg>
   );
 
-  const renderContent = () => {
+  const renderLeafContent = () => {
     if (data === undefined) {
       return <span className={styles.empty}>undefined</span>;
     }
-
     if (data === null) {
       return <span className={styles.empty}>null</span>;
     }
-
     if (typeof data !== 'object') {
       return <span className={styles.value}>{String(data)}</span>;
     }
-
-    if (Array.isArray(data)) {
-      if (data.length === 0) {
-        return <span className={styles.empty}>[]</span>;
-      }
-      return (
-        <ul
-          className={clsx(
-            styles.list,
-            styles.collapsibleContent,
-            isExpanded && styles.expanded,
-            isRoot && styles.rootList
-          )}
-        >
-          {data.map((item, index) => (
-            <li key={index} className={styles.item}>
-              <TreeItem
-                data={item}
-                defaultExpanded={defaultExpanded}
-                expandIcon={expandIcon}
-                collapseIcon={collapseIcon}
-              />
-            </li>
-          ))}
-        </ul>
-      );
+    if (Array.isArray(data) && (data as unknown[]).length === 0) {
+      return <span className={styles.empty}>[]</span>;
     }
-
-    if (Object.keys(data).length === 0) {
-      return <span className={styles.empty}>{}</span>;
+    if (!Array.isArray(data) && Object.keys(data as object).length === 0) {
+      return <span className={styles.empty}>{'{}'}</span>;
     }
-
-    return (
-      <ul
-        className={clsx(
-          styles.list,
-          styles.collapsibleContent,
-          isExpanded && styles.expanded,
-          isRoot && styles.rootList
-        )}
-      >
-        {Object.entries(data).map(([key, value]) => (
-          <li key={key} className={styles.item}>
-            <TreeItem
-              label={key}
-              data={value}
-              defaultExpanded={defaultExpanded}
-              expandIcon={expandIcon}
-              collapseIcon={collapseIcon}
-            />
-          </li>
-        ))}
-      </ul>
-    );
+    return null;
   };
 
+  const childrenNodes = children.map((child, index) => (
+    <TreeItem
+      key={child.key}
+      label={Array.isArray(data) ? undefined : child.key}
+      data={child.value}
+      defaultExpanded={defaultExpanded}
+      expandIcon={expandIcon}
+      collapseIcon={collapseIcon}
+      level={childLevel}
+      setSize={children.length}
+      posInSet={index + 1}
+    />
+  ));
+
+  if (isRoot) {
+    return hasChildren ? <>{childrenNodes}</> : <>{renderLeafContent()}</>;
+  }
+
   return (
-    <div>
-      {!isRoot && (
-        <div className={styles.itemHeader}>
-          {hasChildren ? (
-            <button
-              type="button"
-              className={styles.toggleButton}
-              onClick={toggle}
-              aria-expanded={isExpanded}
-            >
-              {isExpanded
-                ? (collapseIcon ?? defaultCollapseIcon)
-                : (expandIcon ?? defaultExpandIcon)}
-            </button>
-          ) : (
-            <div className={styles.toggleButton} aria-hidden="true" />
-          )}
-          {label && <span className={styles.key}>{label}:</span>}
-          {!hasChildren && renderContent()}
+    <div
+      ref={itemRef}
+      role="treeitem"
+      aria-expanded={hasChildren ? isExpanded : undefined}
+      aria-level={level}
+      aria-setsize={setSize}
+      aria-posinset={posInSet}
+      tabIndex={-1}
+      className={clsx(styles.item, hasChildren && styles.branch)}
+      onClick={handleClick}
+      onFocus={handleFocus}
+      onKeyDown={handleKeyDown}
+    >
+      <div className={styles.itemHeader}>
+        <span className={styles.toggleIcon} aria-hidden="true">
+          {hasChildren
+            ? isExpanded
+              ? (collapseIcon ?? defaultCollapseIcon)
+              : (expandIcon ?? defaultExpandIcon)
+            : null}
+        </span>
+        {label !== undefined && <span className={styles.key}>{label}:</span>}
+        {!hasChildren && renderLeafContent()}
+      </div>
+      {hasChildren && isExpanded && (
+        <div role="group" className={styles.childGroup}>
+          {childrenNodes}
         </div>
       )}
-      {hasChildren && renderContent()}
-      {isRoot && !hasChildren && <div className={styles.itemHeader}>{renderContent()}</div>}
     </div>
   );
 };
