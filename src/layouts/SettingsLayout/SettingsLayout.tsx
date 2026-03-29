@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './SettingsLayout.module.css';
 import type { SettingsLayoutProps } from './SettingsLayout.types.tsx';
@@ -11,7 +11,7 @@ export const SettingsLayout = ({
   className,
 }: SettingsLayoutProps) => {
   return (
-    <div className={clsx(styles.root, className)}>
+    <div className={classnames(styles.root, className)}>
       {header}
       <main className={styles.main}>
         <div className={styles.container}>

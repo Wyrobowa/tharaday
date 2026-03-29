@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classNames from 'classnames';
 import { useState, useId } from 'react';
 
 import styles from './Accordion.module.css';
@@ -30,7 +30,10 @@ export const Accordion = ({
   };
 
   return (
-    <div id={componentId} className={clsx(styles.root, styles[variant], styles[size], className)}>
+    <div
+      id={componentId}
+      className={classNames(styles.root, styles[variant], styles[size], className)}
+    >
       {items.map((item) => {
         const isExpanded = expandedItems.includes(item.id);
 
@@ -47,7 +50,7 @@ export const Accordion = ({
             >
               <span>{item.title}</span>
               <span
-                className={clsx(styles.icon, isExpanded && styles.iconExpanded)}
+                className={classNames(styles.icon, isExpanded && styles.iconExpanded)}
                 aria-hidden="true"
               >
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -65,10 +68,15 @@ export const Accordion = ({
               id={`${componentId}-content-${item.id}`}
               role="region"
               aria-labelledby={`${componentId}-header-${item.id}`}
-              className={clsx(styles.contentWrapper, isExpanded && styles.contentExpanded)}
+              className={classNames(styles.contentWrapper, isExpanded && styles.contentExpanded)}
             >
               <div className={styles.content}>
-                <div className={clsx(styles.contentBody, isExpanded && styles.contentBodyExpanded)}>
+                <div
+                  className={classNames(
+                    styles.contentBody,
+                    isExpanded && styles.contentBodyExpanded
+                  )}
+                >
                   {item.content}
                 </div>
               </div>

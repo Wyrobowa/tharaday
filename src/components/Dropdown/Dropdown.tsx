@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId, useState, useRef, useEffect, type KeyboardEvent } from 'react';
 
 import styles from './Dropdown.module.css';
@@ -154,7 +154,7 @@ export const Dropdown = ({
 
   return (
     <div
-      className={clsx(
+      className={classnames(
         styles.wrapper,
         styles[size],
         fullWidth && styles.fullWidth,
@@ -173,7 +173,7 @@ export const Dropdown = ({
           id={componentId}
           ref={triggerRef}
           type="button"
-          className={clsx(styles.trigger, isOpen && styles.isOpen)}
+          className={classnames(styles.trigger, isOpen && styles.isOpen)}
           onClick={toggleDropdown}
           onKeyDown={handleKeyDown}
           disabled={disabled}
@@ -222,7 +222,7 @@ export const Dropdown = ({
                   id={`${componentId}-opt-${index}`}
                   role="option"
                   aria-selected={isSelected}
-                  className={clsx(
+                  className={classnames(
                     styles.option,
                     isSelected && styles.optionSelected,
                     isFocused && styles.optionFocused,
@@ -242,7 +242,7 @@ export const Dropdown = ({
         )}
       </div>
       {helperText && (
-        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+        <span id={helperId} className={classnames(styles.helperText, error && styles.errorText)}>
           {helperText}
         </span>
       )}

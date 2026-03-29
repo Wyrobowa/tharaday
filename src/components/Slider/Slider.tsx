@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId, useMemo, useState } from 'react';
 
 import { Input } from '../Input/Input.tsx';
@@ -118,7 +118,7 @@ export const Slider = ({
   };
 
   return (
-    <div className={clsx(styles.wrapper, fullWidth && styles.fullWidth, className)}>
+    <div className={classnames(styles.wrapper, fullWidth && styles.fullWidth, className)}>
       {(label || showValue) && (
         <div className={styles.header}>
           {label && (
@@ -129,7 +129,9 @@ export const Slider = ({
           {showValue && <span className={styles.value}>{showValueText}</span>}
         </div>
       )}
-      <div className={clsx(styles.sliderRoot, styles[size], props.disabled && styles.disabled)}>
+      <div
+        className={classnames(styles.sliderRoot, styles[size], props.disabled && styles.disabled)}
+      >
         <div className={styles.track} />
         <div
           className={styles.activeTrack}
@@ -141,7 +143,7 @@ export const Slider = ({
         <input
           id={componentId}
           type="range"
-          className={clsx(styles.inputRoot, isDual && styles.inputStart)}
+          className={classnames(styles.inputRoot, isDual && styles.inputStart)}
           aria-describedby={helperId}
           aria-label={!label ? (isDual ? 'Slider minimum' : 'Slider') : undefined}
           aria-valuetext={showValue ? showValueText : undefined}
@@ -159,7 +161,7 @@ export const Slider = ({
           <input
             id={`${componentId}-end`}
             type="range"
-            className={clsx(styles.inputRoot, styles.inputEnd)}
+            className={classnames(styles.inputRoot, styles.inputEnd)}
             aria-describedby={helperId}
             aria-label={label ? `${label} maximum` : 'Slider maximum'}
             {...props}
@@ -175,7 +177,7 @@ export const Slider = ({
         )}
       </div>
       {showInputs && (
-        <div className={clsx(styles.inputsRow, !isDual && styles.singleInputRow)}>
+        <div className={classnames(styles.inputsRow, !isDual && styles.singleInputRow)}>
           <Input
             key={`slider-start-${startValue}-${endValue}`}
             type="number"

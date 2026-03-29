@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useEffect, useRef, useId } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -86,7 +86,7 @@ export const Modal = ({
     <div className={styles.overlay} onClick={() => !isLoading && onClose()}>
       <div
         id={componentId}
-        className={clsx(styles.modal, styles[size], isLoading && styles.loading, className)}
+        className={classnames(styles.modal, styles[size], isLoading && styles.loading, className)}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"

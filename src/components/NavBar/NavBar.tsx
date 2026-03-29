@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './NavBar.module.css';
 import type { NavBarProps } from './NavBar.types.ts';
@@ -18,7 +18,7 @@ export const NavBar = ({
   maxWidth,
 }: NavBarProps) => {
   return (
-    <nav id={id} className={clsx(styles.root, className)}>
+    <nav id={id} className={classnames(styles.root, className)}>
       <div className={styles.container} style={{ maxWidth }}>
         {logo && <div className={styles.leftSection}>{logo}</div>}
 
@@ -28,7 +28,7 @@ export const NavBar = ({
               <li key={item.id} className={styles.navItem}>
                 <button
                   type="button"
-                  className={clsx(
+                  className={classnames(
                     styles.navLink,
                     activeId === item.id && styles.active,
                     item.disabled && styles.disabled

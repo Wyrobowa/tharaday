@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { TreeProps } from './Tree.types';
@@ -70,7 +70,7 @@ export const Tree = ({
     <div
       ref={treeRef}
       role="tree"
-      className={clsx(styles.root, className)}
+      className={classnames(styles.root, className)}
       onKeyDown={handleKeyDown}
       {...props}
     >

@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId, useMemo, useState } from 'react';
 
 import styles from './Pagination.module.css';
@@ -147,7 +147,7 @@ export const Pagination = ({
   }
 
   return (
-    <nav id={componentId} aria-label={ariaLabel} className={clsx(styles.root, className)}>
+    <nav id={componentId} aria-label={ariaLabel} className={classnames(styles.root, className)}>
       <ul className={styles.list}>
         {showFirstLast && (
           <li className={styles.item}>

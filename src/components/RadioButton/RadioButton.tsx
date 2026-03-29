@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import styles from './RadioButton.module.css';
@@ -18,13 +18,13 @@ export const RadioButton = ({
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, className)}>
-      <label htmlFor={componentId} className={clsx(styles.label, styles[size])}>
+    <div className={classnames(styles.wrapper, className)}>
+      <label htmlFor={componentId} className={classnames(styles.label, styles[size])}>
         <div className={styles.inputWrapper}>
           <input
             type="radio"
             id={componentId}
-            className={clsx(styles.radioRoot, styles[size], error && styles.error)}
+            className={classnames(styles.radioRoot, styles[size], error && styles.error)}
             aria-describedby={helperId}
             aria-invalid={error || undefined}
             {...props}
@@ -34,7 +34,7 @@ export const RadioButton = ({
         {label && <span className={styles.labelText}>{label}</span>}
       </label>
       {helperText && (
-        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+        <span id={helperId} className={classnames(styles.helperText, error && styles.errorText)}>
           {helperText}
         </span>
       )}

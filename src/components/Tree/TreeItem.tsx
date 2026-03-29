@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent, MouseEvent } from 'react';
 import type { TreeItemProps } from './TreeItem.types';
@@ -185,7 +185,7 @@ export const TreeItem = ({
       aria-setsize={setSize}
       aria-posinset={posInSet}
       tabIndex={-1}
-      className={clsx(styles.item, hasChildren && styles.branch)}
+      className={classnames(styles.item, hasChildren && styles.branch)}
       onClick={handleClick}
       onFocus={handleFocus}
       onKeyDown={handleKeyDown}

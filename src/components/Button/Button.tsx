@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './Button.module.css';
 import type { ButtonProps } from './Button.types.ts';
@@ -17,7 +17,7 @@ export const Button = ({
   return (
     <button
       type="button"
-      className={clsx(
+      className={classnames(
         styles.root,
         styles[size],
         styles[variant],

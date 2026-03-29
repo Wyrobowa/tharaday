@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import { Step } from './Step.tsx';
@@ -25,7 +25,7 @@ export const Stepper = ({
   return (
     <ol
       id={componentId}
-      className={clsx(styles.root, styles[orientation], styles[size], className)}
+      className={classnames(styles.root, styles[orientation], styles[size], className)}
       aria-label={listLabel}
       data-orientation={orientation}
       {...props}

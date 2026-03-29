@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './AppLayout.module.css';
 import type { AppLayoutProps } from './AppLayout.types.ts';
@@ -12,7 +12,7 @@ export const AppLayout = ({
   maxWidth = '75rem',
 }: AppLayoutProps) => {
   return (
-    <div className={clsx(styles.root, className)}>
+    <div className={classnames(styles.root, className)}>
       {header}
       {navbar}
       <main className={styles.main}>

@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import {
   useState,
   useRef,
@@ -60,7 +60,7 @@ export const Tooltip = ({
   return (
     <div
       id={componentId}
-      className={clsx(styles.root, className)}
+      className={classnames(styles.root, className)}
       onMouseEnter={showTooltip}
       onMouseLeave={hideTooltip}
       onFocus={showTooltip}
@@ -69,7 +69,7 @@ export const Tooltip = ({
     >
       <div className={styles.trigger}>{trigger}</div>
       <div
-        className={clsx(
+        className={classnames(
           styles.tooltip,
           styles[position],
           styles[variant],

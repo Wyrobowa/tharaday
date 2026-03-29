@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { Children, Fragment } from 'react';
 
 import styles from './Breadcrumbs.module.css';
@@ -17,7 +17,7 @@ export const BreadcrumbItem = ({
     <li className={styles.item}>
       <Component
         href={href}
-        className={clsx(styles.link, isCurrent && styles.current, className)}
+        className={classnames(styles.link, isCurrent && styles.current, className)}
         aria-current={isCurrent ? 'page' : undefined}
         {...props}
       >
@@ -36,7 +36,7 @@ export const Breadcrumbs = ({
   const items = Children.toArray(children);
 
   return (
-    <nav aria-label="Breadcrumbs" className={clsx(styles.root, className)} {...props}>
+    <nav aria-label="Breadcrumbs" className={classnames(styles.root, className)} {...props}>
       <ol className={styles.list}>
         {items.map((item, index) => (
           <Fragment key={index}>

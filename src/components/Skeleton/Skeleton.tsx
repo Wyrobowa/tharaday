@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './Skeleton.module.css';
 import type { SkeletonProps } from './Skeleton.types.ts';
@@ -16,7 +16,7 @@ export const Skeleton = ({
 }: SkeletonProps) => {
   return (
     <Box
-      className={clsx(
+      className={classnames(
         styles.root,
         styles[variant],
         animation !== 'none' && styles[animation],

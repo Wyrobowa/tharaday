@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import type { ElementType, KeyboardEvent } from 'react';
 
 import styles from './Step.module.css';
@@ -32,11 +32,13 @@ export const Step = ({
   };
 
   return (
-    <li className={clsx(styles.step, styles[status], isDisabled && styles.disabled, className)}>
+    <li
+      className={classnames(styles.step, styles[status], isDisabled && styles.disabled, className)}
+    >
       <StepContent
         id={id}
         type={isInteractive ? 'button' : undefined}
-        className={clsx(styles.stepRow, isInteractive && styles.interactive)}
+        className={classnames(styles.stepRow, isInteractive && styles.interactive)}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         aria-current={status === 'current' ? 'step' : undefined}
@@ -54,7 +56,7 @@ export const Step = ({
       </StepContent>
       {!isLast && (
         <span
-          className={clsx(styles.connector, styles[`connector-${status}`])}
+          className={classnames(styles.connector, styles[`connector-${status}`])}
           aria-hidden="true"
         />
       )}

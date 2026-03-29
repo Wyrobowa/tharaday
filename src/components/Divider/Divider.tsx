@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import type { CSSProperties } from 'react';
 
 import styles from './Divider.module.css';
@@ -30,7 +30,7 @@ export const Divider = ({
       <div
         role="separator"
         aria-orientation="vertical"
-        className={clsx(styles.root, styles.vertical, className)}
+        className={classnames(styles.root, styles.vertical, className)}
         style={dividerStyles}
         {...props}
       />
@@ -39,7 +39,7 @@ export const Divider = ({
 
   return (
     <hr
-      className={clsx(styles.root, styles.horizontal, className)}
+      className={classnames(styles.root, styles.horizontal, className)}
       style={dividerStyles}
       {...props}
     />

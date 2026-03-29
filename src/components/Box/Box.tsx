@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './Box.module.css';
 import type { BoxProps } from './Box.types.ts';
@@ -79,7 +79,7 @@ export const Box = ({
 
   return (
     <Component
-      className={clsx(
+      className={classnames(
         styles.box,
         display && styles[`display-${display}`],
         textAlign && styles[`textAlign-${textAlign}`],

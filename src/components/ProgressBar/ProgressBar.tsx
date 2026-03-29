@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import styles from './ProgressBar.module.css';
@@ -22,7 +22,10 @@ export const ProgressBar = ({
   const labelId = label ? `${componentId}-label` : undefined;
 
   return (
-    <div id={componentId} className={clsx(styles.wrapper, styles[size], styles[intent], className)}>
+    <div
+      id={componentId}
+      className={classnames(styles.wrapper, styles[size], styles[intent], className)}
+    >
       {(label || showLabel) && (
         <div className={styles.labelWrapper}>
           {label && (

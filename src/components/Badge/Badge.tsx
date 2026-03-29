@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './Badge.module.css';
 import type { BadgeProps } from './Badge.types.ts';
@@ -13,7 +13,7 @@ export const Badge = ({
 }: BadgeProps) => {
   return (
     <span
-      className={clsx(styles.root, styles[variant], styles[size], styles[intent], className)}
+      className={classnames(styles.root, styles[variant], styles[size], styles[intent], className)}
       {...props}
     >
       {children}

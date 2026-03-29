@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './Header.module.css';
 import type { HeaderProps } from './Header.types.ts';
@@ -19,13 +19,13 @@ export const Header = ({
   const buttonProps = { size: 'sm', intent: 'info' } as ButtonProps;
 
   return (
-    <header id={id} className={clsx(styles.root, className)}>
+    <header id={id} className={classnames(styles.root, className)}>
       <div className={styles.container} style={{ maxWidth }}>
-        <div className={clsx(styles.sideContainer, styles.leftSide)}>
+        <div className={classnames(styles.sideContainer, styles.leftSide)}>
           {logo}
           {title ? <h1 className={styles.title}>{title}</h1> : null}
         </div>
-        <div className={clsx(styles.sideContainer, styles.rightSide)}>
+        <div className={classnames(styles.sideContainer, styles.rightSide)}>
           {user ? (
             <div className={styles.actions}>
               <span className={styles.welcome}>

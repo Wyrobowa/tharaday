@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './DashboardLayout.module.css';
 import type { DashboardLayoutProps } from './DashboardLayout.types.tsx';
@@ -12,7 +12,7 @@ export const DashboardLayout = ({
   className,
 }: DashboardLayoutProps) => {
   return (
-    <div className={clsx(styles.root, className)}>
+    <div className={classnames(styles.root, className)}>
       {header}
       <main className={styles.main}>
         <div className={styles.container}>

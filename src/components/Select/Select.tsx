@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import styles from './Select.module.css';
@@ -21,7 +21,7 @@ export const Select = ({
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, fullWidth && styles.fullWidth, className)}>
+    <div className={classnames(styles.wrapper, fullWidth && styles.fullWidth, className)}>
       {label && (
         <label htmlFor={componentId} className={styles.label}>
           {label}
@@ -29,7 +29,7 @@ export const Select = ({
       )}
       <select
         id={componentId}
-        className={clsx(styles.selectRoot, styles[size], error && styles.error)}
+        className={classnames(styles.selectRoot, styles[size], error && styles.error)}
         aria-describedby={helperId}
         aria-invalid={error || undefined}
         {...props}
@@ -43,7 +43,7 @@ export const Select = ({
           : children}
       </select>
       {helperText && (
-        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+        <span id={helperId} className={classnames(styles.helperText, error && styles.errorText)}>
           {helperText}
         </span>
       )}

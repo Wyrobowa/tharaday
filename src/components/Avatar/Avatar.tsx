@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useState } from 'react';
 
 import styles from './Avatar.module.css';
@@ -47,7 +47,7 @@ export const Avatar = ({
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className={clsx(styles.image, styles.defaultIcon)}
+        className={classnames(styles.image, styles.defaultIcon)}
         aria-hidden="true"
         focusable="false"
       >
@@ -57,7 +57,7 @@ export const Avatar = ({
   };
 
   return (
-    <div className={clsx(styles.root, styles[size], className)} {...props}>
+    <div className={classnames(styles.root, styles[size], className)} {...props}>
       {renderContent()}
     </div>
   );

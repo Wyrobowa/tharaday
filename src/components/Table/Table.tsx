@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './Table.module.css';
 import type {
@@ -21,9 +21,9 @@ export const Table = ({
   ...props
 }: TableProps) => {
   return (
-    <div className={clsx(styles.wrapper, isLoading && styles.loading, className)}>
+    <div className={classnames(styles.wrapper, isLoading && styles.loading, className)}>
       <table
-        className={clsx(
+        className={classnames(
           styles.table,
           striped && styles.striped,
           hoverable && styles.hoverable,
@@ -39,37 +39,37 @@ export const Table = ({
 };
 
 export const TableHeader = ({ children, className, ...props }: TableHeaderProps) => (
-  <thead className={clsx(styles.thead, className)} {...props}>
+  <thead className={classnames(styles.thead, className)} {...props}>
     {children}
   </thead>
 );
 
 export const TableBody = ({ children, className, ...props }: TableBodyProps) => (
-  <tbody className={clsx(styles.tbody, className)} {...props}>
+  <tbody className={classnames(styles.tbody, className)} {...props}>
     {children}
   </tbody>
 );
 
 export const TableFooter = ({ children, className, ...props }: TableFooterProps) => (
-  <tfoot className={clsx(styles.tfoot, className)} {...props}>
+  <tfoot className={classnames(styles.tfoot, className)} {...props}>
     {children}
   </tfoot>
 );
 
 export const TableRow = ({ children, className, ...props }: TableRowProps) => (
-  <tr className={clsx(styles.tr, className)} {...props}>
+  <tr className={classnames(styles.tr, className)} {...props}>
     {children}
   </tr>
 );
 
 export const TableHead = ({ children, className, align, ...props }: TableHeadProps) => (
-  <th className={clsx(styles.th, align && styles[`align-${align}`], className)} {...props}>
+  <th className={classnames(styles.th, align && styles[`align-${align}`], className)} {...props}>
     {children}
   </th>
 );
 
 export const TableCell = ({ children, className, align, ...props }: TableCellProps) => (
-  <td className={clsx(styles.td, align && styles[`align-${align}`], className)} {...props}>
+  <td className={classnames(styles.td, align && styles[`align-${align}`], className)} {...props}>
     {children}
   </td>
 );

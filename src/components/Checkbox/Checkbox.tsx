@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import styles from './Checkbox.module.css';
@@ -18,10 +18,10 @@ export const Checkbox = ({
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, className)}>
+    <div className={classnames(styles.wrapper, className)}>
       <label
         htmlFor={componentId}
-        className={clsx(styles.container, disabled && styles.disabled, error && styles.error)}
+        className={classnames(styles.container, disabled && styles.disabled, error && styles.error)}
       >
         <input
           type="checkbox"
@@ -48,7 +48,7 @@ export const Checkbox = ({
         {label && <span className={styles.label}>{label}</span>}
       </label>
       {helperText && (
-        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+        <span id={helperId} className={classnames(styles.helperText, error && styles.errorText)}>
           {helperText}
         </span>
       )}

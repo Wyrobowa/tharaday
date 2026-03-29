@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId, useState, useRef, type KeyboardEvent } from 'react';
 
 import styles from './Tabs.module.css';
@@ -64,11 +64,11 @@ export const Tabs = ({
   const activeTab = items.find((item) => item.id === activeId);
 
   return (
-    <div id={componentId} className={clsx(styles.root, className)}>
+    <div id={componentId} className={classnames(styles.root, className)}>
       <div
         role="tablist"
         ref={tabListRef}
-        className={clsx(styles.tabList, variant === 'pill' && styles.pillList)}
+        className={classnames(styles.tabList, variant === 'pill' && styles.pillList)}
         onKeyDown={handleKeyDown}
       >
         {items.map((item) => {
@@ -86,7 +86,7 @@ export const Tabs = ({
               tabIndex={tabIndex}
               disabled={isDisabled}
               data-id={item.id}
-              className={clsx(
+              className={classnames(
                 styles.tabItem,
                 variant === 'pill' && styles.pillItem,
                 isSelected && styles.active,

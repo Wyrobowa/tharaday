@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import styles from './Textarea.module.css';
@@ -20,7 +20,7 @@ export const Textarea = ({
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, fullWidth && styles.fullWidth, className)}>
+    <div className={classnames(styles.wrapper, fullWidth && styles.fullWidth, className)}>
       {label && (
         <label htmlFor={componentId} className={styles.label}>
           {label}
@@ -29,13 +29,13 @@ export const Textarea = ({
       <textarea
         id={componentId}
         rows={rows}
-        className={clsx(styles.textareaRoot, styles[size], error && styles.error)}
+        className={classnames(styles.textareaRoot, styles[size], error && styles.error)}
         aria-describedby={helperId}
         aria-invalid={error || undefined}
         {...props}
       />
       {helperText && (
-        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+        <span id={helperId} className={classnames(styles.helperText, error && styles.errorText)}>
           {helperText}
         </span>
       )}

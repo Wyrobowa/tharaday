@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 
 import styles from './Card.module.css';
 import type {
@@ -33,7 +33,7 @@ export const Card = ({
 
   return (
     <div
-      className={clsx(
+      className={classnames(
         styles.root,
         paddingClass,
         shadowClass,
@@ -50,7 +50,7 @@ export const Card = ({
 };
 
 export const CardHeader = ({ title, subtitle, className, children, ...props }: CardHeaderProps) => (
-  <div className={clsx(styles.header, className)} {...props}>
+  <div className={classnames(styles.header, className)} {...props}>
     {title && <h3 className={styles.title}>{title}</h3>}
     {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
     {children}
@@ -58,13 +58,13 @@ export const CardHeader = ({ title, subtitle, className, children, ...props }: C
 );
 
 export const CardContent = ({ className, children, ...props }: CardContentProps) => (
-  <div className={clsx(styles.content, className)} {...props}>
+  <div className={classnames(styles.content, className)} {...props}>
     {children}
   </div>
 );
 
 export const CardFooter = ({ className, children, ...props }: CardFooterProps) => (
-  <div className={clsx(styles.footer, className)} {...props}>
+  <div className={classnames(styles.footer, className)} {...props}>
     {children}
   </div>
 );

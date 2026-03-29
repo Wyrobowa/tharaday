@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import type { ElementType } from 'react';
 
 import styles from './Text.module.css';
@@ -47,7 +47,7 @@ export const Text = ({
 
   return (
     <Component
-      className={clsx(
+      className={classnames(
         styles.root,
         styles[variant],
         align && styles[align],

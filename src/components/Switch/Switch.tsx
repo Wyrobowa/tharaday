@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import styles from './Switch.module.css';
@@ -10,8 +10,11 @@ export const Switch = ({ label, helperText, className, disabled, id, ...props }:
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, className)}>
-      <label htmlFor={componentId} className={clsx(styles.container, disabled && styles.disabled)}>
+    <div className={classnames(styles.wrapper, className)}>
+      <label
+        htmlFor={componentId}
+        className={classnames(styles.container, disabled && styles.disabled)}
+      >
         <input
           type="checkbox"
           id={componentId}

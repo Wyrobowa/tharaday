@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import { useId } from 'react';
 
 import styles from './Input.module.css';
@@ -19,7 +19,7 @@ export const Input = ({
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, fullWidth && styles.fullWidth, className)}>
+    <div className={classnames(styles.wrapper, fullWidth && styles.fullWidth, className)}>
       {label && (
         <label htmlFor={componentId} className={styles.label}>
           {label}
@@ -27,13 +27,13 @@ export const Input = ({
       )}
       <input
         id={componentId}
-        className={clsx(styles.inputRoot, styles[size], error && styles.error)}
+        className={classnames(styles.inputRoot, styles[size], error && styles.error)}
         aria-describedby={helperId}
         aria-invalid={error || undefined}
         {...props}
       />
       {helperText && (
-        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+        <span id={helperId} className={classnames(styles.helperText, error && styles.errorText)}>
           {helperText}
         </span>
       )}

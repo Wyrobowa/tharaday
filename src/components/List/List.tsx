@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import classnames from 'classnames';
 import type { CSSProperties } from 'react';
 
 import styles from './List.module.css';
@@ -57,7 +57,7 @@ export const List = ({
 
   return (
     <Component
-      className={clsx(
+      className={classnames(
         styles.root,
         styles[variant],
         typeof spacing === 'number' && styles[`gap-${spacing}`],
