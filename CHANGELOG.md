@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.4](https://github.com/Wyrobowa/tharaday/compare/v0.7.3...v0.7.4) (2026-03-29)
+
+
+### Features
+
+* **styles:** add CSS cascade layers for explicit specificity control ([6440b25](https://github.com/Wyrobowa/tharaday/commit/6440b25c2676c5cad717d8ccc1f13b674f098540))
+
 ## [0.7.3](https://github.com/Wyrobowa/tharaday/compare/v0.7.2...v0.7.3) (2026-03-29)
 
 
