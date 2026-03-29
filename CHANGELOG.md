@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.5](https://github.com/Wyrobowa/tharaday/compare/v0.7.4...v0.7.5) (2026-03-29)
+
+
+### Features
+
+* align checkbox and label centralised ([a613dfc](https://github.com/Wyrobowa/tharaday/commit/a613dfc06fafd3fa501b38ec72ffcfc308cf492b))
+
 ## [0.7.4](https://github.com/Wyrobowa/tharaday/compare/v0.7.3...v0.7.4) (2026-03-29)
 
 
