@@ -1,8 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 
 // Design system styles (foundation -> theme refs -> semantics)
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
 import '../src/styles/ds.css';
 
 const preview: Preview = {
