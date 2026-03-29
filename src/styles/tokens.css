@@ -1,24 +1,22 @@
 :root {
-  /* Primary palette  */
-  --grey: #72727a;
-  --blue: #637ab3;
-  --green: #64af76;
-  --red: #d55a5a;
-  --orange: #bf914f;
+  /* --- DEFAULT PALETTE --- */
+
+  /* Neutral */
   --neutral-0: #ffffff;
   --neutral-50: #fafafa;
   --neutral-100: #f5f5f5;
   --neutral-200: #eeeeee;
   --neutral-300: #e0e0e0;
-  --neutral-400: #a5a5ae; /* Brighter: from #9ca3af */
-  --neutral-500: #7b7b85; /* Brighter: from #6b7280 */
-  --neutral-600: #63636e; /* Brighter: from #4b5563 */
-  --neutral-700: #424249; /* Brighter: from #374151 */
-  --neutral-800: #323237; /* Brighter: from #1f2937 */
-  --neutral-900: #242429; /* Brighter: from #111827 */
-  --neutral-950: #09090b; /* Brighter: from #030712 */
+  --neutral-400: #a5a5ae;
+  --neutral-500: #7b7b85;
+  --neutral-600: #63636e;
+  --neutral-700: #424249;
+  --neutral-800: #323237;
+  --neutral-900: #242429;
+  --neutral-950: #09090b;
 
   /* Info / Primary (Blue) */
+  --blue: #637ab3;
   --blue-50: color-mix(in srgb, var(--blue) 10%, #ffffff);
   --blue-100: color-mix(in srgb, var(--blue) 20%, #ffffff);
   --blue-200: color-mix(in srgb, var(--blue) 35%, #ffffff);
@@ -32,6 +30,7 @@
   --blue-950: color-mix(in srgb, var(--blue) 25%, #000000);
 
   /* Success (Green) */
+  --green: #64af76;
   --green-50: color-mix(in srgb, var(--green) 10%, #ffffff);
   --green-100: color-mix(in srgb, var(--green) 20%, #ffffff);
   --green-200: color-mix(in srgb, var(--green) 35%, #ffffff);
@@ -45,6 +44,7 @@
   --green-950: color-mix(in srgb, var(--green) 25%, #000000);
 
   /* Danger (Red) */
+  --red: #d55a5a;
   --red-50: color-mix(in srgb, var(--red) 10%, #ffffff);
   --red-100: color-mix(in srgb, var(--red) 20%, #ffffff);
   --red-200: color-mix(in srgb, var(--red) 35%, #ffffff);
@@ -57,7 +57,8 @@
   --red-900: color-mix(in srgb, var(--red) 40%, #000000);
   --red-950: color-mix(in srgb, var(--red) 25%, #000000);
 
-  /* Warning (Amber/Orange) */
+  /* Warning (Orange) */
+  --orange: #bf914f;
   --orange-50: color-mix(in srgb, var(--orange) 10%, #ffffff);
   --orange-100: color-mix(in srgb, var(--orange) 20%, #ffffff);
   --orange-200: color-mix(in srgb, var(--orange) 35%, #ffffff);
@@ -69,158 +70,6 @@
   --orange-800: color-mix(in srgb, var(--orange) 55%, #000000);
   --orange-900: color-mix(in srgb, var(--orange) 40%, #000000);
   --orange-950: color-mix(in srgb, var(--orange) 25%, #000000);
-
-  /* Retro palette */
-  --retro-yellow: #faca78;
-  --retro-orange: #f48028;
-  --retro-red: #dd5544;
-  --retro-brown: #7f5344;
-  --retro-teal: #68c7c1;
-  --retro-green: #787c54;
-  --retro-gray-50: #f7f7f5;
-  --retro-gray-100: #e3e3dc;
-  --retro-gray-200: #cfcfc5;
-  --retro-gray-300: #b9b9ae;
-  --retro-gray-400: #a3a398;
-  --retro-gray-500: #8d8d82;
-  --retro-gray-600: #717168;
-  --retro-gray-700: #56564f;
-  --retro-gray-800: #3c3c37;
-  --retro-gray-900: #21211e;
-
-  /* Retro scales */
-  --retro-yellow-50: color-mix(in srgb, var(--retro-yellow) 10%, #ffffff);
-  --retro-yellow-100: color-mix(in srgb, var(--retro-yellow) 20%, #ffffff);
-  --retro-yellow-200: color-mix(in srgb, var(--retro-yellow) 35%, #ffffff);
-  --retro-yellow-300: color-mix(in srgb, var(--retro-yellow) 55%, #ffffff);
-  --retro-yellow-400: color-mix(in srgb, var(--retro-yellow) 75%, #ffffff);
-  --retro-yellow-500: var(--retro-yellow);
-  --retro-yellow-600: color-mix(in srgb, var(--retro-yellow) 85%, #000000);
-  --retro-yellow-700: color-mix(in srgb, var(--retro-yellow) 70%, #000000);
-  --retro-yellow-800: color-mix(in srgb, var(--retro-yellow) 55%, #000000);
-  --retro-yellow-900: color-mix(in srgb, var(--retro-yellow) 40%, #000000);
-
-  --retro-orange-50: color-mix(in srgb, var(--retro-orange) 10%, #ffffff);
-  --retro-orange-100: color-mix(in srgb, var(--retro-orange) 20%, #ffffff);
-  --retro-orange-200: color-mix(in srgb, var(--retro-orange) 35%, #ffffff);
-  --retro-orange-300: color-mix(in srgb, var(--retro-orange) 55%, #ffffff);
-  --retro-orange-400: color-mix(in srgb, var(--retro-orange) 75%, #ffffff);
-  --retro-orange-500: var(--retro-orange);
-  --retro-orange-600: color-mix(in srgb, var(--retro-orange) 85%, #000000);
-  --retro-orange-700: color-mix(in srgb, var(--retro-orange) 70%, #000000);
-  --retro-orange-800: color-mix(in srgb, var(--retro-orange) 55%, #000000);
-  --retro-orange-900: color-mix(in srgb, var(--retro-orange) 40%, #000000);
-
-  --retro-brown-50: color-mix(in srgb, var(--retro-brown) 10%, #ffffff);
-  --retro-brown-100: color-mix(in srgb, var(--retro-brown) 20%, #ffffff);
-  --retro-brown-200: color-mix(in srgb, var(--retro-brown) 35%, #ffffff);
-  --retro-brown-300: color-mix(in srgb, var(--retro-brown) 55%, #ffffff);
-  --retro-brown-400: color-mix(in srgb, var(--retro-brown) 75%, #ffffff);
-  --retro-brown-500: var(--retro-brown);
-  --retro-brown-600: color-mix(in srgb, var(--retro-brown) 85%, #000000);
-  --retro-brown-700: color-mix(in srgb, var(--retro-brown) 70%, #000000);
-  --retro-brown-800: color-mix(in srgb, var(--retro-brown) 55%, #000000);
-  --retro-brown-900: color-mix(in srgb, var(--retro-brown) 40%, #000000);
-
-  --retro-teal-50: color-mix(in srgb, var(--retro-teal) 10%, #ffffff);
-  --retro-teal-100: color-mix(in srgb, var(--retro-teal) 20%, #ffffff);
-  --retro-teal-200: color-mix(in srgb, var(--retro-teal) 35%, #ffffff);
-  --retro-teal-300: color-mix(in srgb, var(--retro-teal) 55%, #ffffff);
-  --retro-teal-400: color-mix(in srgb, var(--retro-teal) 75%, #ffffff);
-  --retro-teal-500: var(--retro-teal);
-  --retro-teal-600: color-mix(in srgb, var(--retro-teal) 85%, #000000);
-  --retro-teal-700: color-mix(in srgb, var(--retro-teal) 70%, #000000);
-  --retro-teal-800: color-mix(in srgb, var(--retro-teal) 55%, #000000);
-  --retro-teal-900: color-mix(in srgb, var(--retro-teal) 40%, #000000);
-
-  --retro-green-50: color-mix(in srgb, var(--retro-green) 10%, #ffffff);
-  --retro-green-100: color-mix(in srgb, var(--retro-green) 20%, #ffffff);
-  --retro-green-200: color-mix(in srgb, var(--retro-green) 35%, #ffffff);
-  --retro-green-300: color-mix(in srgb, var(--retro-green) 55%, #ffffff);
-  --retro-green-400: color-mix(in srgb, var(--retro-green) 75%, #ffffff);
-  --retro-green-500: var(--retro-green);
-  --retro-green-600: color-mix(in srgb, var(--retro-green) 85%, #000000);
-  --retro-green-700: color-mix(in srgb, var(--retro-green) 70%, #000000);
-  --retro-green-800: color-mix(in srgb, var(--retro-green) 55%, #000000);
-  --retro-green-900: color-mix(in srgb, var(--retro-green) 40%, #000000);
-
-  --retro-red-50: color-mix(in srgb, var(--retro-red) 10%, #ffffff);
-  --retro-red-100: color-mix(in srgb, var(--retro-red) 20%, #ffffff);
-  --retro-red-200: color-mix(in srgb, var(--retro-red) 35%, #ffffff);
-  --retro-red-300: color-mix(in srgb, var(--retro-red) 55%, #ffffff);
-  --retro-red-400: color-mix(in srgb, var(--retro-red) 75%, #ffffff);
-  --retro-red-500: var(--retro-red);
-  --retro-red-600: color-mix(in srgb, var(--retro-red) 85%, #000000);
-  --retro-red-700: color-mix(in srgb, var(--retro-red) 70%, #000000);
-  --retro-red-800: color-mix(in srgb, var(--retro-red) 55%, #000000);
-  --retro-red-900: color-mix(in srgb, var(--retro-red) 40%, #000000);
-
-  /* Sanzo-152 palette */
-  --sanzo-rose: #a0585e;
-  --sanzo-mauve: #ab6469;
-  --sanzo-sand: #baa28f;
-  --sanzo-blue-pale: #889caa;
-  --sanzo-blue-dark: #1f3f66;
-  --sanzo-blue-grayish: #4c5f6e;
-  --sanzo-ochre: #a97b01;
-  --sanzo-teal: #2f4a3a;
-  --sanzo-brown: #351d0b;
-
-  /* Sanzo-152 scales (for stateful UI usage) */
-  --sanzo-rose-50: color-mix(in srgb, var(--sanzo-rose) 30%, #ffffff);
-  --sanzo-rose-100: color-mix(in srgb, var(--sanzo-rose) 45%, #ffffff);
-  --sanzo-rose-200: color-mix(in srgb, var(--sanzo-rose) 60%, #ffffff);
-  --sanzo-rose-300: color-mix(in srgb, var(--sanzo-rose) 70%, #ffffff);
-  --sanzo-rose-400: color-mix(in srgb, var(--sanzo-rose) 85%, #ffffff);
-  --sanzo-rose-500: var(--sanzo-rose);
-  --sanzo-rose-600: color-mix(in srgb, var(--sanzo-rose) 80%, #000000);
-  --sanzo-rose-700: color-mix(in srgb, var(--sanzo-rose) 65%, #000000);
-  --sanzo-rose-800: color-mix(in srgb, var(--sanzo-rose) 50%, #000000);
-  --sanzo-rose-900: color-mix(in srgb, var(--sanzo-rose) 35%, #000000);
-
-  --sanzo-sand-50: color-mix(in srgb, var(--sanzo-sand) 30%, #ffffff);
-  --sanzo-sand-100: color-mix(in srgb, var(--sanzo-sand) 40%, #ffffff);
-  --sanzo-sand-200: color-mix(in srgb, var(--sanzo-sand) 50%, #ffffff);
-  --sanzo-sand-300: color-mix(in srgb, var(--sanzo-sand) 65%, #ffffff);
-  --sanzo-sand-400: color-mix(in srgb, var(--sanzo-sand) 80%, #ffffff);
-  --sanzo-sand-500: var(--sanzo-sand);
-  --sanzo-sand-600: color-mix(in srgb, var(--sanzo-sand) 75%, #000000);
-  --sanzo-sand-700: color-mix(in srgb, var(--sanzo-sand) 65%, #000000);
-  --sanzo-sand-800: color-mix(in srgb, var(--sanzo-sand) 50%, #000000);
-  --sanzo-sand-900: color-mix(in srgb, var(--sanzo-sand) 30%, #000000);
-
-  --sanzo-ochre-50: color-mix(in srgb, var(--sanzo-ochre) 30%, #ffffff);
-  --sanzo-ochre-100: color-mix(in srgb, var(--sanzo-ochre) 50%, #ffffff);
-  --sanzo-ochre-200: color-mix(in srgb, var(--sanzo-ochre) 60%, #ffffff);
-  --sanzo-ochre-300: color-mix(in srgb, var(--sanzo-ochre) 70%, #ffffff);
-  --sanzo-ochre-400: color-mix(in srgb, var(--sanzo-ochre) 80%, #ffffff);
-  --sanzo-ochre-500: var(--sanzo-ochre);
-  --sanzo-ochre-600: color-mix(in srgb, var(--sanzo-ochre) 75%, #000000);
-  --sanzo-ochre-700: color-mix(in srgb, var(--sanzo-ochre) 55%, #000000);
-  --sanzo-ochre-800: color-mix(in srgb, var(--sanzo-ochre) 40%, #000000);
-  --sanzo-ochre-900: color-mix(in srgb, var(--sanzo-ochre) 25%, #000000);
-
-  --sanzo-blue-dark-50: color-mix(in srgb, var(--sanzo-blue-dark) 50%, #ffffff);
-  --sanzo-blue-dark-100: color-mix(in srgb, var(--sanzo-blue-dark) 60%, #ffffff);
-  --sanzo-blue-dark-200: color-mix(in srgb, var(--sanzo-blue-dark) 70%, #ffffff);
-  --sanzo-blue-dark-300: color-mix(in srgb, var(--sanzo-blue-dark) 80%, #ffffff);
-  --sanzo-blue-dark-400: color-mix(in srgb, var(--sanzo-blue-dark) 90%, #ffffff);
-  --sanzo-blue-dark-500: var(--sanzo-blue-dark);
-  --sanzo-blue-dark-600: color-mix(in srgb, var(--sanzo-blue-dark) 88%, #000000);
-  --sanzo-blue-dark-700: color-mix(in srgb, var(--sanzo-blue-dark) 76%, #000000);
-  --sanzo-blue-dark-800: color-mix(in srgb, var(--sanzo-blue-dark) 64%, #000000);
-  --sanzo-blue-dark-900: color-mix(in srgb, var(--sanzo-blue-dark) 52%, #000000);
-
-  --sanzo-teal-50: color-mix(in srgb, var(--sanzo-teal) 25%, #ffffff);
-  --sanzo-teal-100: color-mix(in srgb, var(--sanzo-teal) 40%, #ffffff);
-  --sanzo-teal-200: color-mix(in srgb, var(--sanzo-teal) 55%, #ffffff);
-  --sanzo-teal-300: color-mix(in srgb, var(--sanzo-teal) 70%, #ffffff);
-  --sanzo-teal-400: color-mix(in srgb, var(--sanzo-teal) 85%, #ffffff);
-  --sanzo-teal-500: var(--sanzo-teal);
-  --sanzo-teal-600: color-mix(in srgb, var(--sanzo-teal) 85%, #000000);
-  --sanzo-teal-700: color-mix(in srgb, var(--sanzo-teal) 70%, #000000);
-  --sanzo-teal-800: color-mix(in srgb, var(--sanzo-teal) 55%, #000000);
-  --sanzo-teal-900: color-mix(in srgb, var(--sanzo-teal) 40%, #000000);
 
   /* --- TYPOGRAPHY SCALE --- */
 
@@ -260,11 +109,11 @@
 
   /* --- CONTENT WIDTH SCALE --- */
 
-  --ds-content-width-sm: 25rem; /* 400px — notifications, small modals */
-  --ds-content-width-md: 37.5rem; /* 600px — default modal */
-  --ds-content-width-lg: 50rem; /* 800px — large modal */
-  --ds-content-width-xl: 62.5rem; /* 1000px — xl modal */
-  --ds-content-width-2xl: 75rem; /* 1200px — page/nav max-width */
+  --ds-content-width-sm: 25rem; /* 400px */
+  --ds-content-width-md: 37.5rem; /* 600px */
+  --ds-content-width-lg: 50rem; /* 800px */
+  --ds-content-width-xl: 62.5rem; /* 1000px */
+  --ds-content-width-2xl: 75rem; /* 1200px */
 
   /* --- BORDERS & SHADOWS --- */
 
@@ -282,7 +131,8 @@
 
   /* --- COMPONENT TOKENS --- */
 
-  --ds-checkbox-size: 1.125rem; /* 18px — checkbox and radio control box */
+  --ds-checkbox-size: 1.125rem; /* 18px */
+  --ds-overlay: rgba(0, 0, 0, 0.5);
 
   /* --- ANIMATION --- */
 
