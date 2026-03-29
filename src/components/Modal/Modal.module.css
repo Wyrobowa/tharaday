@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--ds-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,16 +70,16 @@
 
 /* Sizes */
 .sm {
-  max-width: 25rem;
+  max-width: var(--ds-content-width-sm);
 }
 .md {
-  max-width: 37.5rem;
+  max-width: var(--ds-content-width-md);
 }
 .lg {
-  max-width: 50rem;
+  max-width: var(--ds-content-width-lg);
 }
 .xl {
-  max-width: 62.5rem;
+  max-width: var(--ds-content-width-xl);
 }
 .full {
   max-width: 100%;
