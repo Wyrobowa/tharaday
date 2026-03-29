@@ -1,11 +1,14 @@
+/* Explicit layer order: tokens < theme */
+@layer ds.tokens, ds.theme;
+
 /* Design tokens: primitives (tokens.css) → theme semantics (themes/*.css) */
-@import 'tokens.css';
-@import 'themes/light.css';
-@import 'themes/dark.css';
-@import 'themes/retro-light.css';
-@import 'themes/retro-dark.css';
-@import 'themes/sanzo-152-light.css';
-@import 'themes/sanzo-152-dark.css';
+@import 'tokens.css' layer(ds.tokens);
+@import 'themes/light.css' layer(ds.theme);
+@import 'themes/dark.css' layer(ds.theme);
+@import 'themes/retro-light.css' layer(ds.theme);
+@import 'themes/retro-dark.css' layer(ds.theme);
+@import 'themes/sanzo-152-light.css' layer(ds.theme);
+@import 'themes/sanzo-152-dark.css' layer(ds.theme);
 
 :root {
   font-family: var(--ds-font-family-base);
