@@ -61,15 +61,14 @@ export const Modal = ({
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
 
-      // Focus the first element or the close button after a small delay to ensure it's rendered
-      setTimeout(() => {
+      requestAnimationFrame(() => {
         const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
         );
         if (focusableElements && focusableElements.length > 0) {
           focusableElements[0].focus();
         }
-      }, 0);
+      });
     }
 
     return () => {
