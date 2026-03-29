@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.2](https://github.com/Wyrobowa/tharaday/compare/v0.7.1...v0.7.2) (2026-03-29)
+
+
+### Bug Fixes
+
+* **icons:** replace Unicode chars with inline SVGs in Modal, Notification, Accordion ([bea0a89](https://github.com/Wyrobowa/tharaday/commit/bea0a89105d7cf1229c10ab750d0b8f2799d6985))
+* **modal:** remove !important from close button by using doubled class specificity ([6fab854](https://github.com/Wyrobowa/tharaday/commit/6fab85485cf7192d27a356f57483d8e738248f84))
+* **modal:** replace setTimeout with requestAnimationFrame for focus management ([fa39ea7](https://github.com/Wyrobowa/tharaday/commit/fa39ea705b96292b0165a6072dfa4188c355df98))
+
 ## [0.7.1](https://github.com/Wyrobowa/tharaday/compare/v0.7.0...v0.7.1) (2026-03-29)
 
 
