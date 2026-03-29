@@ -1,4 +1,4 @@
-/* Layered Design Tokens (foundation -> theme refs -> semantics) */
+/* Design tokens: primitives (tokens.css) → theme semantics (themes/*.css) */
 @import 'tokens.css';
 @import 'themes/light.css';
 @import 'themes/dark.css';
@@ -6,7 +6,6 @@
 @import 'themes/retro-dark.css';
 @import 'themes/sanzo-152-light.css';
 @import 'themes/sanzo-152-dark.css';
-@import 'semantic.css';
 
 :root {
   font-family: var(--ds-font-family-base);

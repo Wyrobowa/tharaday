@@ -70,57 +70,57 @@
   color-scheme: light;
 
   /* Surfaces */
-  --ds-ref-surface-0: #f6efe6;
-  --ds-ref-surface-1: color-mix(in srgb, var(--sanzo-sand) 25%, #ffffff);
-  --ds-ref-surface-2: color-mix(in srgb, var(--sanzo-sand) 55%, #ffffff);
+  --ds-surface-0: #f6efe6;
+  --ds-surface-1: color-mix(in srgb, var(--sanzo-sand) 25%, #ffffff);
+  --ds-surface-2: color-mix(in srgb, var(--sanzo-sand) 55%, #ffffff);
 
   /* Text */
-  --ds-ref-text-1: var(--sanzo-teal);
-  --ds-ref-text-2: color-mix(in srgb, var(--sanzo-teal) 65%, #ffffff);
-  --ds-ref-text-on-brand: #f6efe6;
+  --ds-text-1: var(--sanzo-teal);
+  --ds-text-2: color-mix(in srgb, var(--sanzo-teal) 65%, #ffffff);
+  --ds-text-on-brand: #f6efe6;
+  --ds-text-disabled: var(--sanzo-teal-200);
 
   /* Borders */
-  --ds-ref-border-1: color-mix(in srgb, var(--sanzo-teal) 15%, #ffffff);
-  --ds-ref-border-2: color-mix(in srgb, var(--sanzo-teal) 8%, #ffffff);
+  --ds-border-1: color-mix(in srgb, var(--sanzo-teal) 15%, #ffffff);
+  --ds-border-2: color-mix(in srgb, var(--sanzo-teal) 8%, #ffffff);
+  --ds-border-disabled: var(--sanzo-teal-100);
 
   /* Focus */
-  --ds-ref-ring: var(--sanzo-blue-dark-500);
-  --ds-ref-ring-offset: var(--ds-ref-surface-0);
+  --ds-ring: var(--sanzo-blue-dark-500);
+  --ds-ring-offset: var(--ds-surface-0);
 
   /* Intents (base) */
-  --ds-ref-info: var(--sanzo-blue-dark-400);
-  --ds-ref-success: var(--sanzo-teal-500);
-  --ds-ref-warning: var(--sanzo-ochre-500);
-  --ds-ref-danger: var(--sanzo-rose-500);
-  --ds-ref-neutral: var(--sanzo-sand-600);
+  --ds-info: var(--sanzo-blue-dark-400);
+  --ds-success: var(--sanzo-teal-500);
+  --ds-warning: var(--sanzo-ochre-500);
+  --ds-danger: var(--sanzo-rose-500);
+  --ds-neutral: var(--sanzo-sand-600);
 
   /* Intents (states) */
-  --ds-ref-info-hover: var(--sanzo-blue-dark-600);
-  --ds-ref-info-active: var(--sanzo-blue-dark-700);
-  --ds-ref-info-subtle: var(--sanzo-blue-dark-100);
+  --ds-info-hover: var(--sanzo-blue-dark-600);
+  --ds-info-active: var(--sanzo-blue-dark-700);
+  --ds-info-subtle: var(--sanzo-blue-dark-100);
 
-  --ds-ref-success-hover: var(--sanzo-teal-900);
-  --ds-ref-success-active: var(--sanzo-teal-900);
-  --ds-ref-success-subtle: var(--sanzo-teal-100);
+  --ds-success-hover: var(--sanzo-teal-900);
+  --ds-success-active: var(--sanzo-teal-900);
+  --ds-success-subtle: var(--sanzo-teal-100);
 
-  --ds-ref-warning-hover: var(--sanzo-ochre-700);
-  --ds-ref-warning-active: var(--sanzo-ochre-800);
-  --ds-ref-warning-subtle: var(--sanzo-ochre-100);
+  --ds-warning-hover: var(--sanzo-ochre-700);
+  --ds-warning-active: var(--sanzo-ochre-800);
+  --ds-warning-subtle: var(--sanzo-ochre-100);
 
-  --ds-ref-danger-hover: var(--sanzo-rose-700);
-  --ds-ref-danger-active: var(--sanzo-rose-800);
-  --ds-ref-danger-subtle: var(--sanzo-rose-100);
+  --ds-danger-hover: var(--sanzo-rose-700);
+  --ds-danger-active: var(--sanzo-rose-800);
+  --ds-danger-subtle: var(--sanzo-rose-100);
 
-  --ds-ref-neutral-hover: var(--sanzo-sand-800);
-  --ds-ref-neutral-active: var(--sanzo-sand-900);
-  --ds-ref-neutral-subtle: var(--sanzo-sand-100);
+  --ds-neutral-hover: var(--sanzo-sand-800);
+  --ds-neutral-active: var(--sanzo-sand-900);
+  --ds-neutral-subtle: var(--sanzo-sand-100);
 
   /* Disabled */
-  --ds-ref-text-disabled: var(--sanzo-teal-200);
-  --ds-ref-surface-disabled: color-mix(in srgb, var(--sanzo-sand) 45%, #ffffff);
-  --ds-ref-border-disabled: var(--sanzo-teal-100);
+  --ds-surface-disabled: color-mix(in srgb, var(--sanzo-sand) 45%, #ffffff);
 
   /* Skeleton */
-  --ds-ref-skeleton: color-mix(in srgb, var(--sanzo-sand) 45%, #ffffff);
-  --ds-ref-skeleton-highlight: rgba(255, 255, 255, 0.45);
+  --ds-skeleton: color-mix(in srgb, var(--sanzo-sand) 45%, #ffffff);
+  --ds-skeleton-highlight: rgba(255, 255, 255, 0.45);
 }
