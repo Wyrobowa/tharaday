@@ -8,6 +8,25 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component: `
+A tab widget implementing the [ARIA Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). Supports controlled (\`activeId\` + \`onChange\`) and uncontrolled (\`defaultActiveId\`) modes. Individual tabs can be disabled. Two visual variants are available: \`line\` (default) and \`pill\`.
+
+**Keyboard interaction**
+
+Focus moves into the tab list on \`Tab\`. Arrow keys then navigate between tabs and automatically activate them (automatic activation pattern).
+
+| Key | Behaviour |
+|-----|-----------|
+| \`ArrowRight\` / \`ArrowDown\` | Move to and activate next enabled tab (wraps) |
+| \`ArrowLeft\` / \`ArrowUp\` | Move to and activate previous enabled tab (wraps) |
+| \`Home\` | Move to and activate first enabled tab |
+| \`End\` | Move to and activate last enabled tab |
+| \`Tab\` | Move focus from tab list into the active tab panel |
+        `,
+      },
+    },
   },
 } satisfies Meta<typeof Tabs>;
 

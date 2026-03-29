@@ -15,6 +15,28 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component: `
+A dialog overlay that traps focus while open and restores it to the trigger element on close. Renders into the normal DOM tree (no portal) and is controlled via \`isOpen\` + \`onClose\`.
+
+**Usage**
+Always provide a \`title\` — it is wired to \`aria-labelledby\` on the dialog element. Pass action buttons via the \`footer\` prop to keep them visually anchored to the bottom.
+
+**Keyboard interaction**
+
+| Key | Behaviour |
+|-----|-----------|
+| \`Tab\` | Cycle focus through all focusable elements inside the modal |
+| \`Shift + Tab\` | Cycle focus backwards |
+| \`Escape\` | Close the modal |
+
+**Sizes**
+
+\`sm\` · \`md\` (default) · \`lg\` · \`xl\` · \`full\`
+        `,
+      },
+    },
   },
   argTypes: {
     size: {

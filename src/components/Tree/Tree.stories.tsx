@@ -5,6 +5,21 @@ const meta = {
   title: 'Components/Tree',
   component: Tree,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+Renders any JavaScript value — object, array, or primitive — as an expandable tree. Useful for debugging, JSON inspection, or displaying structured data. Nested objects and arrays are collapsible; primitives and \`null\` are displayed inline.
+
+**Usage**
+Pass any serialisable value to \`data\`. Control the initial expand state with \`defaultExpanded\` (default: \`true\`). Custom expand/collapse icons can be provided via \`expandIcon\` and \`collapseIcon\`.
+
+**Limitations**
+This component is a data visualiser, not a navigation tree. It does not implement the [ARIA Tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) — there is no keyboard navigation between nodes. For navigable trees (e.g. file explorers, side nav), a fully accessible tree widget should be used instead.
+        `,
+      },
+    },
+  },
 } satisfies Meta<typeof Tree>;
 
 export default meta;

@@ -6,6 +6,30 @@ const meta: Meta<typeof Dropdown> = {
   title: 'Components/Dropdown',
   component: Dropdown,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+A custom select built on a \`button\` + \`listbox\` pattern. Supports both controlled (\`value\` + \`onChange\`) and uncontrolled (\`defaultValue\`) usage. Options can carry an optional description and can be individually disabled.
+
+**When to use**
+Use Dropdown when you need richer option rendering (descriptions, icons) or tighter visual control over the trigger. For simple native selects, use the \`Select\` component instead.
+
+**Keyboard interaction**
+
+| Key | Behaviour |
+|-----|-----------|
+| \`Enter\` / \`Space\` | Toggle open; select focused option when open |
+| \`ArrowDown\` | Open list or move focus to next option |
+| \`ArrowUp\` | Open list or move focus to previous option |
+| \`Home\` | Move focus to first option |
+| \`End\` | Move focus to last option |
+| \`Escape\` | Close list and return focus to trigger |
+| \`Tab\` | Close list and move focus to next element |
+        `,
+      },
+    },
+  },
   argTypes: {
     onChange: { action: 'changed' },
   },
