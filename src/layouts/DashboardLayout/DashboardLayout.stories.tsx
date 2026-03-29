@@ -8,6 +8,7 @@ import { Box } from '../../components/Box/Box.tsx';
 import { Breadcrumbs, BreadcrumbItem } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
 import { Button } from '../../components/Button/Button.tsx';
 import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
+import { Header } from '../../components/Header/Header.tsx';
 import { Text } from '../../components/Text/Text.tsx';
 
 const meta = {
@@ -15,12 +16,6 @@ const meta = {
   component: DashboardLayout,
   parameters: {
     layout: 'fullscreen',
-  },
-  args: {
-    headerTitle: 'DS Creator',
-    onLogin: fn(),
-    onLogout: fn(),
-    onCreateAccount: fn(),
   },
 } satisfies Meta<typeof DashboardLayout>;
 
@@ -41,8 +36,9 @@ const logo = (
 
 export const Overview: Story = {
   args: {
-    headerLogo: logo,
-    user: { name: 'Design Creator' },
+    header: (
+      <Header logo={logo} title="DS Creator" user={{ name: 'Design Creator' }} onLogout={fn()} />
+    ),
     breadcrumbs: (
       <Breadcrumbs>
         <BreadcrumbItem href="#">Home</BreadcrumbItem>

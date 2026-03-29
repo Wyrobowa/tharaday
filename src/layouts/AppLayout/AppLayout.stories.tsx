@@ -5,6 +5,8 @@ import { AppLayout } from './AppLayout.tsx';
 import { Box } from '../../components/Box/Box.tsx';
 import { Button } from '../../components/Button/Button.tsx';
 import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
+import { Header } from '../../components/Header/Header.tsx';
+import { NavBar } from '../../components/NavBar/NavBar.tsx';
 import { Text } from '../../components/Text/Text.tsx';
 
 const meta = {
@@ -12,13 +14,6 @@ const meta = {
   component: AppLayout,
   parameters: {
     layout: 'fullscreen',
-  },
-  args: {
-    headerTitle: 'Tharaday',
-    onLogin: fn(),
-    onLogout: fn(),
-    onCreateAccount: fn(),
-    onNavItemClick: fn(),
   },
 } satisfies Meta<typeof AppLayout>;
 
@@ -46,14 +41,26 @@ const navItems = [
 
 export const Default: Story = {
   args: {
-    headerLogo: logo,
-    user: { name: 'John Doe' },
-    navItems,
-    activeNavId: 'dashboard',
-    navActions: (
-      <Button size="sm" variant="outline">
-        Feedback
-      </Button>
+    header: (
+      <Header
+        logo={logo}
+        title="Tharaday"
+        user={{ name: 'John Doe' }}
+        onLogout={fn()}
+        onCreateAccount={fn()}
+      />
+    ),
+    navbar: (
+      <NavBar
+        items={navItems}
+        activeId="dashboard"
+        actions={
+          <Button size="sm" variant="outline">
+            Feedback
+          </Button>
+        }
+        onItemClick={fn()}
+      />
     ),
     children: (
       <Box display="flex" flexDirection="column" gap={6}>
@@ -72,7 +79,7 @@ export const Default: Story = {
                 The top bar is the <strong>Header</strong>. It handles:
               </Text>
               <ul>
-                <li>Global Branding (Logo & Title)</li>
+                <li>Global Branding (Logo &amp; Title)</li>
                 <li>User Identity (Welcome message)</li>
                 <li>Session State (Log out button)</li>
               </ul>
@@ -111,31 +118,36 @@ export const Default: Story = {
 
 export const LoggedOut: Story = {
   args: {
-    ...Default.args,
-    user: undefined,
-    navItems: [
-      { id: 'home', label: 'Home' },
-      { id: 'features', label: 'Features' },
-      { id: 'pricing', label: 'Pricing' },
-      { id: 'docs', label: 'Documentation' },
-    ],
-    activeNavId: 'home',
-  },
-};
-
-export const LoggedOutWithoutHeaderActions: Story = {
-  args: {
-    ...LoggedOut.args,
-    onLogin: undefined,
-    onCreateAccount: undefined,
+    header: <Header logo={logo} title="Tharaday" onLogin={fn()} onCreateAccount={fn()} />,
+    navbar: (
+      <NavBar
+        items={[
+          { id: 'home', label: 'Home' },
+          { id: 'features', label: 'Features' },
+          { id: 'pricing', label: 'Pricing' },
+          { id: 'docs', label: 'Documentation' },
+        ]}
+        activeId="home"
+        onItemClick={fn()}
+      />
+    ),
+    children: Default.args?.children,
   },
 };
 
 export const LongHeaderContent: Story = {
   args: {
-    ...Default.args,
-    headerTitle: 'Tharaday Design System Platform',
-    user: { name: 'Alexandria Catherine Montgomery' },
+    header: (
+      <Header
+        logo={logo}
+        title="Tharaday Design System Platform"
+        user={{ name: 'Alexandria Catherine Montgomery' }}
+        onLogout={fn()}
+        maxWidth="48rem"
+      />
+    ),
+    navbar: <NavBar items={navItems} activeId="dashboard" onItemClick={fn()} maxWidth="48rem" />,
     maxWidth: '48rem',
+    children: Default.args?.children,
   },
 };

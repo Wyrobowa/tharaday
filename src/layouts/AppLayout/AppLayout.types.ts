@@ -1,58 +1,14 @@
 import type { ReactNode } from 'react';
 
-import type { NavBarItem } from '../../components/NavBar/NavBar.types.ts';
-
 export interface AppLayoutProps {
-  /**
-   * Additional class name for the layout root
-   */
+  /** Additional class name for the layout root */
   className?: string;
-  /**
-   * Max width for header and navbar containers
-   */
+  /** Max width for the main content container */
   maxWidth?: string | number;
-  /**
-   * Header logo element
-   */
-  headerLogo?: ReactNode;
-  /**
-   * Header title
-   */
-  headerTitle?: string;
-  /**
-   * Current user object for the Header
-   */
-  user?: { name: string };
-  /**
-   * NavBar navigation items
-   */
-  navItems: NavBarItem[];
-  /**
-   * Active NavBar item ID
-   */
-  activeNavId?: string;
-  /**
-   * NavBar actions (right side)
-   */
-  navActions?: ReactNode;
-  /**
-   * Content to display in the main area
-   */
+  /** Header slot — render a pre-configured Header component */
+  header?: ReactNode;
+  /** NavBar slot — render a pre-configured NavBar component */
+  navbar?: ReactNode;
+  /** Main content */
   children: ReactNode;
-  /**
-   * Callback for header login
-   */
-  onLogin?: () => void;
-  /**
-   * Callback for header logout
-   */
-  onLogout?: () => void;
-  /**
-   * Callback for header create account
-   */
-  onCreateAccount?: () => void;
-  /**
-   * Callback for nav item click
-   */
-  onNavItemClick?: (id: string) => void;
 }
