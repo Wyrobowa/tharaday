@@ -5,12 +5,12 @@
 
 .unordered {
   list-style-type: disc;
-  padding-left: 1.5rem;
+  padding-left: var(--ds-space-6);
 }
 
 .ordered {
   list-style-type: decimal;
-  padding-left: 1.5rem;
+  padding-left: var(--ds-space-6);
 }
 
 .none {
@@ -22,34 +22,34 @@
   gap: 0;
 }
 .gap-1 {
-  gap: 0.25rem;
+  gap: var(--ds-space-1);
 }
 .gap-2 {
-  gap: 0.5rem;
+  gap: var(--ds-space-2);
 }
 .gap-3 {
-  gap: 0.75rem;
+  gap: var(--ds-space-3);
 }
 .gap-4 {
-  gap: 1rem;
+  gap: var(--ds-space-4);
 }
 .gap-5 {
-  gap: 1.25rem;
+  gap: var(--ds-space-5);
 }
 .gap-6 {
-  gap: 1.5rem;
+  gap: var(--ds-space-6);
 }
 .gap-8 {
-  gap: 2rem;
+  gap: var(--ds-space-8);
 }
 .gap-10 {
-  gap: 2.5rem;
+  gap: var(--ds-space-10);
 }
 .gap-12 {
-  gap: 3rem;
+  gap: var(--ds-space-12);
 }
 .gap-14 {
-  gap: 3.5rem;
+  gap: var(--ds-space-14);
 }
 
 /* Margin and Padding Utility classes - simplified for List if needed, 
