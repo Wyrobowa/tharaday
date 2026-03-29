@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/Wyrobowa/tharaday/compare/v0.7.0...v0.7.1) (2026-03-29)
+
+
+### Features
+
+* **storybook:** install and enable @storybook/addon-docs ([b6f20f6](https://github.com/Wyrobowa/tharaday/commit/b6f20f69ccdefdc3b8708007930f706896e390d2))
+
 # [0.7.0](https://github.com/Wyrobowa/tharaday/compare/v0.6.3...v0.7.0) (2026-03-27)
 
 
