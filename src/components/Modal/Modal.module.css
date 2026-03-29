@@ -39,15 +39,14 @@
   color: var(--ds-text-1);
 }
 
-.closeButton {
-  margin: 0;
-  padding: 0 !important;
-  width: var(--ds-space-8) !important;
-  height: var(--ds-space-8) !important;
-  min-width: unset !important;
-  font-size: var(--ds-font-size-lg) !important;
+/* Double class increases specificity to (0,2,0) — wins over Button's single-class size rules */
+.closeButton.closeButton {
+  padding: 0;
+  width: var(--ds-space-8);
+  height: var(--ds-space-8);
+  font-size: var(--ds-font-size-lg);
   font-weight: var(--ds-font-weight-semibold);
-  line-height: 1 !important;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
