@@ -5,12 +5,12 @@
 }
 
 .container {
-  max-width: 75rem;
+  max-width: var(--ds-content-width-2xl);
   margin: 0 auto;
   padding: 0 var(--ds-space-4);
   display: flex;
   align-items: stretch;
-  height: 4rem;
+  height: var(--ds-space-16);
 }
 
 .leftSection {
@@ -47,7 +47,7 @@
   text-decoration: none;
   font-size: var(--ds-font-size-sm);
   font-weight: var(--ds-font-weight-medium);
-  border-bottom: 0.125rem solid transparent;
+  border-bottom: var(--ds-border-width-2) solid transparent;
   background: none;
   border-top: none;
   border-left: none;
