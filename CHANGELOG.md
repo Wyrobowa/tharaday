@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.3](https://github.com/Wyrobowa/tharaday/compare/v0.7.2...v0.7.3) (2026-03-29)
+
+
+### Bug Fixes
+
+* **checkbox:** replace hardcoded control size, border, and checkmark dimensions with tokens ([184f7fd](https://github.com/Wyrobowa/tharaday/commit/184f7fddff62f0d4384696272c800c859901fc85))
+* **list:** replace hardcoded padding and gap values with spacing tokens ([b58e6b6](https://github.com/Wyrobowa/tharaday/commit/b58e6b6b6686122612be6b66c493dda16186b283))
+* **modal:** replace hardcoded overlay color and size breakpoints with tokens ([88f04dc](https://github.com/Wyrobowa/tharaday/commit/88f04dcc27dd8bc4b57e62dbf39e0d1a16c04cce))
+* **navbar:** replace hardcoded max-width, height, and border-width with tokens ([e8c2329](https://github.com/Wyrobowa/tharaday/commit/e8c2329d64b1293a0d5ec08626398baf0b5e2fe8))
+* **notification:** replace hardcoded max-width with token and remove !important from close button ([7f39bcc](https://github.com/Wyrobowa/tharaday/commit/7f39bcc2d9b721b3a2b815cd742e8a0290f24fb4))
+* **stepper:** replace hardcoded connector dimensions with border-width token ([2af036f](https://github.com/Wyrobowa/tharaday/commit/2af036f5c272aa6a85ed964a2dcdcf1923acefd4))
+
+
+### Features
+
+* **test:** add @storybook/addon-vitest for browser story tests ([a7d926f](https://github.com/Wyrobowa/tharaday/commit/a7d926f756f6c84f0733d9e4e400910f9f07131c))
+* **tokens:** add content-width, border-width, overlay, and checkbox-size tokens ([8c3094f](https://github.com/Wyrobowa/tharaday/commit/8c3094f4ef2cd5119d70802de2401edfd6aa85a2))
+* **tree:** add WAI-ARIA tree widget semantics and keyboard navigation ([3f19b55](https://github.com/Wyrobowa/tharaday/commit/3f19b554a9871e1227be52c6429b42f2ec9ad8d5))
+
 ## [0.7.2](https://github.com/Wyrobowa/tharaday/compare/v0.7.1...v0.7.2) (2026-03-29)
 
 
