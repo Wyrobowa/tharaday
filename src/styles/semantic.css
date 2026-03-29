@@ -50,6 +50,9 @@
   --ds-border-default: var(--ds-border-1);
   --ds-surface-disabled: var(--ds-ref-surface-disabled);
 
+  /* Overlay */
+  --ds-overlay: rgba(0, 0, 0, 0.5);
+
   /* Skeleton */
   --ds-skeleton: var(--ds-ref-skeleton);
   --ds-skeleton-highlight: var(--ds-ref-skeleton-highlight);

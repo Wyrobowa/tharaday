@@ -258,7 +258,18 @@
   --ds-space-14: 3.5rem; /* 56px */
   --ds-space-16: 4rem; /* 64px */
 
+  /* --- CONTENT WIDTH SCALE --- */
+
+  --ds-content-width-sm: 25rem; /* 400px — notifications, small modals */
+  --ds-content-width-md: 37.5rem; /* 600px — default modal */
+  --ds-content-width-lg: 50rem; /* 800px — large modal */
+  --ds-content-width-xl: 62.5rem; /* 1000px — xl modal */
+  --ds-content-width-2xl: 75rem; /* 1200px — page/nav max-width */
+
   /* --- BORDERS & SHADOWS --- */
+
+  --ds-border-width: 0.0625rem; /* 1px */
+  --ds-border-width-2: 0.125rem; /* 2px */
 
   --ds-radius-sm: 0.25rem;
   --ds-radius-md: 0.5rem;
@@ -268,6 +279,10 @@
   --ds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --ds-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --ds-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* --- COMPONENT TOKENS --- */
+
+  --ds-checkbox-size: 1.125rem; /* 18px — checkbox and radio control box */
 
   /* --- ANIMATION --- */
 
