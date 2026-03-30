@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.6](https://github.com/Wyrobowa/tharaday/compare/v0.7.5...v0.7.6) (2026-03-30)
+
+
+### Bug Fixes
+
+* update types entry path to dist/src/index.d.ts ([adc9a14](https://github.com/Wyrobowa/tharaday/commit/adc9a14c8893711ccb04c8f6de4eab89fede6e03))
+
 ## [0.7.5](https://github.com/Wyrobowa/tharaday/compare/v0.7.4...v0.7.5) (2026-03-29)
 
 
