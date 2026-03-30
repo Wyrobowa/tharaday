@@ -6,7 +6,6 @@ import { resolve } from 'path';
 export default defineConfig({
   plugins: [
     dts({
-      insertTypesEntry: true,
       include: ['src'],
       tsconfigPath: './tsconfig.app.json',
     }),

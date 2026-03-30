@@ -12,11 +12,11 @@
   },
   "type": "module",
   "main": "./dist/ds.js",
-  "types": "./dist/index.d.ts",
+  "types": "./dist/src/index.d.ts",
   "exports": {
     ".": {
       "import": "./dist/ds.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/src/index.d.ts"
     },
     "./styles.css": "./dist/ds.css"
   },
