@@ -8,13 +8,15 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+type SelectBaseProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> & {
   className?: string;
   size?: SelectSize;
   error?: boolean;
   label?: string;
   helperText?: string;
-  options?: SelectOption[];
-  children?: ReactNode;
   fullWidth?: boolean;
-}
+};
+
+export type SelectProps =
+  | (SelectBaseProps & { options: SelectOption[]; children?: never })
+  | (SelectBaseProps & { options?: never; children?: ReactNode });
