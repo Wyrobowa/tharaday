@@ -72,6 +72,14 @@
   text-align: justify;
 }
 
+.caption {
+  caption-side: top;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-2);
+  text-align: left;
+}
+
 .loading {
   opacity: 0.7;
   pointer-events: none;

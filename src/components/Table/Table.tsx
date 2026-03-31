@@ -18,6 +18,7 @@ export const Table = ({
   hoverable,
   dense,
   isLoading,
+  caption,
   ...props
 }: TableProps) => {
   return (
@@ -32,6 +33,7 @@ export const Table = ({
         aria-busy={isLoading || undefined}
         {...props}
       >
+        {caption && <caption className={styles.caption}>{caption}</caption>}
         {children}
       </table>
     </div>

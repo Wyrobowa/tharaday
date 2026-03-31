@@ -11,6 +11,7 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   hoverable?: boolean;
   dense?: boolean;
   isLoading?: boolean;
+  caption?: string;
 }
 
 export type TableHeaderProps = HTMLAttributes<HTMLTableSectionElement>;

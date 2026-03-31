@@ -63,6 +63,24 @@ describe('Table', () => {
     expect(screen.getByRole('table')).not.toHaveAttribute('aria-busy');
   });
 
+  it('renders a caption when provided', () => {
+    render(
+      <Table caption="User list">
+        <TableBody>
+          <TableRow>
+            <TableCell>Alice</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
+    expect(screen.getByText('User list')).toBeInTheDocument();
+  });
+
+  it('does not render a caption element when caption is omitted', () => {
+    render(<BasicTable />);
+    expect(document.querySelector('caption')).not.toBeInTheDocument();
+  });
+
   it('renders a footer', () => {
     render(
       <Table>
