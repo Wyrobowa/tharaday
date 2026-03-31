@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 
 import { Input } from '../Input/Input.tsx';
 import styles from './Slider.module.css';
@@ -75,6 +75,17 @@ export const Slider = ({
   const [internalPair, setInternalPair] = useState<[number, number]>(initialPair);
   const resolvedPair = value != null ? normalizeToPair(value, min, max) : internalPair;
   const [startValue, endValue] = resolvedPair;
+
+  const [startInputValue, setStartInputValue] = useState(String(startValue));
+  const [endInputValue, setEndInputValue] = useState(String(endValue));
+
+  useEffect(() => {
+    setStartInputValue(String(startValue));
+  }, [startValue]);
+
+  useEffect(() => {
+    setEndInputValue(String(endValue));
+  }, [endValue]);
   const showValueText = isDual ? `${startValue} - ${endValue}` : String(startValue);
   const rangeSpan = Math.max(max - min, 1);
   const leftPercent = ((startValue - min) / rangeSpan) * 100;
@@ -179,11 +190,11 @@ export const Slider = ({
       {showInputs && (
         <div className={classnames(styles.inputsRow, !isDual && styles.singleInputRow)}>
           <Input
-            key={`slider-start-${startValue}-${endValue}`}
             type="number"
             inputMode="decimal"
             size={size}
-            defaultValue={startValue}
+            value={startInputValue}
+            onChange={(event) => setStartInputValue(event.target.value)}
             min={min}
             max={isDual ? endValue : max}
             step={step}
@@ -203,11 +214,11 @@ export const Slider = ({
           {isDual && <span className={styles.separator}>-</span>}
           {isDual && (
             <Input
-              key={`slider-end-${startValue}-${endValue}`}
               type="number"
               inputMode="decimal"
               size={size}
-              defaultValue={endValue}
+              value={endInputValue}
+              onChange={(event) => setEndInputValue(event.target.value)}
               min={startValue}
               max={max}
               step={step}
