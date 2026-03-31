@@ -56,8 +56,15 @@ export const Avatar = ({
     );
   };
 
+  const showsImg = src && !hasError;
+
   return (
-    <div className={classnames(styles.root, styles[size], className)} {...props}>
+    <div
+      className={classnames(styles.root, styles[size], className)}
+      role={!showsImg && accessibleLabel ? 'img' : undefined}
+      aria-label={!showsImg && accessibleLabel ? accessibleLabel : undefined}
+      {...props}
+    >
       {renderContent()}
     </div>
   );

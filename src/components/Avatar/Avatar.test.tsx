@@ -13,6 +13,16 @@ describe('Avatar', () => {
     expect(screen.getByText('AD')).toBeInTheDocument();
   });
 
+  it('exposes initials container as an image with accessible name', () => {
+    render(<Avatar name="Alice Doe" />);
+    expect(screen.getByRole('img', { name: 'Alice Doe' })).toBeInTheDocument();
+  });
+
+  it('exposes custom fallback container as an image with accessible name', () => {
+    render(<Avatar fallback="AB" alt="Alice" />);
+    expect(screen.getByRole('img', { name: 'Alice' })).toBeInTheDocument();
+  });
+
   it('shows only two initials for multi-word names', () => {
     render(<Avatar name="First Middle Last" />);
     expect(screen.getByText('FM')).toBeInTheDocument();
