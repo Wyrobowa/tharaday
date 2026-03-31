@@ -101,4 +101,13 @@ describe('Dropdown', () => {
     render(<Dropdown options={options} error />);
     expect(screen.getByRole('button')).toHaveAttribute('aria-invalid');
   });
+
+  it('renders option icons when provided', async () => {
+    const optionsWithIcons = [
+      { value: 'a', label: 'Apple', icon: <span data-testid="icon-a">🍎</span> },
+    ];
+    render(<Dropdown options={optionsWithIcons} />);
+    await userEvent.click(screen.getByRole('button'));
+    expect(screen.getByTestId('icon-a')).toBeInTheDocument();
+  });
 });

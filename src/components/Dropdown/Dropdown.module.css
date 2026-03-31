@@ -95,11 +95,26 @@
 
 .option {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
   padding: var(--ds-space-2) var(--ds-space-3);
   cursor: pointer;
   transition: background-color 0.2s ease;
   outline: none;
+}
+
+.optionIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: var(--ds-text-2);
+}
+
+.optionContent {
+  display: flex;
+  flex-direction: column;
 }
 
 .optionFocused {

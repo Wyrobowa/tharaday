@@ -231,10 +231,17 @@ export const Dropdown = ({
                   onClick={() => handleOptionClick(option, index)}
                   onMouseEnter={() => !option.disabled && setFocusedIndex(index)}
                 >
-                  <span className={styles.optionLabel}>{option.label}</span>
-                  {option.description && (
-                    <span className={styles.optionDescription}>{option.description}</span>
+                  {option.icon && (
+                    <span className={styles.optionIcon} aria-hidden="true">
+                      {option.icon}
+                    </span>
                   )}
+                  <span className={styles.optionContent}>
+                    <span className={styles.optionLabel}>{option.label}</span>
+                    {option.description && (
+                      <span className={styles.optionDescription}>{option.description}</span>
+                    )}
+                  </span>
                 </li>
               );
             })}
