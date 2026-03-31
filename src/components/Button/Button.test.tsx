@@ -14,6 +14,16 @@ describe('Button', () => {
     expect(screen.getByRole('button')).toHaveAttribute('type', 'button');
   });
 
+  it('accepts type="submit" for form submission', () => {
+    render(<Button type="submit">Submit</Button>);
+    expect(screen.getByRole('button')).toHaveAttribute('type', 'submit');
+  });
+
+  it('accepts type="reset"', () => {
+    render(<Button type="reset">Reset</Button>);
+    expect(screen.getByRole('button')).toHaveAttribute('type', 'reset');
+  });
+
   it('calls onClick when clicked', async () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Click</Button>);

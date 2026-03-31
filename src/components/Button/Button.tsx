@@ -4,6 +4,7 @@ import styles from './Button.module.css';
 import type { ButtonProps } from './Button.types.ts';
 
 export const Button = ({
+  type = 'button',
   size = 'md',
   variant = 'outline',
   intent = 'neutral',
@@ -16,7 +17,7 @@ export const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      type="button"
+      type={type}
       className={classnames(
         styles.root,
         styles[size],
