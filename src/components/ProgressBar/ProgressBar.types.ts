@@ -1,5 +1,5 @@
 export type ProgressBarSize = 'sm' | 'md' | 'lg';
-export type ProgressBarIntent = 'info' | 'success' | 'warning' | 'danger';
+export type ProgressBarIntent = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
 export interface ProgressBarProps {
   id?: string;

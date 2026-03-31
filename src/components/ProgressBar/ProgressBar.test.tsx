@@ -48,6 +48,11 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-label', 'Progress');
   });
 
+  it('renders with neutral intent without error', () => {
+    render(<ProgressBar value={50} intent="neutral" />);
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+  });
+
   it('uses aria-labelledby pointing to the label when label is provided', () => {
     render(<ProgressBar value={50} label="Loading" />);
     const pb = screen.getByRole('progressbar');

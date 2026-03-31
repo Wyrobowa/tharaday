@@ -50,6 +50,10 @@
 }
 
 /* Intents */
+.neutral .indicator {
+  background-color: var(--ds-neutral);
+}
+
 .info .indicator {
   background-color: var(--ds-info);
 }
