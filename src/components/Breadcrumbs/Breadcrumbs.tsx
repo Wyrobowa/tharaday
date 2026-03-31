@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { Children, Fragment } from 'react';
+import { Children, Fragment, isValidElement } from 'react';
 
 import styles from './Breadcrumbs.module.css';
 import type { BreadcrumbsProps, BreadcrumbItemProps } from './Breadcrumbs.types.ts';
@@ -39,7 +39,7 @@ export const Breadcrumbs = ({
     <nav aria-label="Breadcrumbs" className={classnames(styles.root, className)} {...props}>
       <ol className={styles.list}>
         {items.map((item, index) => (
-          <Fragment key={index}>
+          <Fragment key={isValidElement(item) ? item.key : index}>
             {item}
             {index < items.length - 1 && (
               <li className={styles.separator} aria-hidden="true">
