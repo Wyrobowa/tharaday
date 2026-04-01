@@ -83,4 +83,9 @@ describe('Modal', () => {
     render(<Modal isOpen onClose={vi.fn()} title="Test" />);
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
   });
+
+  it('omits aria-labelledby when no title is provided', () => {
+    render(<Modal isOpen onClose={vi.fn()} />);
+    expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-labelledby');
+  });
 });

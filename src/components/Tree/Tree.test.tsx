@@ -113,4 +113,43 @@ describe('Tree', () => {
     render(<Tree data={{ val: null }} />);
     expect(screen.getByText('null')).toBeInTheDocument();
   });
+
+  it('moves focus to first item with Home key', async () => {
+    render(<Tree data={objectData} />);
+    const items = screen.getAllByRole('treeitem');
+    items[2].tabIndex = 0;
+    items[2].focus();
+    await userEvent.keyboard('{Home}');
+    expect(document.activeElement).toBe(items[0]);
+  });
+
+  it('moves focus to last item with End key', async () => {
+    render(<Tree data={objectData} />);
+    const items = screen.getAllByRole('treeitem');
+    items[0].focus();
+    await userEvent.keyboard('{End}');
+    expect(document.activeElement).toBe(items[items.length - 1]);
+  });
+
+  it('sets aria-setsize and aria-posinset on top-level items', () => {
+    render(<Tree data={objectData} />);
+    const items = screen.getAllByRole('treeitem');
+    const topLevel = items.filter((el) => el.getAttribute('aria-level') === '1');
+    topLevel.forEach((item, i) => {
+      expect(item).toHaveAttribute('aria-setsize', String(topLevel.length));
+      expect(item).toHaveAttribute('aria-posinset', String(i + 1));
+    });
+  });
+
+  it('sets aria-level="2" on nested items when expanded', async () => {
+    render(<Tree data={objectData} />);
+    const addressItem = screen
+      .getAllByRole('treeitem')
+      .find((el) => el.textContent?.includes('address'))!;
+    await userEvent.click(addressItem);
+    const nested = screen
+      .getAllByRole('treeitem')
+      .filter((el) => el.getAttribute('aria-level') === '2');
+    expect(nested.length).toBeGreaterThan(0);
+  });
 });

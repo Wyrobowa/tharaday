@@ -46,4 +46,27 @@ describe('Slider', () => {
     render(<Slider defaultValue={[20, 80]} />);
     expect(screen.getAllByRole('slider')).toHaveLength(2);
   });
+
+  it('renders a number input when showInputs is true', () => {
+    render(<Slider showInputs />);
+    expect(screen.getByRole('spinbutton')).toBeInTheDocument();
+  });
+
+  it('renders two number inputs for dual range with showInputs', () => {
+    render(<Slider defaultValue={[20, 80]} showInputs />);
+    expect(screen.getAllByRole('spinbutton')).toHaveLength(2);
+  });
+
+  it('labels the dual range inputs correctly', () => {
+    render(<Slider defaultValue={[20, 80]} showInputs label="Price" />);
+    expect(screen.getByLabelText('Price minimum input')).toBeInTheDocument();
+    expect(screen.getByLabelText('Price maximum input')).toBeInTheDocument();
+  });
+
+  it('shows aria-valuetext on both range inputs when showValue is true', () => {
+    render(<Slider defaultValue={[10, 90]} showValue />);
+    const [start, end] = screen.getAllByRole('slider');
+    expect(start).toHaveAttribute('aria-valuetext', '10 - 90');
+    expect(end).toHaveAttribute('aria-valuetext', '10 - 90');
+  });
 });
