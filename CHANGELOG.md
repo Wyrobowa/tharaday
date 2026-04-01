@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.1](https://github.com/Wyrobowa/tharaday/compare/v0.8.0...v0.8.1) (2026-04-01)
+
+
+### Bug Fixes
+
+* **Dropdown:** always label the listbox with an accessible name ([4eba7de](https://github.com/Wyrobowa/tharaday/commit/4eba7de2a1df1c00eff1cb5637263f64ea84a6f9))
+* **Modal:** guard focus trap against modals with no focusable children ([40e74c0](https://github.com/Wyrobowa/tharaday/commit/40e74c0406fa9bb7c63baa8eaa20912266f08507))
+* **Slider:** correct initialPair useMemo dependency array ([2e6cae9](https://github.com/Wyrobowa/tharaday/commit/2e6cae97df5f4d559f0752f574ad9c59d2e8c5c9))
+
+
+### Features
+
+* **NavBar:** pass full item object to onItemClick callback ([59a0752](https://github.com/Wyrobowa/tharaday/commit/59a0752c0762c8fe42b579bce0f6ad9b6fe6a243))
+
 # [0.8.0](https://github.com/Wyrobowa/tharaday/compare/v0.7.6...v0.8.0) (2026-04-01)
 
 
