@@ -176,6 +176,7 @@ export const Slider = ({
             className={classnames(styles.inputRoot, styles.inputEnd)}
             aria-describedby={helperId}
             aria-label={label ? `${label} maximum` : 'Slider maximum'}
+            aria-valuetext={showValue ? showValueText : undefined}
             {...props}
             min={min}
             max={max}
