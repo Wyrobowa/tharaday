@@ -70,8 +70,9 @@ export const Slider = ({
   const isDual = Array.isArray(value) || Array.isArray(defaultValue);
 
   const initialPair = useMemo(
-    () => normalizeToPair(defaultValue ?? value, min, max),
-    [defaultValue, max, min, value]
+    () => normalizeToPair(defaultValue, min, max),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [] // intentionally empty — seeds useState once on mount only
   );
   const [internalPair, setInternalPair] = useState<[number, number]>(initialPair);
   const resolvedPair = value != null ? normalizeToPair(value, min, max) : internalPair;
