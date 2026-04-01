@@ -22,6 +22,7 @@ export const Dropdown = ({
   fullWidth = false,
 }: DropdownProps) => {
   const componentId = useComponentId('dropdown', id);
+  const labelId = label ? `${componentId}-label` : undefined;
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   const [isOpen, setIsOpen] = useState(false);
@@ -189,7 +190,7 @@ export const Dropdown = ({
       ref={containerRef}
     >
       {label && (
-        <label htmlFor={componentId} className={styles.label}>
+        <label id={labelId} htmlFor={componentId} className={styles.label}>
           {label}
         </label>
       )}
@@ -236,7 +237,7 @@ export const Dropdown = ({
             id={`${componentId}-menu`}
             className={styles.menu}
             role="listbox"
-            aria-labelledby={label ? undefined : componentId}
+            aria-labelledby={labelId ?? componentId}
           >
             {options.map((option, index) => {
               const isSelected = option.value === currentValue;
