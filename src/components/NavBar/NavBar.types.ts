@@ -28,7 +28,7 @@ export interface NavBarProps {
   /**
    * Callback fired when an item is clicked
    */
-  onItemClick?: (id: string) => void;
+  onItemClick?: (id: string, item: NavBarItem) => void;
   /**
    * Additional class names
    */

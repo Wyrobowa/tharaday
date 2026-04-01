@@ -33,7 +33,7 @@ export const NavBar = ({
                     activeId === item.id && styles.active,
                     item.disabled && styles.disabled
                   )}
-                  onClick={() => !item.disabled && onItemClick?.(item.id)}
+                  onClick={() => !item.disabled && onItemClick?.(item.id, item)}
                   disabled={item.disabled}
                   aria-current={activeId === item.id ? 'page' : undefined}
                 >

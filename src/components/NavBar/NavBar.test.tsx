@@ -36,7 +36,7 @@ describe('NavBar', () => {
     const onItemClick = vi.fn();
     render(<NavBar items={items} onItemClick={onItemClick} />);
     await userEvent.click(screen.getByRole('button', { name: 'Home' }));
-    expect(onItemClick).toHaveBeenCalledWith('home');
+    expect(onItemClick).toHaveBeenCalledWith('home', items[0]);
   });
 
   it('does not call onItemClick for disabled items', async () => {
