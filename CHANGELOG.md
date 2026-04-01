@@ -1,5 +1,26 @@
 # Changelog
 
+# [0.8.0](https://github.com/Wyrobowa/tharaday/compare/v0.7.6...v0.8.0) (2026-04-01)
+
+
+### Bug Fixes
+
+* **Avatar:** add role="img" and aria-label to fallback/initials container ([c5be005](https://github.com/Wyrobowa/tharaday/commit/c5be0056a5b07a62e91ce8451392fc59403c8afb))
+* **Breadcrumbs:** use element key from Children.toArray instead of index ([c5c5ece](https://github.com/Wyrobowa/tharaday/commit/c5c5ecec5fbc6a13af858f232b28ae85dfb88f84))
+* **Dropdown:** skip disabled options during keyboard navigation ([9a306df](https://github.com/Wyrobowa/tharaday/commit/9a306dfc0f2a126dc44ec190945aa12362d90e31))
+* **Pagination:** treat empty string from getPageLabel as missing ([c1ad5a8](https://github.com/Wyrobowa/tharaday/commit/c1ad5a8085155e9f1ca2eb36fef0c72beda9a123))
+* **Select:** enforce mutual exclusivity of options and children at type level ([22689b7](https://github.com/Wyrobowa/tharaday/commit/22689b770fdc70bc626cc6b4e666ade0cc8976cd))
+* **Slider:** add aria-valuetext to dual range end input ([537a20c](https://github.com/Wyrobowa/tharaday/commit/537a20c0c1ab42ac1d0a2ac9324ce7eaf6386bea))
+* **Slider:** replace unstable keys with controlled inputs in showInputs mode ([aebc651](https://github.com/Wyrobowa/tharaday/commit/aebc6510c61b7c5a51164c5d98f5fcb50563e9fa))
+
+
+### Features
+
+* **Button:** support type="submit" and type="reset" for form usage ([a760b4f](https://github.com/Wyrobowa/tharaday/commit/a760b4f3de1ca7c0e1618284fc806b1f08eaa798))
+* **Dropdown:** render icon field declared on DropdownOption ([58bb06f](https://github.com/Wyrobowa/tharaday/commit/58bb06f7deb98ebca0b2b5237823f029bd69c070))
+* **ProgressBar:** add neutral intent to match other intent-bearing components ([8faf857](https://github.com/Wyrobowa/tharaday/commit/8faf857d877fc4f31dad2cf3fe4ae5ebb18b6fb1))
+* **Table:** add caption prop for accessible table labelling ([88b1c3a](https://github.com/Wyrobowa/tharaday/commit/88b1c3a0aec9662d9b58c4cd1438fb38c75cca18))
+
 ## [0.7.6](https://github.com/Wyrobowa/tharaday/compare/v0.7.5...v0.7.6) (2026-03-30)
 
 
