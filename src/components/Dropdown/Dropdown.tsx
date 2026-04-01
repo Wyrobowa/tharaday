@@ -65,6 +65,30 @@ export const Dropdown = ({
     triggerRef.current?.focus();
   };
 
+  const findNextEnabled = (from: number, direction: 1 | -1): number => {
+    let idx = from + direction;
+    while (idx >= 0 && idx < options.length) {
+      if (!options[idx].disabled) {
+        return idx;
+      }
+      idx += direction;
+    }
+    return from;
+  };
+
+  const firstEnabled = () => {
+    const idx = options.findIndex((opt) => !opt.disabled);
+    return idx >= 0 ? idx : 0;
+  };
+
+  const lastEnabled = () => {
+    let idx = options.length - 1;
+    while (idx >= 0 && options[idx].disabled) {
+      idx -= 1;
+    }
+    return idx >= 0 ? idx : options.length - 1;
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) {
       return;
@@ -77,7 +101,7 @@ export const Dropdown = ({
           setIsOpen(true);
           setFocusedIndex(options.findIndex((opt) => opt.value === currentValue) || 0);
         } else {
-          setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : prev));
+          setFocusedIndex((prev) => findNextEnabled(prev, 1));
         }
         break;
       case 'ArrowUp':
@@ -88,7 +112,7 @@ export const Dropdown = ({
             options.findIndex((opt) => opt.value === currentValue) || options.length - 1
           );
         } else {
-          setFocusedIndex((prev) => (prev > 0 ? prev - 1 : prev));
+          setFocusedIndex((prev) => findNextEnabled(prev, -1));
         }
         break;
       case 'Enter':
@@ -118,13 +142,13 @@ export const Dropdown = ({
       case 'Home':
         if (isOpen) {
           event.preventDefault();
-          setFocusedIndex(0);
+          setFocusedIndex(firstEnabled());
         }
         break;
       case 'End':
         if (isOpen) {
           event.preventDefault();
-          setFocusedIndex(options.length - 1);
+          setFocusedIndex(lastEnabled());
         }
         break;
       default:
