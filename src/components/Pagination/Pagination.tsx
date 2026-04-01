@@ -191,7 +191,7 @@ export const Pagination = ({
 
           const isCurrent = item === currentPage;
           const ariaLabelText =
-            getPageLabel?.(item, isCurrent) ?? `Page ${item}${isCurrent ? ', current page' : ''}`;
+            getPageLabel?.(item, isCurrent) || `Page ${item}${isCurrent ? ', current page' : ''}`;
 
           return (
             <li key={item} className={styles.item}>
