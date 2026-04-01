@@ -1,7 +1,8 @@
 import type { ReactNode, ElementType, HTMLAttributes } from 'react';
 
-export type BoxPadding = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14;
-export type BoxMargin = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14;
+import type { BoxPadding, BoxMargin } from '../Box/Box.types.ts';
+
+export type { BoxPadding, BoxMargin };
 
 export type TextVariant =
   | 'h1'

@@ -1,6 +1,7 @@
 import classnames from 'classnames';
-import type { ElementType } from 'react';
+import type { CSSProperties, ElementType } from 'react';
 
+import { getSpacingStyles } from '../Box/helpers/getSpacingStyles.ts';
 import styles from './Text.module.css';
 import type { TextProps, TextVariant } from './Text.types.ts';
 
@@ -27,6 +28,7 @@ export const Text = ({
   color,
   noWrap,
   className,
+  style,
   padding,
   paddingX,
   paddingY,
@@ -45,6 +47,30 @@ export const Text = ({
 }: TextProps) => {
   const Component = as || variantElementMap[variant] || 'span';
 
+  const spacingStyles: CSSProperties = {
+    ...style,
+    ...getSpacingStyles(
+      'padding',
+      padding,
+      paddingX,
+      paddingY,
+      paddingTop,
+      paddingBottom,
+      paddingLeft,
+      paddingRight
+    ),
+    ...getSpacingStyles(
+      'margin',
+      margin,
+      marginX,
+      marginY,
+      marginTop,
+      marginBottom,
+      marginLeft,
+      marginRight
+    ),
+  };
+
   return (
     <Component
       className={classnames(
@@ -54,22 +80,23 @@ export const Text = ({
         weight && styles[weight],
         color && styles[`color-${color}`],
         noWrap && styles.noWrap,
-        padding !== undefined && styles[`p-${padding}`],
-        paddingX !== undefined && styles[`px-${paddingX}`],
-        paddingY !== undefined && styles[`py-${paddingY}`],
-        paddingTop !== undefined && styles[`pt-${paddingTop}`],
-        paddingBottom !== undefined && styles[`pb-${paddingBottom}`],
-        paddingLeft !== undefined && styles[`pl-${paddingLeft}`],
-        paddingRight !== undefined && styles[`pr-${paddingRight}`],
-        margin !== undefined && styles[`margin-${margin}`],
-        marginX !== undefined && styles[`marginX-${marginX}`],
-        marginY !== undefined && styles[`marginY-${marginY}`],
-        marginTop !== undefined && styles[`marginTop-${marginTop}`],
-        marginBottom !== undefined && styles[`marginBottom-${marginBottom}`],
-        marginLeft !== undefined && styles[`marginLeft-${marginLeft}`],
-        marginRight !== undefined && styles[`marginRight-${marginRight}`],
+        typeof padding === 'number' && styles[`p-${padding}`],
+        typeof paddingX === 'number' && styles[`px-${paddingX}`],
+        typeof paddingY === 'number' && styles[`py-${paddingY}`],
+        typeof paddingTop === 'number' && styles[`pt-${paddingTop}`],
+        typeof paddingBottom === 'number' && styles[`pb-${paddingBottom}`],
+        typeof paddingLeft === 'number' && styles[`pl-${paddingLeft}`],
+        typeof paddingRight === 'number' && styles[`pr-${paddingRight}`],
+        typeof margin === 'number' && styles[`margin-${margin}`],
+        typeof marginX === 'number' && styles[`marginX-${marginX}`],
+        typeof marginY === 'number' && styles[`marginY-${marginY}`],
+        typeof marginTop === 'number' && styles[`marginTop-${marginTop}`],
+        typeof marginBottom === 'number' && styles[`marginBottom-${marginBottom}`],
+        typeof marginLeft === 'number' && styles[`marginLeft-${marginLeft}`],
+        typeof marginRight === 'number' && styles[`marginRight-${marginRight}`],
         className
       )}
+      style={spacingStyles}
       {...props}
     >
       {children}
