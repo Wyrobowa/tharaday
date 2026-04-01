@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Input.module.css';
 import type { InputProps } from './Input.types.ts';
@@ -14,8 +14,7 @@ export const Input = ({
   id,
   ...props
 }: InputProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-input-${baseId}`;
+  const componentId = useComponentId('input', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (

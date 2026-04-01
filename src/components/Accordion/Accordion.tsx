@@ -1,5 +1,7 @@
 import classNames from 'classnames';
-import { useState, useId } from 'react';
+import { useState } from 'react';
+
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Accordion.module.css';
 import type { AccordionProps } from './Accordion.types.ts';
@@ -13,8 +15,7 @@ export const Accordion = ({
   className,
   id,
 }: AccordionProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-accordion-${baseId}`;
+  const componentId = useComponentId('accordion', id);
   const [expandedItems, setExpandedItems] = useState<string[]>(defaultExpanded);
 
   const toggleItem = (id: string) => {

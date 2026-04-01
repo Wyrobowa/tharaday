@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Select.module.css';
 import type { SelectProps } from './Select.types.ts';
@@ -16,8 +16,7 @@ export const Select = ({
   children,
   ...props
 }: SelectProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-select-${baseId}`;
+  const componentId = useComponentId('select', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (

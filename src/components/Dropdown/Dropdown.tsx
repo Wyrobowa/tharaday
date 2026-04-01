@@ -1,5 +1,7 @@
 import classnames from 'classnames';
-import { useId, useState, useRef, useEffect, type KeyboardEvent } from 'react';
+import { useState, useRef, useEffect, type KeyboardEvent } from 'react';
+
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Dropdown.module.css';
 import type { DropdownProps, DropdownOption } from './Dropdown.types.ts';
@@ -19,8 +21,7 @@ export const Dropdown = ({
   id,
   fullWidth = false,
 }: DropdownProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-dropdown-${baseId}`;
+  const componentId = useComponentId('dropdown', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   const [isOpen, setIsOpen] = useState(false);

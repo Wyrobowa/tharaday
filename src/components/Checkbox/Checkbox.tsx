@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Checkbox.module.css';
 import type { CheckboxProps } from './Checkbox.types.ts';
@@ -13,8 +13,7 @@ export const Checkbox = ({
   id,
   ...props
 }: CheckboxProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-checkbox-${baseId}`;
+  const componentId = useComponentId('checkbox', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (

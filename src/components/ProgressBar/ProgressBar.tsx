@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './ProgressBar.module.css';
 import type { ProgressBarProps } from './ProgressBar.types.ts';
@@ -14,8 +14,7 @@ export const ProgressBar = ({
   className,
   id,
 }: ProgressBarProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-progressbar-${baseId}`;
+  const componentId = useComponentId('progressbar', id);
   const safeMax = max > 0 ? max : 0;
   const clampedValue = Math.min(Math.max(0, value), safeMax);
   const percentage = safeMax > 0 ? Math.min(Math.max(0, (clampedValue / safeMax) * 100), 100) : 0;

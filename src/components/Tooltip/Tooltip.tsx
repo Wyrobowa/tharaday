@@ -2,13 +2,13 @@ import classnames from 'classnames';
 import {
   useState,
   useRef,
-  useId,
   isValidElement,
   cloneElement,
   type KeyboardEvent,
   type ReactElement,
 } from 'react';
 
+import { useComponentId } from '../../hooks/useComponentId.ts';
 import styles from './Tooltip.module.css';
 import type { TooltipProps } from './Tooltip.types.ts';
 
@@ -23,8 +23,7 @@ export const Tooltip = ({
 }: TooltipProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const timeoutRef = useRef<number | null>(null);
-  const baseId = useId();
-  const componentId = id ?? `ds-tooltip-${baseId}`;
+  const componentId = useComponentId('tooltip', id);
   const tooltipId = `${componentId}-content`;
 
   const showTooltip = () => {

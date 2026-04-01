@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './RadioButton.module.css';
 import type { RadioButtonProps } from './RadioButton.types.ts';
@@ -13,8 +13,7 @@ export const RadioButton = ({
   id,
   ...props
 }: RadioButtonProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-radio-${baseId}`;
+  const componentId = useComponentId('radio', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (

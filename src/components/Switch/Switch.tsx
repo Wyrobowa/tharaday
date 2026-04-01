@@ -1,12 +1,11 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Switch.module.css';
 import type { SwitchProps } from './Switch.types.ts';
 
 export const Switch = ({ label, helperText, className, disabled, id, ...props }: SwitchProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-switch-${baseId}`;
+  const componentId = useComponentId('switch', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (

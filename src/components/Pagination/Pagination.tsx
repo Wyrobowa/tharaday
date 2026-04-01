@@ -1,5 +1,7 @@
 import classnames from 'classnames';
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Pagination.module.css';
 import type { PaginationProps } from './Pagination.types.ts';
@@ -96,8 +98,7 @@ export const Pagination = ({
   getPageLabel,
   className,
 }: PaginationProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-pagination-${baseId}`;
+  const componentId = useComponentId('pagination', id);
   const [internalPage, setInternalPage] = useState(defaultPage);
 
   const safeCount = Math.max(0, count);

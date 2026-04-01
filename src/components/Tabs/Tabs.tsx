@@ -1,5 +1,7 @@
 import classnames from 'classnames';
-import { useId, useState, useRef, type KeyboardEvent } from 'react';
+import { useState, useRef, type KeyboardEvent } from 'react';
+
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Tabs.module.css';
 import type { TabsProps } from './Tabs.types.ts';
@@ -13,8 +15,7 @@ export const Tabs = ({
   variant = 'line',
   id,
 }: TabsProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-tabs-${baseId}`;
+  const componentId = useComponentId('tabs', id);
   const [uncontrolledActiveId, setUncontrolledActiveId] = useState(
     defaultActiveId || (items.length > 0 ? items[0].id : '')
   );

@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import { Step } from './Step.tsx';
 import styles from './Stepper.module.css';
@@ -17,8 +17,7 @@ export const Stepper = ({
   id,
   ...props
 }: StepperProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-stepper-${baseId}`;
+  const componentId = useComponentId('stepper', id);
   const currentIndex = resolveCurrentIndex(currentStep, steps);
   const listLabel = ariaLabel ?? 'Progress';
 

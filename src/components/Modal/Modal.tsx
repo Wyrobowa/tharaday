@@ -1,5 +1,7 @@
 import classnames from 'classnames';
-import { useEffect, useRef, useId } from 'react';
+import { useEffect, useRef } from 'react';
+
+import { useComponentId } from '../../hooks/useComponentId.ts';
 import { createPortal } from 'react-dom';
 
 import styles from './Modal.module.css';
@@ -20,8 +22,7 @@ export const Modal = ({
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
-  const baseId = useId();
-  const componentId = id ?? `ds-modal-${baseId}`;
+  const componentId = useComponentId('modal', id);
   const titleId = `${componentId}-title`;
 
   useEffect(() => {

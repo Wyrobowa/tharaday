@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useId } from 'react';
+import { useComponentId } from '../../hooks/useComponentId.ts';
 
 import styles from './Textarea.module.css';
 import type { TextareaProps } from './Textarea.types.ts';
@@ -15,8 +15,7 @@ export const Textarea = ({
   rows = 4,
   ...props
 }: TextareaProps) => {
-  const baseId = useId();
-  const componentId = id ?? `ds-textarea-${baseId}`;
+  const componentId = useComponentId('textarea', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
