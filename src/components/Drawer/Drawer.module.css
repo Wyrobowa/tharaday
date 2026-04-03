@@ -1,0 +1,126 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--ds-overlay);
+  z-index: 1000;
+  display: flex;
+}
+
+.drawer {
+  background-color: var(--ds-surface-0);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--ds-shadow-lg);
+  overflow: hidden;
+  font-family: var(--ds-font-family-base);
+}
+
+/* Placement */
+.right {
+  margin-left: auto;
+  height: 100%;
+}
+.left {
+  margin-right: auto;
+  height: 100%;
+}
+.top {
+  width: 100%;
+  margin-bottom: auto;
+}
+.bottom {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Sizes — width for left/right */
+.left.sm,
+.right.sm {
+  width: var(--ds-content-width-sm);
+}
+.left.md,
+.right.md {
+  width: var(--ds-content-width-md);
+}
+.left.lg,
+.right.lg {
+  width: var(--ds-content-width-lg);
+}
+.left.xl,
+.right.xl {
+  width: var(--ds-content-width-xl);
+}
+.left.full,
+.right.full {
+  width: 100%;
+}
+
+/* Sizes — height for top/bottom */
+.top.sm,
+.bottom.sm {
+  height: 20vh;
+}
+.top.md,
+.bottom.md {
+  height: 40vh;
+}
+.top.lg,
+.bottom.lg {
+  height: 60vh;
+}
+.top.xl,
+.bottom.xl {
+  height: 80vh;
+}
+.top.full,
+.bottom.full {
+  height: 100%;
+}
+
+.header {
+  padding: var(--ds-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ds-border-2);
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-text-1);
+}
+
+/* Double class for specificity over Button size rules */
+.closeButton.closeButton {
+  padding: 0;
+  width: var(--ds-space-8);
+  height: var(--ds-space-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  padding: var(--ds-space-6);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.footer {
+  padding: var(--ds-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-3);
+  border-top: 1px solid var(--ds-border-2);
+  background-color: var(--ds-surface-1);
+  flex-shrink: 0;
+}
+
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}

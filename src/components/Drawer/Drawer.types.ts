@@ -1,0 +1,17 @@
+import type { ReactNode } from 'react';
+
+export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom';
+export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+export interface DrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title?: string;
+  children?: ReactNode;
+  footer?: ReactNode;
+  placement?: DrawerPlacement;
+  size?: DrawerSize;
+  isLoading?: boolean;
+  className?: string;
+  id?: string;
+}
