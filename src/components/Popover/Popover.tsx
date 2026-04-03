@@ -2,12 +2,13 @@ import classnames from 'classnames';
 import {
   cloneElement,
   isValidElement,
-  useEffect,
+  useCallback,
   useRef,
   useState,
   type ReactElement,
 } from 'react';
 
+import { useClickOutside } from '../../hooks/useClickOutside.ts';
 import { useComponentId } from '../../hooks/useComponentId.ts';
 import styles from './Popover.module.css';
 import type { PopoverProps } from './Popover.types.ts';
@@ -28,6 +29,13 @@ export const Popover = ({
   const contentId = `${componentId}-content`;
   const rootRef = useRef<HTMLDivElement>(null);
 
+  const close = useCallback(() => {
+    if (!isControlled) {
+      setUncontrolledOpen(false);
+    }
+    onOpenChange?.(false);
+  }, [isControlled, onOpenChange]);
+
   const toggle = () => {
     const next = !isOpen;
     if (!isControlled) {
@@ -36,35 +44,7 @@ export const Popover = ({
     onOpenChange?.(next);
   };
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        if (!isControlled) {
-          setUncontrolledOpen(false);
-        }
-        onOpenChange?.(false);
-      }
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (!isControlled) {
-          setUncontrolledOpen(false);
-        }
-        onOpenChange?.(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, isControlled, onOpenChange]);
+  useClickOutside(rootRef, close, isOpen);
 
   const triggerElement = isValidElement(trigger)
     ? cloneElement(trigger as ReactElement<Record<string, unknown>>, {

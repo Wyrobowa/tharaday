@@ -1,6 +1,7 @@
 import classnames from 'classnames';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
+import { useClickOutside } from '../../hooks/useClickOutside.ts';
 import { useComponentId } from '../../hooks/useComponentId.ts';
 import styles from './DatePicker.module.css';
 import type { DatePickerProps } from './DatePicker.types.ts';
@@ -51,29 +52,7 @@ export const DatePicker = ({
   const inputId = `${componentId}-input`;
   const calendarId = `${componentId}-calendar`;
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen]);
+  useClickOutside(rootRef, () => setIsOpen(false), isOpen);
 
   const open = () => {
     if (disabled) {
