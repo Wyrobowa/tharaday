@@ -87,13 +87,13 @@ export const Text = ({
         typeof paddingBottom === 'number' && styles[`pb-${paddingBottom}`],
         typeof paddingLeft === 'number' && styles[`pl-${paddingLeft}`],
         typeof paddingRight === 'number' && styles[`pr-${paddingRight}`],
-        typeof margin === 'number' && styles[`margin-${margin}`],
-        typeof marginX === 'number' && styles[`marginX-${marginX}`],
-        typeof marginY === 'number' && styles[`marginY-${marginY}`],
-        typeof marginTop === 'number' && styles[`marginTop-${marginTop}`],
-        typeof marginBottom === 'number' && styles[`marginBottom-${marginBottom}`],
-        typeof marginLeft === 'number' && styles[`marginLeft-${marginLeft}`],
-        typeof marginRight === 'number' && styles[`marginRight-${marginRight}`],
+        typeof margin === 'number' && styles[`m-${margin}`],
+        typeof marginX === 'number' && styles[`mx-${marginX}`],
+        typeof marginY === 'number' && styles[`my-${marginY}`],
+        typeof marginTop === 'number' && styles[`mt-${marginTop}`],
+        typeof marginBottom === 'number' && styles[`mb-${marginBottom}`],
+        typeof marginLeft === 'number' && styles[`ml-${marginLeft}`],
+        typeof marginRight === 'number' && styles[`mr-${marginRight}`],
         className
       )}
       style={spacingStyles}
