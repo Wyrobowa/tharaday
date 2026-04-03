@@ -1,0 +1,212 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  font-family: var(--ds-font-family-base);
+}
+
+.label {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+.trigger {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  height: var(--ds-space-10);
+  padding: 0 var(--ds-space-3);
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
+  font-size: var(--ds-font-size-sm);
+  font-family: var(--ds-font-family-base);
+  cursor: pointer;
+  min-width: 12rem;
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.trigger:hover:not(:disabled) {
+  border-color: var(--ds-neutral);
+}
+.trigger:focus-visible {
+  outline: none;
+  border-color: var(--ds-ring);
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+.trigger.disabled,
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.triggerText {
+  flex: 1;
+  text-align: left;
+}
+.placeholder {
+  color: var(--ds-text-disabled);
+}
+
+.calendarIcon {
+  color: var(--ds-text-2);
+  flex-shrink: 0;
+}
+
+/* Calendar panel */
+.calendar {
+  position: absolute;
+  top: calc(100% + var(--ds-space-2));
+  left: 0;
+  z-index: 500;
+  background-color: var(--ds-surface-0);
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-md);
+  padding: var(--ds-space-3);
+  min-width: 16rem;
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--ds-space-3);
+}
+
+.monthYear {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+.navButton {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+  color: var(--ds-text-2);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.navButton:hover {
+  background-color: var(--ds-surface-1);
+  color: var(--ds-text-1);
+}
+.navButton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: var(--ds-space-1);
+}
+
+.weekday {
+  text-align: center;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-2);
+  padding: var(--ds-space-1) 0;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dayEmpty {
+  aspect-ratio: 1;
+}
+
+.day {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: var(--ds-radius-sm);
+  font-size: var(--ds-font-size-xs);
+  cursor: pointer;
+  color: var(--ds-text-1);
+  transition:
+    background-color 0.1s,
+    color 0.1s;
+}
+.day:hover:not(:disabled) {
+  background-color: var(--ds-surface-1);
+}
+.day:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.daySelected {
+  background-color: var(--ds-info);
+  color: var(--ds-text-on-brand);
+  font-weight: var(--ds-font-weight-medium);
+}
+.daySelected:hover {
+  background-color: var(--ds-info-hover);
+}
+
+.dayToday {
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-info);
+}
+
+.dayDisabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.calendarFooter {
+  margin-top: var(--ds-space-3);
+  padding-top: var(--ds-space-2);
+  border-top: 1px solid var(--ds-border-2);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clearButton {
+  all: unset;
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-2);
+  cursor: pointer;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.clearButton:hover {
+  background-color: var(--ds-surface-1);
+  color: var(--ds-text-1);
+}
+.clearButton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
