@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/Wyrobowa/tharaday/compare/v0.8.1...v0.8.2) (2026-04-03)
+
+
+### Bug Fixes
+
+* **Box,Text:** correct margin class name prefixes to match CSS module ([7a6ed7e](https://github.com/Wyrobowa/tharaday/commit/7a6ed7e046ec573c01b67ea85c269eb3ca084467))
+
 ## [0.8.1](https://github.com/Wyrobowa/tharaday/compare/v0.8.0...v0.8.1) (2026-04-01)
 
 
