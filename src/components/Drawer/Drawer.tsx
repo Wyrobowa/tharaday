@@ -1,8 +1,8 @@
 import classnames from 'classnames';
-import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { useFocusTrap } from '../../hooks/useFocusTrap.ts';
 import { Button } from '../Button/Button.tsx';
 import styles from './Drawer.module.css';
 import type { DrawerProps } from './Drawer.types.ts';
@@ -19,69 +19,9 @@ export const Drawer = ({
   className,
   id,
 }: DrawerProps) => {
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const previousFocus = useRef<HTMLElement | null>(null);
-  const onCloseRef = useRef(onClose);
+  const drawerRef = useFocusTrap<HTMLDivElement>({ isOpen, onClose, isLoading });
   const componentId = useComponentId('drawer', id);
   const titleId = `${componentId}-title`;
-
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  }, [onClose]);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !isLoading) {
-        onCloseRef.current();
-        return;
-      }
-
-      if (event.key === 'Tab' && drawerRef.current) {
-        const focusableElements = drawerRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
-
-        if (!firstElement || !lastElement) {
-          return;
-        }
-
-        if (event.shiftKey) {
-          if (document.activeElement === firstElement) {
-            lastElement.focus();
-            event.preventDefault();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            firstElement.focus();
-            event.preventDefault();
-          }
-        }
-      }
-    };
-
-    if (isOpen) {
-      previousFocus.current = document.activeElement as HTMLElement;
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-
-      requestAnimationFrame(() => {
-        const focusableElements = drawerRef.current?.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusableElements && focusableElements.length > 0) {
-          focusableElements[0].focus();
-        }
-      });
-    }
-
-    return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
-      previousFocus.current?.focus();
-    };
-  }, [isOpen, isLoading]);
 
   if (!isOpen) {
     return null;
