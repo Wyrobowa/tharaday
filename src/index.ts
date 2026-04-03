@@ -44,6 +44,8 @@ export type {
 } from './components/Card/Card.types.ts';
 export { Checkbox } from './components/Checkbox/Checkbox.tsx';
 export type { CheckboxProps } from './components/Checkbox/Checkbox.types.ts';
+export { DatePicker } from './components/DatePicker/DatePicker.tsx';
+export type { DatePickerProps } from './components/DatePicker/DatePicker.types.ts';
 export { Dropdown } from './components/Dropdown/Dropdown.tsx';
 export type {
   DropdownProps,
@@ -52,6 +54,10 @@ export type {
 } from './components/Dropdown/Dropdown.types.ts';
 export { Divider } from './components/Divider/Divider.tsx';
 export type { DividerProps, DividerOrientation } from './components/Divider/Divider.types.ts';
+export { Drawer } from './components/Drawer/Drawer.tsx';
+export type { DrawerProps, DrawerPlacement, DrawerSize } from './components/Drawer/Drawer.types.ts';
+export { EmptyState } from './components/EmptyState/EmptyState.tsx';
+export type { EmptyStateProps, EmptyStateSize } from './components/EmptyState/EmptyState.types.ts';
 export { Header } from './components/Header/Header.tsx';
 export type { HeaderProps } from './components/Header/Header.types.ts';
 export { NavBar } from './components/NavBar/NavBar.tsx';
@@ -73,6 +79,8 @@ export type {
   PaginationProps,
   PaginationLabels,
 } from './components/Pagination/Pagination.types.ts';
+export { Popover } from './components/Popover/Popover.tsx';
+export type { PopoverProps, PopoverPlacement } from './components/Popover/Popover.types.ts';
 export { ProgressBar } from './components/ProgressBar/ProgressBar.tsx';
 export type {
   ProgressBarProps,
@@ -96,6 +104,8 @@ export { Select } from './components/Select/Select.tsx';
 export type { SelectProps, SelectOption, SelectSize } from './components/Select/Select.types.ts';
 export { Switch } from './components/Switch/Switch.tsx';
 export type { SwitchProps } from './components/Switch/Switch.types.ts';
+export { Tag } from './components/Tag/Tag.tsx';
+export type { TagProps, TagIntent, TagSize } from './components/Tag/Tag.types.ts';
 export {
   Table,
   TableBody,
