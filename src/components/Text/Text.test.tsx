@@ -45,7 +45,7 @@ describe('Text', () => {
 
   it('applies numeric margin as a CSS class', () => {
     const { container } = render(<Text margin={2}>Text</Text>);
-    expect(container.firstChild).toHaveClass('margin-2');
+    expect(container.firstChild).toHaveClass('m-2');
   });
 
   it('applies noWrap class when noWrap is true', () => {

@@ -45,7 +45,7 @@ describe('Box', () => {
 
   it('applies numeric margin as a CSS class', () => {
     const { container } = render(<Box margin={2}>Content</Box>);
-    expect(container.firstChild).toHaveClass('margin-2');
+    expect(container.firstChild).toHaveClass('m-2');
   });
 
   it('applies string padding as inline style', () => {
