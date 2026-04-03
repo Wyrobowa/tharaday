@@ -69,7 +69,10 @@ export const Popover = ({
   const triggerElement = isValidElement(trigger)
     ? cloneElement(trigger as ReactElement<Record<string, unknown>>, {
         onClick: (e: React.MouseEvent) => {
-          (trigger as ReactElement<Record<string, unknown>>).props.onClick?.(e);
+          const existing = (trigger as ReactElement<Record<string, unknown>>).props.onClick;
+          if (typeof existing === 'function') {
+            existing(e);
+          }
           toggle();
         },
         'aria-expanded': isOpen,

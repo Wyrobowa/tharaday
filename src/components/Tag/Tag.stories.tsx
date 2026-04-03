@@ -46,6 +46,7 @@ export const Disabled: Story = {
 
 export const Gallery: Story = {
   name: 'Gallery',
+  args: { label: '' },
   render: () => (
     <Box display="flex" flexDirection="column" gap={6}>
       {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map((intent) => (

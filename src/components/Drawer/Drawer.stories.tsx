@@ -13,6 +13,10 @@ const meta = {
     placement: { control: 'select', options: ['left', 'right', 'top', 'bottom'] },
     size: { control: 'select', options: ['sm', 'md', 'lg', 'xl', 'full'] },
   },
+  args: {
+    isOpen: false,
+    onClose: () => {},
+  },
 } satisfies Meta<typeof Drawer>;
 
 export default meta;
