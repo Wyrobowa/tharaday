@@ -54,7 +54,14 @@ export const Box = ({
     height,
     maxWidth,
     gridTemplateColumns,
-    gap: typeof gap === 'string' ? gap : undefined,
+    gap:
+      gap !== undefined
+        ? gap === 0
+          ? '0'
+          : typeof gap === 'number'
+            ? `var(--ds-space-${gap})`
+            : gap
+        : undefined,
     ...getSpacingStyles(
       'padding',
       padding,
@@ -83,21 +90,6 @@ export const Box = ({
         styles.box,
         display && styles[`display-${display}`],
         textAlign && styles[`textAlign-${textAlign}`],
-        typeof padding === 'number' && styles[`p-${padding}`],
-        typeof paddingX === 'number' && styles[`px-${paddingX}`],
-        typeof paddingY === 'number' && styles[`py-${paddingY}`],
-        typeof paddingTop === 'number' && styles[`pt-${paddingTop}`],
-        typeof paddingBottom === 'number' && styles[`pb-${paddingBottom}`],
-        typeof paddingLeft === 'number' && styles[`pl-${paddingLeft}`],
-        typeof paddingRight === 'number' && styles[`pr-${paddingRight}`],
-        typeof margin === 'number' && styles[`m-${margin}`],
-        typeof marginX === 'number' && styles[`mx-${marginX}`],
-        typeof marginY === 'number' && styles[`my-${marginY}`],
-        typeof marginTop === 'number' && styles[`mt-${marginTop}`],
-        typeof marginBottom === 'number' && styles[`mb-${marginBottom}`],
-        typeof marginLeft === 'number' && styles[`ml-${marginLeft}`],
-        typeof marginRight === 'number' && styles[`mr-${marginRight}`],
-        typeof gap === 'number' && styles[`gap-${gap}`],
         flexDirection && styles[`flexDirection-${flexDirection}`],
         alignItems && styles[`alignItems-${alignItems}`],
         justifyContent && styles[`justifyContent-${justifyContent}`],

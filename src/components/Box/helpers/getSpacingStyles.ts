@@ -1,5 +1,12 @@
 import type { BoxPadding } from '../Box.types.ts';
 
+const toSpaceValue = (value: BoxPadding): string => {
+  if (typeof value === 'number') {
+    return value === 0 ? '0' : `var(--ds-space-${value})`;
+  }
+  return value;
+};
+
 export const getSpacingStyles = (
   type: 'padding' | 'margin',
   prop: BoxPadding | undefined,
@@ -12,29 +19,28 @@ export const getSpacingStyles = (
 ) => {
   const styles: Record<string, string | undefined> = {};
 
-  if (typeof prop === 'string') {
-    styles[type] = prop;
+  if (prop !== undefined) {
+    styles[type] = toSpaceValue(prop);
   }
-  if (typeof propTop === 'string') {
-    styles[`${type}Top`] = propTop;
+  if (propTop !== undefined) {
+    styles[`${type}Top`] = toSpaceValue(propTop);
   }
-  if (typeof propBottom === 'string') {
-    styles[`${type}Bottom`] = propBottom;
+  if (propBottom !== undefined) {
+    styles[`${type}Bottom`] = toSpaceValue(propBottom);
   }
-  if (typeof propLeft === 'string') {
-    styles[`${type}Left`] = propLeft;
+  if (propLeft !== undefined) {
+    styles[`${type}Left`] = toSpaceValue(propLeft);
   }
-  if (typeof propRight === 'string') {
-    styles[`${type}Right`] = propRight;
+  if (propRight !== undefined) {
+    styles[`${type}Right`] = toSpaceValue(propRight);
   }
-
-  if (typeof propX === 'string') {
-    styles[`${type}Left`] = propX;
-    styles[`${type}Right`] = propX;
+  if (propX !== undefined) {
+    styles[`${type}Left`] = toSpaceValue(propX);
+    styles[`${type}Right`] = toSpaceValue(propX);
   }
-  if (typeof propY === 'string') {
-    styles[`${type}Top`] = propY;
-    styles[`${type}Bottom`] = propY;
+  if (propY !== undefined) {
+    styles[`${type}Top`] = toSpaceValue(propY);
+    styles[`${type}Bottom`] = toSpaceValue(propY);
   }
 
   return styles;

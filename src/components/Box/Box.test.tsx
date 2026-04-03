@@ -38,14 +38,14 @@ describe('Box', () => {
     expect(container.firstChild).toHaveClass('fullWidth');
   });
 
-  it('applies numeric padding as a CSS class', () => {
+  it('applies numeric padding as inline style', () => {
     const { container } = render(<Box padding={4}>Content</Box>);
-    expect(container.firstChild).toHaveClass('p-4');
+    expect((container.firstChild as HTMLElement).style.padding).toBe('var(--ds-space-4)');
   });
 
-  it('applies numeric margin as a CSS class', () => {
+  it('applies numeric margin as inline style', () => {
     const { container } = render(<Box margin={2}>Content</Box>);
-    expect(container.firstChild).toHaveClass('m-2');
+    expect((container.firstChild as HTMLElement).style.margin).toBe('var(--ds-space-2)');
   });
 
   it('applies string padding as inline style', () => {

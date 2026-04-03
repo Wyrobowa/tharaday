@@ -33,9 +33,9 @@ describe('Text', () => {
     expect(container.querySelector('span')).toBeInTheDocument();
   });
 
-  it('applies numeric padding as a CSS class', () => {
+  it('applies numeric padding as inline style', () => {
     const { container } = render(<Text padding={4}>Text</Text>);
-    expect(container.firstChild).toHaveClass('p-4');
+    expect((container.firstChild as HTMLElement).style.padding).toBe('var(--ds-space-4)');
   });
 
   it('applies string padding as inline style', () => {
@@ -43,9 +43,9 @@ describe('Text', () => {
     expect((container.firstChild as HTMLElement).style.padding).toBe('1.5rem');
   });
 
-  it('applies numeric margin as a CSS class', () => {
+  it('applies numeric margin as inline style', () => {
     const { container } = render(<Text margin={2}>Text</Text>);
-    expect(container.firstChild).toHaveClass('m-2');
+    expect((container.firstChild as HTMLElement).style.margin).toBe('var(--ds-space-2)');
   });
 
   it('applies noWrap class when noWrap is true', () => {
