@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.4](https://github.com/Wyrobowa/tharaday/compare/v0.8.3...v0.8.4) (2026-04-04)
+
+
+### Bug Fixes
+
+* **AuthLayout:** widen title and description props to ReactNode ([f2dc293](https://github.com/Wyrobowa/tharaday/commit/f2dc293d186926896f47e9dc37abfc7d603b93b6))
+
 ## [0.8.3](https://github.com/Wyrobowa/tharaday/compare/v0.8.2...v0.8.3) (2026-04-04)
 
 
