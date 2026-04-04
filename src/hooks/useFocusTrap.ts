@@ -36,6 +36,7 @@ export const useFocusTrap = <T extends HTMLElement>({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !isLoading) {
         onCloseRef.current();
+
         return;
       }
 

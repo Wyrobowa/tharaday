@@ -4,6 +4,7 @@ const toSpaceValue = (value: BoxPadding): string => {
   if (typeof value === 'number') {
     return value === 0 ? '0' : `var(--ds-space-${value})`;
   }
+
   return value;
 };
 

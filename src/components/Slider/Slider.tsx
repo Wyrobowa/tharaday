@@ -12,6 +12,7 @@ const toNumber = (value: number | string | undefined, fallback: number): number 
     return fallback;
   }
   const parsed = typeof value === 'number' ? value : Number(value);
+
   return Number.isNaN(parsed) ? fallback : parsed;
 };
 
@@ -29,6 +30,7 @@ const alignToStep = (
   }
 
   const steps = Math.round((value - min) / step);
+
   return clamp(min + steps * step, min, max);
 };
 
@@ -40,10 +42,12 @@ const normalizeToPair = (
   if (Array.isArray(value)) {
     const left = clamp(toNumber(value[0], min), min, max);
     const right = clamp(toNumber(value[1], max), min, max);
+
     return left <= right ? [left, right] : [right, left];
   }
 
   const resolved = clamp(toNumber(value, min), min, max);
+
   return [resolved, resolved];
 };
 

@@ -14,6 +14,7 @@ const TestComponent = ({ isOpen, onClose, isLoading }: Props) => {
   if (!isOpen) {
     return <button data-testid="trigger">Open</button>;
   }
+
   return (
     <>
       <button data-testid="trigger">Open</button>
@@ -30,6 +31,7 @@ describe('useFocusTrap', () => {
   beforeEach(() => {
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
       cb(0);
+
       return 0;
     });
   });

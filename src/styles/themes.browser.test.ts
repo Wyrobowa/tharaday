@@ -10,6 +10,7 @@ function resolveColorToken(token: string): string {
   document.body.appendChild(el);
   const color = getComputedStyle(el).backgroundColor;
   el.remove();
+
   return color;
 }
 

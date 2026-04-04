@@ -102,6 +102,7 @@ export const DatePicker = ({
         return true;
       }
     }
+
     return false;
   };
 
@@ -221,6 +222,7 @@ export const DatePicker = ({
               const selected = value ? isSameDay(date, value) : false;
               const todayFlag = isToday(date);
               const disabledFlag = isDisabledDate(date);
+
               return (
                 <button
                   key={date.toISOString()}

@@ -74,11 +74,13 @@ export const Dropdown = ({
       }
       idx += direction;
     }
+
     return from;
   };
 
   const firstEnabled = () => {
     const idx = options.findIndex((opt) => !opt.disabled);
+
     return idx >= 0 ? idx : 0;
   };
 
@@ -87,6 +89,7 @@ export const Dropdown = ({
     while (idx >= 0 && options[idx].disabled) {
       idx -= 1;
     }
+
     return idx >= 0 ? idx : options.length - 1;
   };
 
@@ -173,6 +176,7 @@ export const Dropdown = ({
     };
 
     document.addEventListener('mousedown', handleClickOutside);
+
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
@@ -242,6 +246,7 @@ export const Dropdown = ({
             {options.map((option, index) => {
               const isSelected = option.value === currentValue;
               const isFocused = index === focusedIndex;
+
               return (
                 <li
                   key={option.value}

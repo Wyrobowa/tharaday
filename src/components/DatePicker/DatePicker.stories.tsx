@@ -15,16 +15,19 @@ type Story = StoryObj<typeof meta>;
 
 const Controlled = (args: React.ComponentProps<typeof DatePicker>) => {
   const [value, setValue] = useState<Date | null>(null);
+
   return <DatePicker {...args} value={value} onChange={setValue} />;
 };
 
 const Preselected = (args: React.ComponentProps<typeof DatePicker>) => {
   const [value, setValue] = useState<Date | null>(new Date(2026, 0, 15));
+
   return <DatePicker {...args} value={value} onChange={setValue} />;
 };
 
 const WithMinMaxDemo = (args: React.ComponentProps<typeof DatePicker>) => {
   const [value, setValue] = useState<Date | null>(null);
+
   return <DatePicker {...args} value={value} onChange={setValue} />;
 };
 

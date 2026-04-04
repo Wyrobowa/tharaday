@@ -6,5 +6,6 @@ import { useId } from 'react';
  */
 export const useComponentId = (prefix: string, id?: string): string => {
   const baseId = useId();
+
   return id ?? `ds-${prefix}-${baseId}`;
 };

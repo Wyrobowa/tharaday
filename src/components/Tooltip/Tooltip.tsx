@@ -48,6 +48,7 @@ export const Tooltip = ({
   const trigger = isValidElement(children)
     ? (() => {
         const child = children as ReactElement<{ 'aria-describedby'?: string }>;
+
         return cloneElement(child, {
           'aria-describedby': [child.props['aria-describedby'], tooltipId]
             .filter(Boolean)

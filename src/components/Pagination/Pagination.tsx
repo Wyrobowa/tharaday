@@ -16,6 +16,7 @@ const range = (start: number, end: number) => {
   for (let i = start; i <= end; i += 1) {
     items.push(i);
   }
+
   return items;
 };
 

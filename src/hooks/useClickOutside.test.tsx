@@ -12,6 +12,7 @@ interface Props {
 const TestComponent = ({ onClose, enabled }: Props) => {
   const ref = useRef<HTMLDivElement>(null);
   useClickOutside(ref, onClose, enabled);
+
   return (
     <div data-testid="container">
       <div ref={ref} data-testid="inside">

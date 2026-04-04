@@ -23,6 +23,11 @@ export default defineConfig([
     },
     rules: {
       curly: ['error', 'all'],
+      'padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: 'return' },
+        { blankLine: 'any', prev: 'return', next: 'return' },
+      ],
     },
   },
 ]);

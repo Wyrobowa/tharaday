@@ -76,6 +76,7 @@ export const Tabs = ({
           const isSelected = item.id === activeId;
           const isDisabled = Boolean(item.disabled);
           const tabIndex = isDisabled ? -1 : isSelected ? 0 : -1;
+
           return (
             <button
               key={item.id}

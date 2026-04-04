@@ -24,6 +24,7 @@ type Story = StoryObj<typeof meta>;
 
 const DrawerDemo = (args: React.ComponentProps<typeof Drawer>) => {
   const [isOpen, setIsOpen] = useState(false);
+
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>Open drawer</Button>

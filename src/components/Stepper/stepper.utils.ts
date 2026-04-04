@@ -4,6 +4,7 @@ const clampIndex = (index: number, length: number) => {
   if (Number.isNaN(index) || length <= 0) {
     return -1;
   }
+
   return Math.min(Math.max(index, 0), length - 1);
 };
 
@@ -17,6 +18,7 @@ export const resolveCurrentIndex = (
   if (typeof currentStep === 'string') {
     return steps.findIndex((step) => step.id === currentStep);
   }
+
   return steps.findIndex((step) => step.status === 'current');
 };
 
@@ -37,5 +39,6 @@ export const getStepStatus = (
   if (index === currentIndex) {
     return 'current';
   }
+
   return 'upcoming';
 };

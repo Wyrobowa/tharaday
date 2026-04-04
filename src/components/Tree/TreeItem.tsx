@@ -43,6 +43,7 @@ export const TreeItem = ({
     if (Array.isArray(data)) {
       return (data as unknown[]).map((v, i) => ({ key: String(i), value: v }));
     }
+
     return Object.entries(data as Record<string, unknown>).map(([k, v]) => ({ key: k, value: v }));
   };
 
@@ -155,6 +156,7 @@ export const TreeItem = ({
     if (!Array.isArray(data) && Object.keys(data as object).length === 0) {
       return <span className={styles.empty}>{'{}'}</span>;
     }
+
     return null;
   };
 

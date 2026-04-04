@@ -26,6 +26,7 @@ export const Accordion = ({
       if (allowMultiple) {
         return [...prev, id];
       }
+
       return [id];
     });
   };
