@@ -20,12 +20,12 @@ describe('Header', () => {
   });
 
   it('renders Log in button when onLogin is provided and no user', () => {
-    render(<Header onLogin={() => {}} />);
+    render(<Header onLogin={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Log in' })).toBeInTheDocument();
   });
 
   it('renders Sign up button when onCreateAccount is provided and no user', () => {
-    render(<Header onCreateAccount={() => {}} />);
+    render(<Header onCreateAccount={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Sign up' })).toBeInTheDocument();
   });
 
@@ -44,13 +44,13 @@ describe('Header', () => {
   });
 
   it('renders welcome message with user name when user is provided', () => {
-    render(<Header user={{ name: 'Alice' }} onLogout={() => {}} />);
+    render(<Header user={{ name: 'Alice' }} onLogout={vi.fn()} />);
     expect(screen.getByText(/Welcome/)).toBeInTheDocument();
     expect(screen.getByText('Alice')).toBeInTheDocument();
   });
 
   it('renders Log out button when user is provided', () => {
-    render(<Header user={{ name: 'Alice' }} onLogout={() => {}} />);
+    render(<Header user={{ name: 'Alice' }} onLogout={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument();
   });
 
@@ -62,7 +62,7 @@ describe('Header', () => {
   });
 
   it('does not render Log in or Sign up when user is present', () => {
-    render(<Header user={{ name: 'Alice' }} onLogin={() => {}} onCreateAccount={() => {}} />);
+    render(<Header user={{ name: 'Alice' }} onLogin={vi.fn()} onCreateAccount={vi.fn()} />);
     expect(screen.queryByRole('button', { name: 'Log in' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Sign up' })).not.toBeInTheDocument();
   });

@@ -10,7 +10,7 @@ describe('Tag', () => {
   });
 
   it('renders remove button when onRemove is provided', () => {
-    render(<Tag label="React" onRemove={() => {}} />);
+    render(<Tag label="React" onRemove={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Remove React' })).toBeInTheDocument();
   });
 
