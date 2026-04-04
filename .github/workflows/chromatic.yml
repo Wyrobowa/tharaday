@@ -9,6 +9,8 @@ on:
 jobs:
   chromatic:
     runs-on: ubuntu-latest
+    # Skip entirely when the token hasn't been configured yet
+    if: ${{ secrets.CHROMATIC_PROJECT_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v6
         with:
