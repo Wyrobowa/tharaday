@@ -2,7 +2,6 @@ import classnames from 'classnames';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
-
 import { Input } from '../Input/Input.tsx';
 import styles from './Slider.module.css';
 import type { SliderProps, SliderValue } from './Slider.types.ts';

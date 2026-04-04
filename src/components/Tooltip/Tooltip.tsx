@@ -1,11 +1,11 @@
 import classnames from 'classnames';
 import {
-  useState,
-  useRef,
-  isValidElement,
   cloneElement,
+  isValidElement,
   type KeyboardEvent,
   type ReactElement,
+  useRef,
+  useState,
 } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';

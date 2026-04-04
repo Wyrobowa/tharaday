@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { NavBar } from './NavBar.tsx';
 import { Button } from '../Button/Button.tsx';
+import { NavBar } from './NavBar.tsx';
 
 const meta: Meta<typeof NavBar> = {
   title: 'Components/NavBar',

@@ -1,9 +1,9 @@
 import classnames from 'classnames';
 import type { CSSProperties } from 'react';
 
+import { getSpacingStyles } from '../Box/helpers/getSpacingStyles';
 import styles from './List.module.css';
 import type { ListProps } from './List.types';
-import { getSpacingStyles } from '../Box/helpers/getSpacingStyles';
 import { ListItem } from './ListItem';
 
 export const List = ({

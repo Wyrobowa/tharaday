@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ProgressBar } from './ProgressBar.tsx';
 import { Box } from '../Box/Box.tsx';
+import { ProgressBar } from './ProgressBar.tsx';
 
 const meta = {
   title: 'Components/ProgressBar',

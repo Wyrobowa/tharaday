@@ -2,7 +2,7 @@ import classnames from 'classnames';
 import { Children, Fragment, isValidElement } from 'react';
 
 import styles from './Breadcrumbs.module.css';
-import type { BreadcrumbsProps, BreadcrumbItemProps } from './Breadcrumbs.types.ts';
+import type { BreadcrumbItemProps, BreadcrumbsProps } from './Breadcrumbs.types.ts';
 
 export const BreadcrumbItem = ({
   href,

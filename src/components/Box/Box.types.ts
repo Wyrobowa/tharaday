@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode, ElementType } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 
 export type BoxPadding = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14 | (string & {});
 export type BoxMargin = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14 | (string & {});

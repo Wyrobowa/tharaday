@@ -2,12 +2,12 @@ import { render, screen } from '@testing-library/react';
 
 import {
   Table,
-  TableHeader,
   TableBody,
-  TableFooter,
-  TableRow,
-  TableHead,
   TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from './Table.tsx';
 
 const BasicTable = () => (

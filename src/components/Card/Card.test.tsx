@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { Card, CardHeader, CardContent, CardFooter } from './Card.tsx';
+import { Card, CardContent, CardFooter, CardHeader } from './Card.tsx';
 
 describe('Card', () => {
   it('renders children', () => {

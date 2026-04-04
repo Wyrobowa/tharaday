@@ -2,7 +2,6 @@ import classNames from 'classnames';
 import { useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
-
 import styles from './Accordion.module.css';
 import type { AccordionProps } from './Accordion.types.ts';
 

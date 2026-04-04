@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
-import { DashboardLayout } from './DashboardLayout.tsx';
 import { Badge } from '../../components/Badge/Badge.tsx';
 import type { BadgeIntent } from '../../components/Badge/Badge.types.ts';
 import { Box } from '../../components/Box/Box.tsx';
-import { Breadcrumbs, BreadcrumbItem } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
+import { BreadcrumbItem, Breadcrumbs } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
 import { Button } from '../../components/Button/Button.tsx';
-import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
+import { Card, CardContent, CardHeader } from '../../components/Card/Card.tsx';
 import { Header } from '../../components/Header/Header.tsx';
 import { Text } from '../../components/Text/Text.tsx';
+import { DashboardLayout } from './DashboardLayout.tsx';
 
 const meta = {
   title: 'Layouts/Dashboard',

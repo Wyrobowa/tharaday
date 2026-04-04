@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Divider } from './Divider.tsx';
 import { Box } from '../Box/Box.tsx';
 import { Text } from '../Text/Text.tsx';
+import { Divider } from './Divider.tsx';
 
 const meta = {
   title: 'Components/Divider',

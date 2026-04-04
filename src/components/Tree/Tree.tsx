@@ -1,8 +1,9 @@
 import classnames from 'classnames';
-import { useEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
-import type { TreeProps } from './Tree.types';
+import { useEffect, useRef } from 'react';
+
 import styles from './Tree.module.css';
+import type { TreeProps } from './Tree.types';
 import { TreeItem } from './TreeItem';
 
 export const Tree = ({

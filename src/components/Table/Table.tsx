@@ -2,13 +2,13 @@ import classnames from 'classnames';
 
 import styles from './Table.module.css';
 import type {
-  TableProps,
-  TableHeaderProps,
   TableBodyProps,
-  TableFooterProps,
-  TableRowProps,
-  TableHeadProps,
   TableCellProps,
+  TableFooterProps,
+  TableHeaderProps,
+  TableHeadProps,
+  TableProps,
+  TableRowProps,
 } from './Table.types.ts';
 
 export const Table = ({

@@ -2,10 +2,10 @@ import classnames from 'classnames';
 import {
   cloneElement,
   isValidElement,
+  type ReactElement,
   useCallback,
   useRef,
   useState,
-  type ReactElement,
 } from 'react';
 
 import { useClickOutside } from '../../hooks/useClickOutside.ts';

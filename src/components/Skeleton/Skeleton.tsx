@@ -1,8 +1,8 @@
 import classnames from 'classnames';
 
+import { Box } from '../Box/Box.tsx';
 import styles from './Skeleton.module.css';
 import type { SkeletonProps } from './Skeleton.types.ts';
-import { Box } from '../Box/Box.tsx';
 
 export const Skeleton = ({
   variant = 'rectangular',

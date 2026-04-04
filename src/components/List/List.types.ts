@@ -1,5 +1,6 @@
-import type { ReactNode, HTMLAttributes } from 'react';
-import type { BoxPadding, BoxMargin } from '../Box/Box.types';
+import type { HTMLAttributes, ReactNode } from 'react';
+
+import type { BoxMargin, BoxPadding } from '../Box/Box.types';
 
 export type ListVariant = 'unordered' | 'ordered' | 'none';
 

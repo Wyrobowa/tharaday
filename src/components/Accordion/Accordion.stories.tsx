@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Accordion } from './Accordion.tsx';
 import { Badge } from '../Badge/Badge.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Accordion } from './Accordion.tsx';
 
 const meta: Meta<typeof Accordion> = {
   title: 'Components/Accordion',

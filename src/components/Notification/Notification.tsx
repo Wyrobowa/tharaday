@@ -1,8 +1,8 @@
 import classnames from 'classnames';
 
+import { Button } from '../Button/Button.tsx';
 import styles from './Notification.module.css';
 import type { NotificationProps } from './Notification.types.ts';
-import { Button } from '../Button/Button.tsx';
 
 export const Notification = ({
   intent = 'neutral',

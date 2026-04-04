@@ -1,8 +1,9 @@
 import classnames from 'classnames';
-import { useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent, MouseEvent } from 'react';
-import type { TreeItemProps } from './TreeItem.types';
+import { useRef, useState } from 'react';
+
 import styles from './TreeItem.module.css';
+import type { TreeItemProps } from './TreeItem.types';
 
 function focusTreeItem(item: HTMLElement) {
   const tree = item.closest('[role="tree"]');

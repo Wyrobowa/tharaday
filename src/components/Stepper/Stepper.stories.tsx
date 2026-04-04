@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { Box } from '../Box/Box.tsx';
 import type { StepOptions } from './Step.types.ts';
 import { Stepper } from './Stepper.tsx';
-import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Stepper',

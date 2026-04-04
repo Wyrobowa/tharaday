@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from './Table.tsx';
 import { Badge } from '../Badge/Badge.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './Table.tsx';
 
 const meta = {
   title: 'Components/Table',

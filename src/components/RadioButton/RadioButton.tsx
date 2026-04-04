@@ -1,6 +1,6 @@
 import classnames from 'classnames';
-import { useComponentId } from '../../hooks/useComponentId.ts';
 
+import { useComponentId } from '../../hooks/useComponentId.ts';
 import styles from './RadioButton.module.css';
 import type { RadioButtonProps } from './RadioButton.types.ts';
 

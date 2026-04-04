@@ -1,8 +1,7 @@
 import classnames from 'classnames';
-import { useState, useRef, type KeyboardEvent } from 'react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
-
 import styles from './Tabs.module.css';
 import type { TabsProps } from './Tabs.types.ts';
 

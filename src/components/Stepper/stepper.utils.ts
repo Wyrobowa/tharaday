@@ -1,4 +1,4 @@
-import type { StepperStatus, StepOptions } from './Step.types.ts';
+import type { StepOptions, StepperStatus } from './Step.types.ts';
 
 const clampIndex = (index: number, length: number) => {
   if (Number.isNaN(index) || length <= 0) {

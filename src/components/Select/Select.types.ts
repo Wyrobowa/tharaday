@@ -1,4 +1,4 @@
-import type { SelectHTMLAttributes, ReactNode } from 'react';
+import type { ReactNode, SelectHTMLAttributes } from 'react';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
 

@@ -1,4 +1,4 @@
-import type { ReactNode, HTMLAttributes } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 
 export interface ListItemProps extends HTMLAttributes<HTMLLIElement> {
   /** The content of the list item */

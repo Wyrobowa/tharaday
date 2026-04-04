@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Card, CardHeader, CardContent, CardFooter } from './Card.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Text } from '../Text/Text.tsx';
+import { Card, CardContent, CardFooter, CardHeader } from './Card.tsx';
 
 const meta = {
   title: 'Components/Card',

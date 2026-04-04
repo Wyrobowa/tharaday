@@ -1,10 +1,9 @@
 import classnames from 'classnames';
-import { useState, useRef, useEffect, type KeyboardEvent } from 'react';
+import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
-
 import styles from './Dropdown.module.css';
-import type { DropdownProps, DropdownOption } from './Dropdown.types.ts';
+import type { DropdownOption, DropdownProps } from './Dropdown.types.ts';
 
 export const Dropdown = ({
   options,

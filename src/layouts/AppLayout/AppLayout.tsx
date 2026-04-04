@@ -1,8 +1,8 @@
 import classnames from 'classnames';
 
+import { Box } from '../../components/Box/Box.tsx';
 import styles from './AppLayout.module.css';
 import type { AppLayoutProps } from './AppLayout.types.ts';
-import { Box } from '../../components/Box/Box.tsx';
 
 export const AppLayout = ({
   header,

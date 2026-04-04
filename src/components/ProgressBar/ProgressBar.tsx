@@ -1,6 +1,6 @@
 import classnames from 'classnames';
-import { useComponentId } from '../../hooks/useComponentId.ts';
 
+import { useComponentId } from '../../hooks/useComponentId.ts';
 import styles from './ProgressBar.module.css';
 import type { ProgressBarProps } from './ProgressBar.types.ts';
 

@@ -2,10 +2,10 @@ import classnames from 'classnames';
 
 import styles from './Card.module.css';
 import type {
-  CardProps,
-  CardHeaderProps,
   CardContentProps,
   CardFooterProps,
+  CardHeaderProps,
+  CardProps,
 } from './Card.types.ts';
 
 export const Card = ({

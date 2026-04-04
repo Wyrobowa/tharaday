@@ -1,6 +1,7 @@
 import classnames from 'classnames';
-import type { ListItemProps } from './ListItem.types';
+
 import styles from './ListItem.module.css';
+import type { ListItemProps } from './ListItem.types';
 
 export const ListItem = ({ children, icon, className, ...props }: ListItemProps) => {
   return (

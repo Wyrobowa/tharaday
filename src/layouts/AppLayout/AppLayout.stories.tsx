@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
-import { AppLayout } from './AppLayout.tsx';
 import { Box } from '../../components/Box/Box.tsx';
 import { Button } from '../../components/Button/Button.tsx';
-import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
+import { Card, CardContent, CardHeader } from '../../components/Card/Card.tsx';
 import { Header } from '../../components/Header/Header.tsx';
 import { NavBar } from '../../components/NavBar/NavBar.tsx';
 import { Text } from '../../components/Text/Text.tsx';
+import { AppLayout } from './AppLayout.tsx';
 
 const meta = {
   title: 'Layouts/AppLayout',

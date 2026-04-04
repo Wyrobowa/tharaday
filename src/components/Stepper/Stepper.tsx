@@ -1,6 +1,6 @@
 import classnames from 'classnames';
-import { useComponentId } from '../../hooks/useComponentId.ts';
 
+import { useComponentId } from '../../hooks/useComponentId.ts';
 import { Step } from './Step.tsx';
 import styles from './Stepper.module.css';
 import type { StepperProps } from './Stepper.types.ts';

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
-import { Button } from './Button.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Button } from './Button.tsx';
 
 const meta = {
   title: 'Components/Button',

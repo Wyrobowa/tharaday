@@ -1,8 +1,8 @@
-import type { ReactNode, ElementType, HTMLAttributes } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 
-import type { BoxPadding, BoxMargin } from '../Box/Box.types.ts';
+import type { BoxMargin, BoxPadding } from '../Box/Box.types.ts';
 
-export type { BoxPadding, BoxMargin };
+export type { BoxMargin, BoxPadding };
 
 export type TextVariant =
   | 'h1'

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Textarea } from './Textarea.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Textarea } from './Textarea.tsx';
 
 const meta = {
   title: 'Components/Textarea',

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Tooltip } from './Tooltip.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Tooltip } from './Tooltip.tsx';
 
 const meta: Meta<typeof Tooltip> = {
   title: 'Components/Tooltip',

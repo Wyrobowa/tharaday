@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
-import { SettingsLayout } from './SettingsLayout.tsx';
 import { Box } from '../../components/Box/Box.tsx';
-import { Breadcrumbs, BreadcrumbItem } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
+import { BreadcrumbItem, Breadcrumbs } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
 import { Button } from '../../components/Button/Button.tsx';
-import { Card, CardHeader, CardContent, CardFooter } from '../../components/Card/Card.tsx';
+import { Card, CardContent, CardFooter, CardHeader } from '../../components/Card/Card.tsx';
 import { Header } from '../../components/Header/Header.tsx';
 import { Input } from '../../components/Input/Input.tsx';
 import { Notification } from '../../components/Notification/Notification.tsx';
 import { Text } from '../../components/Text/Text.tsx';
 import { Textarea } from '../../components/Textarea/Textarea.tsx';
+import { SettingsLayout } from './SettingsLayout.tsx';
 
 const meta = {
   title: 'Layouts/Settings',

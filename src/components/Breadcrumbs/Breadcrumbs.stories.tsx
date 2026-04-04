@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Breadcrumbs, BreadcrumbItem } from './Breadcrumbs.tsx';
+import { BreadcrumbItem, Breadcrumbs } from './Breadcrumbs.tsx';
 
 const meta = {
   title: 'Components/Breadcrumbs',

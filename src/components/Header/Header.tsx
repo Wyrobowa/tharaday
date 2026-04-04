@@ -1,9 +1,9 @@
 import classnames from 'classnames';
 
-import styles from './Header.module.css';
-import type { HeaderProps } from './Header.types.ts';
 import { Button } from '../Button/Button.tsx';
 import type { ButtonProps } from '../Button/Button.types.ts';
+import styles from './Header.module.css';
+import type { HeaderProps } from './Header.types.ts';
 
 export const Header = ({
   id,

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { RadioButton } from './RadioButton.tsx';
 import { Box } from '../Box/Box.tsx';
+import { RadioButton } from './RadioButton.tsx';
 
 const meta = {
   title: 'Components/RadioButton',

@@ -1,9 +1,9 @@
 import classnames from 'classnames';
 
-import styles from './AuthLayout.module.css';
-import type { AuthLayoutProps } from './AuthLayout.types.tsx';
 import { Box } from '../../components/Box/Box.tsx';
 import { Text } from '../../components/Text/Text.tsx';
+import styles from './AuthLayout.module.css';
+import type { AuthLayoutProps } from './AuthLayout.types.tsx';
 
 export const AuthLayout = ({ logo, title, description, children, className }: AuthLayoutProps) => {
   return (

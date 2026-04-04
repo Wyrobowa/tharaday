@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { Breadcrumbs, BreadcrumbItem } from './Breadcrumbs.tsx';
+import { BreadcrumbItem, Breadcrumbs } from './Breadcrumbs.tsx';
 
 describe('Breadcrumbs', () => {
   it('renders a navigation landmark with label "Breadcrumbs"', () => {

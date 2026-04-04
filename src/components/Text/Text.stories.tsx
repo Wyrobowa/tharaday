@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Text } from './Text.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Text } from './Text.tsx';
 
 const meta = {
   title: 'Components/Text',

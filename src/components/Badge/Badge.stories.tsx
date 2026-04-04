@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Badge } from './Badge.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Badge } from './Badge.tsx';
 
 const meta = {
   title: 'Components/Badge',

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Loader } from './Loader.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Loader } from './Loader.tsx';
 
 const meta = {
   title: 'Components/Loader',

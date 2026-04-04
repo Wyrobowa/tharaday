@@ -2,10 +2,9 @@ import classnames from 'classnames';
 import { useMemo, useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
-
+import { Button } from '../Button/Button.tsx';
 import styles from './Pagination.module.css';
 import type { PaginationProps } from './Pagination.types.ts';
-import { Button } from '../Button/Button.tsx';
 
 type PageItem = number | 'ellipsis';
 

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
-import { Notification } from './Notification.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Notification } from './Notification.tsx';
 
 const meta = {
   title: 'Components/Notification',

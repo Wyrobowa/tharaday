@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
-import { Modal } from './Modal.tsx';
 import { Box } from '../Box/Box.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Input } from '../Input/Input.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Textarea } from '../Textarea/Textarea.tsx';
+import { Modal } from './Modal.tsx';
 
 const meta = {
   title: 'Components/Modal',

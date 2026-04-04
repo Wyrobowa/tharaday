@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Select } from './Select.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Select } from './Select.tsx';
 
 const meta = {
   title: 'Components/Select',

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Avatar } from './Avatar.tsx';
 import { Box } from '../Box/Box.tsx';
+import { Avatar } from './Avatar.tsx';
 
 const meta = {
   title: 'Components/Avatar',

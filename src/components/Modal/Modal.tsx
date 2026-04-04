@@ -1,12 +1,11 @@
 import classnames from 'classnames';
+import { createPortal } from 'react-dom';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
 import { useFocusTrap } from '../../hooks/useFocusTrap.ts';
-import { createPortal } from 'react-dom';
-
+import { Button } from '../Button/Button.tsx';
 import styles from './Modal.module.css';
 import type { ModalProps } from './Modal.types.ts';
-import { Button } from '../Button/Button.tsx';
 
 export const Modal = ({
   isOpen,
