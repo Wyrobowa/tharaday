@@ -42,9 +42,9 @@ describe('Tooltip', () => {
       </Tooltip>
     );
     const tooltip = screen.getByRole('tooltip');
-    expect(tooltip).not.toHaveClass('visible');
+    expect(tooltip).toHaveAttribute('data-state', 'hidden');
     await userEvent.hover(screen.getByRole('button'));
-    expect(tooltip).toHaveClass('visible');
+    expect(tooltip).toHaveAttribute('data-state', 'visible');
   });
 
   it('hides tooltip on mouse leave', async () => {
@@ -56,7 +56,7 @@ describe('Tooltip', () => {
     const trigger = screen.getByRole('button');
     await userEvent.hover(trigger);
     await userEvent.unhover(trigger);
-    expect(screen.getByRole('tooltip')).not.toHaveClass('visible');
+    expect(screen.getByRole('tooltip')).toHaveAttribute('data-state', 'hidden');
   });
 
   it('hides tooltip on Escape key', async () => {
@@ -66,8 +66,8 @@ describe('Tooltip', () => {
       </Tooltip>
     );
     await userEvent.tab(); // focuses the button, onFocus shows the tooltip
-    expect(screen.getByRole('tooltip')).toHaveClass('visible');
+    expect(screen.getByRole('tooltip')).toHaveAttribute('data-state', 'visible');
     await userEvent.keyboard('{Escape}');
-    expect(screen.getByRole('tooltip')).not.toHaveClass('visible');
+    expect(screen.getByRole('tooltip')).toHaveAttribute('data-state', 'hidden');
   });
 });

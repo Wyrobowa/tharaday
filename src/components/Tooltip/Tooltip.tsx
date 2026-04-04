@@ -68,12 +68,8 @@ export const Tooltip = ({
     >
       <div className={styles.trigger}>{trigger}</div>
       <div
-        className={classnames(
-          styles.tooltip,
-          styles[position],
-          styles[variant],
-          isVisible && styles.visible
-        )}
+        className={classnames(styles.tooltip, styles[position], styles[variant])}
+        data-state={isVisible ? 'visible' : 'hidden'}
         id={tooltipId}
         role="tooltip"
       >
