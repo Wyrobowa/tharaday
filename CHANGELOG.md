@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.8.3](https://github.com/Wyrobowa/tharaday/compare/v0.8.2...v0.8.3) (2026-04-04)
+
+
+### Bug Fixes
+
+* **build:** correct vite-plugin-dts option name tsconfigPath → tsConfigFilePath ([8909520](https://github.com/Wyrobowa/tharaday/commit/89095206754e3365517978f9b1e7a6f116caa875))
+
+
+### Features
+
+* **DatePicker:** add DatePicker component ([b04443f](https://github.com/Wyrobowa/tharaday/commit/b04443f7ad32b495145c85305a3a622adf26c52b))
+* **Drawer:** add Drawer component ([f42d541](https://github.com/Wyrobowa/tharaday/commit/f42d54190b628f849ca017393af95c47dccef2ab))
+* **EmptyState:** add EmptyState component ([a82f152](https://github.com/Wyrobowa/tharaday/commit/a82f152784b0ff2612f20b268817f41ce61fd344))
+* **Popover:** add Popover component ([d961bfe](https://github.com/Wyrobowa/tharaday/commit/d961bfe29e0bdf2395d67680bd94f55ceb808c9c))
+* **Tag:** add Tag component with intent, size, dismiss and click support ([3517c30](https://github.com/Wyrobowa/tharaday/commit/3517c30a1a127531a0bd5b95a0ca2af0efd61ebe))
+
 ## [0.8.2](https://github.com/Wyrobowa/tharaday/compare/v0.8.1...v0.8.2) (2026-04-03)
 
 
