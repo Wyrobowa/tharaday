@@ -19,6 +19,7 @@ export default defineConfig({
           environment: 'jsdom',
           setupFiles: ['./src/test/setup.ts'],
           include: ['src/**/*.test.{ts,tsx}'],
+          exclude: ['src/**/*.browser.test.{ts,tsx}'],
           typecheck: {
             tsconfig: './tsconfig.test.json',
           },
@@ -27,6 +28,20 @@ export default defineConfig({
               classNameStrategy: 'non-scoped',
             },
           },
+        },
+      }),
+      // Browser tests for CSS token/theme resolution (require real Chromium)
+      defineProject({
+        test: {
+          name: 'browser',
+          globals: true,
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            instances: [{ browser: 'chromium' }],
+          },
+          include: ['src/**/*.browser.test.{ts,tsx}'],
         },
       }),
       // Storybook story tests running in a real browser via Playwright
