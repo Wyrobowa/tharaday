@@ -25,6 +25,9 @@ dist
 *.sln
 *.sw?
 
+# Claude Code — personal settings stay local
+.claude/settings.local.json
+
 *storybook.log
 storybook-static
 coverage
