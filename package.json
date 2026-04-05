@@ -16,7 +16,7 @@
   "exports": {
     ".": {
       "import": "./dist/ds.js",
-      "types": "./dist/src/index.d.ts"
+      "types": "./dist/index.d.ts"
     },
     "./styles.css": "./dist/ds.css"
   },
