@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.5](https://github.com/Wyrobowa/tharaday/compare/v0.8.4...v0.8.5) (2026-04-05)
+
+
+### Bug Fixes
+
+* correct types export path in package.json ([1a339c9](https://github.com/Wyrobowa/tharaday/commit/1a339c930d0864b6ece231105c06b7e03e682ce8))
+
 ## [0.8.4](https://github.com/Wyrobowa/tharaday/compare/v0.8.3...v0.8.4) (2026-04-04)
 
 
