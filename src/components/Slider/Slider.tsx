@@ -81,19 +81,10 @@ export const Slider = ({
   const resolvedPair = value != null ? normalizeToPair(value, min, max) : internalPair;
   const [startValue, endValue] = resolvedPair;
 
-  const [lastSyncedStart, setLastSyncedStart] = useState(startValue);
-  const [startInputValue, setStartInputValue] = useState(String(startValue));
-  if (lastSyncedStart !== startValue) {
-    setLastSyncedStart(startValue);
-    setStartInputValue(String(startValue));
-  }
-
-  const [lastSyncedEnd, setLastSyncedEnd] = useState(endValue);
-  const [endInputValue, setEndInputValue] = useState(String(endValue));
-  if (lastSyncedEnd !== endValue) {
-    setLastSyncedEnd(endValue);
-    setEndInputValue(String(endValue));
-  }
+  const [editingStart, setEditingStart] = useState<string | null>(null);
+  const [editingEnd, setEditingEnd] = useState<string | null>(null);
+  const startDisplayValue = editingStart ?? String(startValue);
+  const endDisplayValue = editingEnd ?? String(endValue);
   const showValueText = isDual ? `${startValue} - ${endValue}` : String(startValue);
   const rangeSpan = Math.max(max - min, 1);
   const leftPercent = ((startValue - min) / rangeSpan) * 100;
@@ -202,8 +193,8 @@ export const Slider = ({
             type="number"
             inputMode="decimal"
             size={size}
-            value={startInputValue}
-            onChange={(event) => setStartInputValue(event.target.value)}
+            value={startDisplayValue}
+            onChange={(event) => setEditingStart(event.target.value)}
             min={min}
             max={isDual ? endValue : max}
             step={step}
@@ -213,10 +204,12 @@ export const Slider = ({
             fullWidth
             onBlur={(event) => {
               commitStartInput(event.target.value);
+              setEditingStart(null);
             }}
             onKeyDown={(event) => {
               if (event.key === 'Enter') {
                 commitStartInput(event.currentTarget.value);
+                setEditingStart(null);
               }
             }}
           />
@@ -226,8 +219,8 @@ export const Slider = ({
               type="number"
               inputMode="decimal"
               size={size}
-              value={endInputValue}
-              onChange={(event) => setEndInputValue(event.target.value)}
+              value={endDisplayValue}
+              onChange={(event) => setEditingEnd(event.target.value)}
               min={startValue}
               max={max}
               step={step}
@@ -235,10 +228,12 @@ export const Slider = ({
               fullWidth
               onBlur={(event) => {
                 commitEndInput(event.target.value);
+                setEditingEnd(null);
               }}
               onKeyDown={(event) => {
                 if (event.key === 'Enter') {
                   commitEndInput(event.currentTarget.value);
+                  setEditingEnd(null);
                 }
               }}
             />
