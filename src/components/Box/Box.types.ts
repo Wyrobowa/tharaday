@@ -25,10 +25,7 @@ export type BoxBackgroundColor =
 export type BoxBorderColor = 'main' | 'subtle' | 'danger' | 'warning' | 'success' | 'info';
 export type BoxBorderRadius = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'full';
 
-export interface BoxProps extends HTMLAttributes<HTMLElement> {
-  children?: ReactNode;
-  as?: ElementType;
-  display?: BoxDisplay;
+export interface SpacingProps {
   padding?: BoxPadding;
   paddingX?: BoxPadding;
   paddingY?: BoxPadding;
@@ -43,6 +40,12 @@ export interface BoxProps extends HTMLAttributes<HTMLElement> {
   marginBottom?: BoxMargin;
   marginLeft?: BoxMargin;
   marginRight?: BoxMargin;
+}
+
+export interface BoxProps extends HTMLAttributes<HTMLElement>, SpacingProps {
+  children?: ReactNode;
+  as?: ElementType;
+  display?: BoxDisplay;
   gap?: BoxGap;
   flexDirection?: BoxFlexDirection;
   alignItems?: BoxAlignItems;

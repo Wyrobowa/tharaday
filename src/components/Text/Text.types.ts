@@ -1,8 +1,6 @@
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 
-import type { BoxMargin, BoxPadding } from '../Box/Box.types.ts';
-
-export type { BoxMargin, BoxPadding };
+import type { SpacingProps } from '../Box/Box.types.ts';
 
 export type TextVariant =
   | 'h1'
@@ -19,58 +17,15 @@ export type TextVariant =
 
 export type TextAlign = 'left' | 'center' | 'right' | 'justify';
 export type FontWeight = 'regular' | 'medium' | 'bold';
-export type TextColor =
-  | 'main'
-  | 'subtle'
-  | 'subtle'
-  | 'on-brand'
-  | 'danger'
-  | 'success'
-  | 'warning'
-  | 'info';
+export type TextColor = 'main' | 'subtle' | 'on-brand' | 'danger' | 'success' | 'warning' | 'info';
 
-export interface TextProps extends HTMLAttributes<HTMLElement> {
-  /** Additional class name */
+export interface TextProps extends HTMLAttributes<HTMLElement>, SpacingProps {
   className?: string;
-  /** The content to display */
   children: ReactNode;
-  /** The typographic style to apply */
   variant?: TextVariant;
-  /** The semantic HTML element to render */
   as?: ElementType;
-  /** Text alignment */
   align?: TextAlign;
-  /** Font weight override */
   weight?: FontWeight;
-  /** Text color based on semantic tokens */
   color?: TextColor;
-  /** If true, the text will not wrap and show ellipsis */
   noWrap?: boolean;
-  margin?: BoxMargin;
-  /** Horizontal margin */
-  marginX?: BoxMargin;
-  /** Vertical margin */
-  marginY?: BoxMargin;
-  /** Top margin */
-  marginTop?: BoxMargin;
-  /** Bottom margin */
-  marginBottom?: BoxMargin;
-  /** Left margin */
-  marginLeft?: BoxMargin;
-  /** Right margin */
-  marginRight?: BoxMargin;
-  /** Padding */
-  padding?: BoxPadding;
-  /** Horizontal padding */
-  paddingX?: BoxPadding;
-  /** Vertical padding */
-  paddingY?: BoxPadding;
-  /** Top padding */
-  paddingTop?: BoxPadding;
-  /** Bottom padding */
-  paddingBottom?: BoxPadding;
-  /** Left padding */
-  paddingLeft?: BoxPadding;
-  /** Right padding */
-  paddingRight?: BoxPadding;
 }
