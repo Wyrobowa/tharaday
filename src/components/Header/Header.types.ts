@@ -9,7 +9,7 @@ export interface HeaderProps {
   className?: string;
   maxWidth?: string | number;
   logo?: ReactNode;
-  title?: string;
+  title?: ReactNode;
   user?: User;
   onLogin?: () => void;
   onLogout?: () => void;

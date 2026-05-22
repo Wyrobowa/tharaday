@@ -6,7 +6,7 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 export interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  title?: string;
+  title?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
   placement?: DrawerPlacement;
