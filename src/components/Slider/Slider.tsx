@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
 import { Input } from '../Input/Input.tsx';
@@ -81,16 +81,19 @@ export const Slider = ({
   const resolvedPair = value != null ? normalizeToPair(value, min, max) : internalPair;
   const [startValue, endValue] = resolvedPair;
 
+  const [lastSyncedStart, setLastSyncedStart] = useState(startValue);
   const [startInputValue, setStartInputValue] = useState(String(startValue));
-  const [endInputValue, setEndInputValue] = useState(String(endValue));
-
-  useEffect(() => {
+  if (lastSyncedStart !== startValue) {
+    setLastSyncedStart(startValue);
     setStartInputValue(String(startValue));
-  }, [startValue]);
+  }
 
-  useEffect(() => {
+  const [lastSyncedEnd, setLastSyncedEnd] = useState(endValue);
+  const [endInputValue, setEndInputValue] = useState(String(endValue));
+  if (lastSyncedEnd !== endValue) {
+    setLastSyncedEnd(endValue);
     setEndInputValue(String(endValue));
-  }, [endValue]);
+  }
   const showValueText = isDual ? `${startValue} - ${endValue}` : String(startValue);
   const rangeSpan = Math.max(max - min, 1);
   const leftPercent = ((startValue - min) / rangeSpan) * 100;
