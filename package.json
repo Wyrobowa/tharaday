@@ -111,20 +111,5 @@
     "vite": "8.0.5",
     "vite-plugin-dts": "^5.0.1",
     "vitest": "^4.1.7"
-  },
-  "overrides": {
-    "eslint-plugin-react-hooks": {
-      "eslint": "$eslint"
-    },
-    "typescript-eslint": {
-      "typescript": "$typescript"
-    },
-    "minimatch": "^10.2.4",
-    "@joshwooding/vite-plugin-react-docgen-typescript": {
-      "vite": "$vite"
-    },
-    "release-it": {
-      "undici": "^6.24.1"
-    }
   }
 }
