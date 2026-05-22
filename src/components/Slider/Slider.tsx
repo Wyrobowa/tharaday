@@ -163,7 +163,12 @@ export const Slider = ({
           step={step}
           value={startValue}
           onChange={(event) => {
-            const next = alignToStep(toNumber(event.target.value, min), min, endValue, step);
+            const next = alignToStep(
+              toNumber(event.target.value, min),
+              min,
+              isDual ? endValue : max,
+              step
+            );
             emitChange([next, endValue]);
           }}
         />
