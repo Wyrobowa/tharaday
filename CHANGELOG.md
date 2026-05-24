@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.6](https://github.com/Wyrobowa/tharaday/compare/v0.8.5...v0.8.6) (2026-05-24)
+
+
+### Bug Fixes
+
+* **build:** rename tsConfigFilePath to tsconfigPath for vite-plugin-dts v5 ([6b70903](https://github.com/Wyrobowa/tharaday/commit/6b7090371a3b406090f474e8c6acfbcac97cf090))
+* **slider:** replace setState-in-effect with derived-state-in-render pattern ([14ad1b7](https://github.com/Wyrobowa/tharaday/commit/14ad1b7035efad3567191d8fa6b40eb9e4207b04))
+* **slider:** replace sync state with editing flag for input display ([c5edcc6](https://github.com/Wyrobowa/tharaday/commit/c5edcc665cb7d2a769b0c44515d0514826bda6b9))
+* **slider:** use correct upper bound for non-dual start thumb ([b93c3c9](https://github.com/Wyrobowa/tharaday/commit/b93c3c930b0e833d04e6ebb40bdefced442ad68d))
+
+
+### Features
+
+* widen title/description slot props from string to ReactNode ([7d16083](https://github.com/Wyrobowa/tharaday/commit/7d1608307d6299302a080b26e969d4109b043a62))
+
 ## [0.8.5](https://github.com/Wyrobowa/tharaday/compare/v0.8.4...v0.8.5) (2026-04-05)
 
 
