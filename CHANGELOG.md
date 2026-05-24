@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.8.7](https://github.com/Wyrobowa/tharaday/compare/v0.8.6...v0.8.7) (2026-05-24)
+
 ## [0.8.6](https://github.com/Wyrobowa/tharaday/compare/v0.8.5...v0.8.6) (2026-05-24)
 
 
