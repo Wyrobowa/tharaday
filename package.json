@@ -92,8 +92,8 @@
     "@types/node": "^25.9.1",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
-    "@vitest/browser-playwright": "^4.1.7",
-    "@vitest/coverage-v8": "^4.1.7",
+    "@vitest/browser-playwright": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^10.4.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -108,8 +108,12 @@
     "storybook": "^10.4.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.59.4",
-    "vite": "8.0.5",
+    "vite": "8.0.16",
     "vite-plugin-dts": "^5.0.1",
-    "vitest": "^4.1.7"
+    "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "undici": "^7.29.0"
   }
 }
