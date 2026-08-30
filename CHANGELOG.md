@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.8](https://github.com/Wyrobowa/tharaday/compare/v0.8.7...v0.8.8) (2026-08-30)
+
+
+### Bug Fixes
+
+* **exports:** point types condition at the emitted declaration file ([13daa05](https://github.com/Wyrobowa/tharaday/commit/13daa05b4f05bf2e49969271efaa653b7dcece8c))
+
 ## [0.8.7](https://github.com/Wyrobowa/tharaday/compare/v0.8.6...v0.8.7) (2026-05-24)
 
 ## [0.8.6](https://github.com/Wyrobowa/tharaday/compare/v0.8.5...v0.8.6) (2026-05-24)
