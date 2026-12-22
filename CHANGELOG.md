@@ -1,5 +1,19 @@
 # Changelog
 
+# [0.9.0](https://github.com/Wyrobowa/tharaday/compare/v0.8.13...v0.9.0) (2026-12-22)
+
+### Features
+
+* **dropdown:** searchable and multiple options ([4a75cfc](https://github.com/Wyrobowa/tharaday/commit/4a75cfc6c7fcf6c28e400655a9f14671f6b357ae))
+* FileUpload ([91f4bcb](https://github.com/Wyrobowa/tharaday/commit/91f4bcba8a89e42d925b6f7bb15cb44983779040))
+* **input:** password, search and number types ([58be274](https://github.com/Wyrobowa/tharaday/commit/58be274531f01bc7df5b46f9a19d231b47c74fd3))
+* Menu, built on Popover ([a4af01f](https://github.com/Wyrobowa/tharaday/commit/a4af01fd71b93cd1f0ea22e0d377e3e5191b06ab))
+* SegmentedControl, Link and Rating ([35fc9be](https://github.com/Wyrobowa/tharaday/commit/35fc9be62fe9356696ef8d93c13b8b43ce00ce5c))
+* shared icon set and icon-only Button ([c150b88](https://github.com/Wyrobowa/tharaday/commit/c150b88f69303ab9fd3c97d63c8451aa15764cca))
+* **table:** skeleton rows while loading, and a loading patterns page ([4d7d95f](https://github.com/Wyrobowa/tharaday/commit/4d7d95f6bf4117ab26db98c14d6fc99bff024964))
+* Toast (ToastProvider and useToast) ([05eaa85](https://github.com/Wyrobowa/tharaday/commit/05eaa85880b11a2b0cf26ca7b9be39af5fb144b8))
+* vertical NavBar and Timeline ([34a5702](https://github.com/Wyrobowa/tharaday/commit/34a5702bd312f6bf7ee5454afe535a763f9d9dc7))
+
 ## [0.8.13](https://github.com/Wyrobowa/tharaday/compare/v0.8.12...v0.8.13) (2026-12-22)
 
 ### Bug Fixes
