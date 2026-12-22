@@ -24,6 +24,10 @@ const meta = {
     fullWidth: {
       control: 'boolean',
     },
+    type: {
+      control: 'select',
+      options: ['text', 'email', 'password', 'search', 'number', 'time', 'date'],
+    },
   },
 } satisfies Meta<typeof Input>;
 
@@ -99,6 +103,56 @@ export const All: Story = {
           />
         </Box>
       ))}
+    </Box>
+  ),
+};
+
+export const Password: Story = {
+  args: {
+    type: 'password',
+    label: 'Password',
+    defaultValue: 'correct horse battery staple',
+    helperText: 'Use the eye button to show or hide it.',
+  },
+};
+
+export const Search: Story = {
+  args: {
+    type: 'search',
+    label: 'Search',
+    placeholder: 'Search components',
+    defaultValue: 'Button',
+  },
+};
+
+export const NumberField: Story = {
+  name: 'Number',
+  args: {
+    type: 'number',
+    label: 'Guests',
+    defaultValue: '2',
+    min: 1,
+    max: 10,
+    helperText: 'Between 1 and 10.',
+  },
+};
+
+export const Time: Story = {
+  args: {
+    type: 'time',
+    label: 'Start time',
+    defaultValue: '09:30',
+    helperText: 'Uses the browser’s own time picker.',
+  },
+};
+
+export const Types: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={4}>
+      <Input type="password" label="Password (sm)" size="sm" defaultValue="secret" />
+      <Input type="search" label="Search (md)" defaultValue="cats" />
+      <Input type="number" label="Number (lg)" size="lg" defaultValue="3" />
+      <Input type="search" label="Search (disabled)" defaultValue="cats" disabled />
     </Box>
   ),
 };
