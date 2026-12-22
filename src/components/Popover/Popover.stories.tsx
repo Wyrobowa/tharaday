@@ -11,7 +11,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
   argTypes: {
-    placement: { control: 'select', options: ['top', 'bottom', 'left', 'right'] },
+    placement: {
+      control: 'select',
+      options: ['top', 'bottom', 'left', 'right', 'top-end', 'bottom-end'],
+    },
   },
 } satisfies Meta<typeof Popover>;
 

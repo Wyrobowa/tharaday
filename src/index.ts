@@ -71,6 +71,13 @@ export { ListItem } from './components/List/ListItem.tsx';
 export type { ListItemProps } from './components/List/ListItem.types.ts';
 export { Loader } from './components/Loader/Loader.tsx';
 export type { LoaderProps, LoaderSize } from './components/Loader/Loader.types.ts';
+export { Menu } from './components/Menu/Menu.tsx';
+export type {
+  MenuAction,
+  MenuItem,
+  MenuProps,
+  MenuSeparator,
+} from './components/Menu/Menu.types.ts';
 export { Modal } from './components/Modal/Modal.tsx';
 export type { ModalProps } from './components/Modal/Modal.types.ts';
 export { NavBar } from './components/NavBar/NavBar.tsx';

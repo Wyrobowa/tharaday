@@ -22,15 +22,19 @@
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
+  /* Hide only after the fade-out; show at once so focus can move inside on open. */
   transition:
     opacity 0.15s,
-    visibility 0.15s;
+    visibility 0s linear 0.15s;
 }
 
 .visible {
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
+  transition:
+    opacity 0.15s,
+    visibility 0s;
 }
 
 /* Placements */
@@ -41,6 +45,14 @@
 .top {
   bottom: calc(100% + var(--ds-space-2));
   left: 0;
+}
+.bottom-end {
+  top: calc(100% + var(--ds-space-2));
+  right: 0;
+}
+.top-end {
+  bottom: calc(100% + var(--ds-space-2));
+  right: 0;
 }
 .right {
   left: calc(100% + var(--ds-space-2));
