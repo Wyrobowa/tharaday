@@ -4,7 +4,7 @@ The Tharaday design system is a standalone React package built with Vite, Storyb
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 24+
 - npm
 
 ## Install
