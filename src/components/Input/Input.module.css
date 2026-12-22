@@ -34,6 +34,58 @@
   width: 100%;
 }
 
+/* Wraps the input and its extras (search icon, clear, show password, stepper) */
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.startIcon {
+  position: absolute;
+  left: var(--ds-space-3);
+  display: inline-flex;
+  color: var(--ds-text-2);
+  pointer-events: none;
+}
+
+.end {
+  position: absolute;
+  right: var(--ds-space-1);
+  display: inline-flex;
+  align-items: center;
+}
+
+.stepper {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+}
+
+.inputRoot.hasStart {
+  padding-left: calc(var(--ds-space-3) + 1em + var(--ds-space-2));
+}
+
+.inputRoot.hasEnd {
+  padding-right: calc(var(--ds-space-8) + var(--ds-space-1));
+}
+
+.inputRoot.hasStepper {
+  padding-right: calc(var(--ds-space-8) * 2 + var(--ds-space-2));
+  appearance: textfield;
+}
+
+/* The extras replace the browser's own controls */
+.inputRoot.hasStepper::-webkit-inner-spin-button,
+.inputRoot.hasStepper::-webkit-outer-spin-button,
+.inputRoot::-webkit-search-cancel-button {
+  appearance: none;
+  margin: 0;
+}
+
+.inputRoot::-ms-reveal {
+  display: none;
+}
+
 .inputRoot:focus {
   outline: none;
   border-color: var(--ds-ring);
