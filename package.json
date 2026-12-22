@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wyrobowa/tharaday.git"
+    "url": "git+https://github.com/Wyrobowa/tharaday.git"
   },
   "type": "module",
   "main": "./dist/ds.js",
@@ -110,5 +110,9 @@
     "ui",
     "design-tokens",
     "storybook"
-  ]
+  ],
+  "homepage": "https://github.com/Wyrobowa/tharaday#readme",
+  "bugs": {
+    "url": "https://github.com/Wyrobowa/tharaday/issues"
+  }
 }
