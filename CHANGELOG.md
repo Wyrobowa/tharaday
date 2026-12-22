@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.13](https://github.com/Wyrobowa/tharaday/compare/v0.8.12...v0.8.13) (2026-12-22)
+
+### Bug Fixes
+
+* **package:** ship only dist, fix the types path, support React 18 ([30a294f](https://github.com/Wyrobowa/tharaday/commit/30a294fcd0ea13927b3866600ab1c6c2779fdc66))
+
 ## [0.8.12](https://github.com/Wyrobowa/tharaday/compare/v0.8.11...v0.8.12) (2026-12-22)
 
 
