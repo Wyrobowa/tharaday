@@ -19,7 +19,10 @@ export const Popover = ({
   placement = 'bottom',
   isOpen: controlledOpen,
   onOpenChange,
+  role = 'dialog',
   className,
+  contentClassName,
+  labelledBy,
   id,
 }: PopoverProps) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
@@ -57,7 +60,7 @@ export const Popover = ({
         },
         'aria-expanded': isOpen,
         'aria-controls': contentId,
-        'aria-haspopup': 'dialog',
+        'aria-haspopup': role,
       })
     : trigger;
 
@@ -66,10 +69,16 @@ export const Popover = ({
       <div className={styles.trigger}>{triggerElement}</div>
       <div
         id={contentId}
-        role="dialog"
-        aria-modal="false"
+        role={role}
+        aria-labelledby={labelledBy}
+        aria-modal={role === 'dialog' ? false : undefined}
         aria-hidden={!isOpen}
-        className={classnames(styles.content, styles[placement], isOpen && styles.visible)}
+        className={classnames(
+          styles.content,
+          styles[placement],
+          isOpen && styles.visible,
+          contentClassName
+        )}
       >
         {children}
       </div>

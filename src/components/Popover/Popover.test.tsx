@@ -37,4 +37,28 @@ describe('Popover', () => {
     await userEvent.keyboard('{Escape}');
     expect(screen.getByRole('dialog', { hidden: true })).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it('is a dialog by default', async () => {
+    render(<Popover trigger={trigger}>{content}</Popover>);
+    const button = screen.getByRole('button', { name: 'Open' });
+    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    await userEvent.click(button);
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'false');
+  });
+
+  it('can hold a menu, named by labelledBy', async () => {
+    render(
+      <>
+        <span id="menu-name">Actions</span>
+        <Popover trigger={trigger} role="menu" labelledBy="menu-name">
+          {content}
+        </Popover>
+      </>
+    );
+    const button = screen.getByRole('button', { name: 'Open' });
+    expect(button).toHaveAttribute('aria-haspopup', 'menu');
+    await userEvent.click(button);
+    const menu = screen.getByRole('menu', { name: 'Actions' });
+    expect(menu).not.toHaveAttribute('aria-modal');
+  });
 });
