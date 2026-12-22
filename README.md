@@ -84,3 +84,7 @@ Thales
 
 Faraday
 ![Faraday, Thai cat (boy)](docs/assets/faraday.png)
+
+## License
+
+[MIT](LICENSE)
