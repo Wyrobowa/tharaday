@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest a new component, prop, token or theme
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need?
+      description: The problem you are trying to solve, and what you would like tharaday to offer.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried
