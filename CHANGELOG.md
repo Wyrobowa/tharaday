@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.12](https://github.com/Wyrobowa/tharaday/compare/v0.8.11...v0.8.12) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** make react and react-dom peer dependencies ([96b3943](https://github.com/Wyrobowa/tharaday/commit/96b394331f92e7dc22ed5d98eb29162b7d783e52))
+
+
+### Features
+
+* **storybook:** add the Tharaday icon and brand theme ([1afe1bd](https://github.com/Wyrobowa/tharaday/commit/1afe1bde4ae37aef60b0cba4a3d2b99ec112544a)), closes [#637ab3](https://github.com/Wyrobowa/tharaday/issues/637ab3)
+* **storybook:** eared-tile Tharaday icon with gradient ([17e0960](https://github.com/Wyrobowa/tharaday/commit/17e09605232f5416a3eaf4aa0ae8323dcb811b97))
+* **storybook:** rounder Tharaday icon with ears set further in ([ffecca9](https://github.com/Wyrobowa/tharaday/commit/ffecca97e28283a63f225ef4c229407e7bdb7db1))
+* **storybook:** use a single smooth cat head for the Tharaday icon ([a3ecd1c](https://github.com/Wyrobowa/tharaday/commit/a3ecd1c89293cce0a4e12e19be7e61815d0b704b))
+
 ## [0.8.11](https://github.com/Wyrobowa/tharaday/compare/v0.8.10...v0.8.11) (2026-12-22)
 
 ## [0.8.10](https://github.com/Wyrobowa/tharaday/compare/v0.8.9...v0.8.10) (2026-12-22)
