@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  A React design system: 36 components, CSS design tokens and six themes.
+  A React design system: 43 components, CSS design tokens and six themes.
 </p>
 
 <p align="center">
@@ -49,15 +49,15 @@ Six themes ship in `styles.css`: `light` (default), `dark`, `retro-light`, `retr
 
 ## What's inside
 
-| Group             | Components                                                                         |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| Inputs            | Button, Input, Textarea, Select, Checkbox, RadioButton, Switch, Slider, DatePicker |
-| Navigation        | Header, NavBar, Breadcrumbs, Tabs, Pagination, Stepper, Tree                       |
-| Feedback          | Notification, Loader, ProgressBar, Skeleton, EmptyState                            |
-| Overlays          | Modal, Drawer, Popover, Dropdown, Tooltip                                          |
-| Content & display | Accordion, Avatar, Badge, Box, Card, Divider, List, Table, Tag, Text               |
+| Group             | Components                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Inputs            | Button, Input, Textarea, Select, Checkbox, RadioButton, Switch, Slider, DatePicker, SegmentedControl, Rating, FileUpload |
+| Navigation        | Header, NavBar, Breadcrumbs, Tabs, Pagination, Stepper, Tree, Link                                                       |
+| Feedback          | Notification, Toast, Loader, ProgressBar, Skeleton, EmptyState                                                           |
+| Overlays          | Modal, Drawer, Popover, Dropdown, Menu, Tooltip                                                                          |
+| Content & display | Accordion, Avatar, Badge, Box, Card, Divider, List, Table, Tag, Text, Timeline                                           |
 
-Plus four page layouts: `AppLayout`, `AuthLayout`, `DashboardLayout` and `SettingsLayout`.
+Plus a set of icons (`CloseIcon`, `SearchIcon`, …) and four page layouts: `AppLayout`, `AuthLayout`, `DashboardLayout` and `SettingsLayout`.
 
 ## Design tokens
 
