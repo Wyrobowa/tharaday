@@ -92,7 +92,7 @@
     "undici": "^7.29.0"
   },
   "license": "MIT",
-  "description": "React design system: 36 components, CSS design tokens and six themes.",
+  "description": "React design system: 43 components, CSS design tokens and six themes.",
   "keywords": [
     "react",
     "design-system",

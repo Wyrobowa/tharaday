@@ -1,6 +1,6 @@
 # Tharaday
 
-Personal design system published to npm (`tharaday`). ~36 components, 6 themes, 3-layer CSS token architecture.
+Personal design system published to npm (`tharaday`). ~43 components, 6 themes, 3-layer CSS token architecture.
 
 ## Commands
 
