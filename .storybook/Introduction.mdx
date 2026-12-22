@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+<img src="./tharaday-logo.svg" alt="Tharaday" width="220" height="64" />
+
+A React design system: 36 components, CSS design tokens and six themes. Named after two cats, Thales and Faraday.
+
+## Install
+
+```sh
+npm install tharaday
+```
+
+## Use
+
+Import the styles once at your app root, then use the components.
+
+```tsx
+import 'tharaday/styles.css';
+
+import { Button } from 'tharaday';
+
+export function Example() {
+  return <Button>Click me</Button>;
+}
+```
+
+## Themes
+
+Six themes: `light` (default), `dark`, `retro-light`, `retro-dark`, `sanzo-152-light` and `sanzo-152-dark`. Set one with the `data-theme` attribute on the root element:
+
+```html
+<html data-theme="dark"></html>
+```
+
+Try them here with the theme menu in the toolbar above each story.
+
+## Browse
+
+- **Components** — the 36 building blocks, each with live examples and props.
+- **Layouts** — full-page compositions built from those components.
+
+## Links
+
+- [GitHub](https://github.com/Wyrobowa/tharaday)
+- [npm](https://www.npmjs.com/package/tharaday)
+- [Changelog](https://github.com/Wyrobowa/tharaday/blob/main/CHANGELOG.md)
