@@ -1,0 +1,43 @@
+.link {
+  color: var(--ds-info);
+  font: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.inline {
+  text-decoration-line: underline;
+}
+
+.standalone {
+  text-decoration-line: none;
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.link:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.icon {
+  margin-left: 0.2em;
+  vertical-align: -0.05em;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

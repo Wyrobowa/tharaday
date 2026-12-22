@@ -1,0 +1,95 @@
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  font-family: var(--ds-font-family-base);
+}
+
+.fullWidth {
+  display: flex;
+}
+
+.label {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+/* Same look as Tabs' pill variant. */
+.group {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1);
+  background-color: var(--ds-surface-1);
+  border-radius: var(--ds-radius-md);
+  width: fit-content;
+}
+
+.fullWidth .group {
+  display: flex;
+  width: auto;
+}
+
+.segment {
+  position: relative;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--ds-transition-fast),
+    color var(--ds-transition-fast);
+}
+
+.sm .segment {
+  padding: 2px var(--ds-space-2);
+  font-size: var(--ds-font-size-xs);
+}
+
+.lg .segment {
+  padding: var(--ds-space-2) var(--ds-space-4);
+  font-size: var(--ds-font-size-base);
+}
+
+.segment:hover:not(.disabled, .checked) {
+  color: var(--ds-text-1);
+}
+
+.checked {
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.disabled {
+  color: var(--ds-text-disabled);
+  cursor: not-allowed;
+}
+
+/* The radio stays in the page for keyboard and screen readers, but is not seen. */
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.segment:has(.input:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
