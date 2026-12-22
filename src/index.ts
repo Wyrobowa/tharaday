@@ -76,7 +76,10 @@ export type { ModalProps } from './components/Modal/Modal.types.ts';
 export { NavBar } from './components/NavBar/NavBar.tsx';
 export type { NavBarItem, NavBarProps } from './components/NavBar/NavBar.types.ts';
 export { Notification } from './components/Notification/Notification.tsx';
-export type { NotificationProps } from './components/Notification/Notification.types.ts';
+export type {
+  NotificationIntent,
+  NotificationProps,
+} from './components/Notification/Notification.types.ts';
 export { Pagination } from './components/Pagination/Pagination.tsx';
 export type {
   PaginationLabels,
@@ -139,12 +142,20 @@ export type {
 } from './components/Text/Text.types.ts';
 export { Textarea } from './components/Textarea/Textarea.tsx';
 export type { TextareaProps, TextareaSize } from './components/Textarea/Textarea.types.ts';
+export { ToastProvider } from './components/Toast/Toast.tsx';
+export type {
+  ToastApi,
+  ToastOptions,
+  ToastPlacement,
+  ToastProviderProps,
+} from './components/Toast/Toast.types.ts';
 export { Tooltip } from './components/Tooltip/Tooltip.tsx';
 export type { TooltipPosition, TooltipProps } from './components/Tooltip/Tooltip.types.ts';
 export { Tree } from './components/Tree/Tree.tsx';
 export type { TreeProps } from './components/Tree/Tree.types.ts';
 export { TreeItem } from './components/Tree/TreeItem.tsx';
 export type { TreeItemProps } from './components/Tree/TreeItem.types.ts';
+export { useToast } from './hooks/useToast.ts';
 
 // icons
 export {
