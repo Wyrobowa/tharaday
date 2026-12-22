@@ -1,0 +1,120 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  font-family: var(--ds-font-family-base);
+  max-width: var(--ds-content-width-sm);
+}
+
+.label {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-6) var(--ds-space-4);
+  border: 1px dashed var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-surface-0);
+  text-align: center;
+  transition:
+    background-color var(--ds-transition-fast),
+    border-color var(--ds-transition-fast);
+}
+
+.dropzone[data-state='dragging'] {
+  border-color: var(--ds-info);
+  border-style: solid;
+  background-color: var(--ds-info-subtle);
+}
+
+.error {
+  border-color: var(--ds-danger);
+}
+
+.disabled {
+  background-color: var(--ds-surface-disabled);
+  border-color: var(--ds-border-disabled);
+  color: var(--ds-text-disabled);
+}
+
+.icon {
+  color: var(--ds-text-2);
+}
+
+.disabled .icon {
+  color: var(--ds-text-disabled);
+}
+
+.prompt {
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-2);
+}
+
+/* The native input is clicked by the button; it stays in the page for forms. */
+.input {
+  display: none;
+}
+
+.helperText {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-2);
+}
+
+.helperText.errorText,
+.rejections {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-danger);
+}
+
+.rejections {
+  display: flex;
+  flex-direction: column;
+}
+
+.rejections:empty {
+  display: none;
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  margin: var(--ds-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-1) var(--ds-space-1) var(--ds-space-1) var(--ds-space-3);
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-sm);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-1);
+}
+
+.fileIcon {
+  flex-shrink: 0;
+  color: var(--ds-text-2);
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileSize {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-2);
+}
