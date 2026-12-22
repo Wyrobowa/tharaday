@@ -21,10 +21,13 @@ const preview: Preview = {
     },
   },
 
+  initialGlobals: {
+    theme: 'light',
+  },
+
   globalTypes: {
     theme: {
       name: 'Theme',
-      defaultValue: 'light',
       toolbar: {
         icon: 'mirror',
         items: [
@@ -42,12 +45,7 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const theme = context.globals.theme as
-        | 'light'
-        | 'dark'
-        | 'retro-light'
-        | 'retro-dark'
-        | 'sanzo-152-light'
-        | 'sanzo-152-dark';
+        'light' | 'dark' | 'retro-light' | 'retro-dark' | 'sanzo-152-light' | 'sanzo-152-dark';
       const root = document.documentElement;
 
       if (theme === 'light') {
