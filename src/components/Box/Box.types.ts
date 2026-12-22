@@ -7,12 +7,7 @@ export type BoxDisplay = 'block' | 'flex' | 'inline-flex' | 'grid' | 'inline-blo
 export type BoxFlexDirection = 'row' | 'column' | 'row-reverse' | 'column-reverse';
 export type BoxAlignItems = 'stretch' | 'flex-start' | 'center' | 'flex-end' | 'baseline';
 export type BoxJustifyContent =
-  | 'flex-start'
-  | 'center'
-  | 'flex-end'
-  | 'space-between'
-  | 'space-around'
-  | 'space-evenly';
+  'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly';
 
 export type BoxBackgroundColor =
   | 'none'
