@@ -31,7 +31,7 @@ jobs:
         # Pinned to a major rather than @latest: @latest is a mutable pointer that
         # moves with no changelog and no Dependabot PR, on a third-party action
         # holding CHROMATIC_PROJECT_TOKEN.
-        uses: chromaui/action@v18
+        uses: chromaui/action@v19
         with:
           projectToken: ${{ env.CHROMATIC_PROJECT_TOKEN }}
           buildScriptName: build-storybook
