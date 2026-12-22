@@ -1,0 +1,67 @@
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  font-family: var(--ds-font-family-base);
+}
+
+.label {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.choice {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+}
+
+.disabled .choice {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choice:has(.input:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.star {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Block svgs, so the filled star lines up with the empty one at every size. */
+.star svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Empty stars still need about 3:1 contrast to be seen (WCAG 1.4.11). */
+.empty {
+  color: var(--ds-text-disabled);
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  overflow: hidden;
+  color: var(--ds-warning);
+}

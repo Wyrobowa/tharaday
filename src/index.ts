@@ -65,6 +65,8 @@ export { Header } from './components/Header/Header.tsx';
 export type { HeaderProps } from './components/Header/Header.types.ts';
 export { Input } from './components/Input/Input.tsx';
 export type { InputProps } from './components/Input/Input.types.ts';
+export { Link } from './components/Link/Link.tsx';
+export type { LinkProps, LinkVariant } from './components/Link/Link.types.ts';
 export { List } from './components/List/List.tsx';
 export type { ListProps, ListVariant } from './components/List/List.types.ts';
 export { ListItem } from './components/List/ListItem.tsx';
@@ -102,6 +104,14 @@ export type {
 } from './components/ProgressBar/ProgressBar.types.ts';
 export { RadioButton } from './components/RadioButton/RadioButton.tsx';
 export type { RadioButtonProps } from './components/RadioButton/RadioButton.types.ts';
+export { Rating } from './components/Rating/Rating.tsx';
+export type { RatingProps, RatingSize } from './components/Rating/Rating.types.ts';
+export { SegmentedControl } from './components/SegmentedControl/SegmentedControl.tsx';
+export type {
+  SegmentedControlOption,
+  SegmentedControlProps,
+  SegmentedControlSize,
+} from './components/SegmentedControl/SegmentedControl.types.ts';
 export { Select } from './components/Select/Select.tsx';
 export type { SelectOption, SelectProps, SelectSize } from './components/Select/Select.types.ts';
 export { Skeleton } from './components/Skeleton/Skeleton.tsx';
