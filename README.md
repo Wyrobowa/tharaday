@@ -1,21 +1,30 @@
-# Tharaday Design System
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Wyrobowa/tharaday/main/.storybook/public/tharaday-logo.svg" alt="Tharaday" width="260" />
+</p>
 
-Welcome to the Tharaday design system! This project was created to help you build and maintain a consistent UI library.
+<p align="center">
+  A React design system: 36 components, CSS design tokens and six themes.
+</p>
 
-**Browse the components:** [wyrobowa.github.io/tharaday](https://wyrobowa.github.io/tharaday/) (Storybook, updated on every push to `main`).
+<p align="center">
+  <a href="https://www.npmjs.com/package/tharaday"><img src="https://img.shields.io/npm/v/tharaday?color=637ab3" alt="npm version" /></a>
+  <a href="https://github.com/Wyrobowa/tharaday/actions/workflows/main.yml"><img src="https://github.com/Wyrobowa/tharaday/actions/workflows/main.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/tharaday?color=637ab3" alt="MIT license" /></a>
+</p>
 
-## Quick Start
+<p align="center">
+  <a href="https://wyrobowa.github.io/tharaday/"><strong>Browse the components in Storybook →</strong></a>
+</p>
+
+## Install
 
 ```bash
-npm install
-npm run storybook
+npm install tharaday
 ```
 
-Storybook is available at http://localhost:6006.
+## Use
 
-## Use in an app
-
-Import the styles once at your app root and use the components.
+Import the styles once at your app root, then use the components.
 
 ```tsx
 import 'tharaday/styles.css';
@@ -27,65 +36,76 @@ export function Example() {
 }
 ```
 
-## Docs
+## Themes
 
-- `docs/GETTING_STARTED.md` for setup and dev workflows
-- `docs/CUSTOMIZATION.md` for components, tokens, and theming
-- `docs/TOKENS_AND_THEMES.md` for token structure and theme mapping
-- `docs/PUBLISHING.md` for build and release
+Six themes ship in `styles.css`: `light` (default), `dark`, `retro-light`, `retro-dark`,
+`sanzo-152-light` and `sanzo-152-dark`. Switch with the `data-theme` attribute on the root element:
 
-## Project Structure
+```html
+<html data-theme="dark"></html>
+```
 
-- `src/components/` - Your React components. Each component has its own folder with:
-  - `.tsx` - Implementation
-  - `.module.css` - Scoped styles
-  - `.stories.tsx` - Storybook stories
-  - `.types.ts` - TypeScript definitions
-- `src/layouts/` - App-level layout components (shells, page scaffolding)
-- `src/styles/` - Global styles and design tokens:
-  - `tokens.css` - Core design tokens (colors, spacing, etc.)
-  - `semantic.css` - Semantic tokens mapping tokens to usage
-  - `themes/` - Light and dark theme definitions
-- `.storybook/` - Storybook configuration
+## What's inside
 
-## Styling
+| Group             | Components                                                                         |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Inputs            | Button, Input, Textarea, Select, Checkbox, RadioButton, Switch, Slider, DatePicker |
+| Navigation        | Header, NavBar, Breadcrumbs, Tabs, Pagination, Stepper, Tree                       |
+| Feedback          | Notification, Loader, ProgressBar, Skeleton, EmptyState                            |
+| Overlays          | Modal, Drawer, Popover, Dropdown, Tooltip                                          |
+| Content & display | Accordion, Avatar, Badge, Box, Card, Divider, List, Table, Tag, Text               |
 
-The Tharaday design system uses CSS Modules and CSS Variables for styling.
-See [CUSTOMIZATION.md](docs/CUSTOMIZATION.md) for more information.
+Plus four page layouts: `AppLayout`, `AuthLayout`, `DashboardLayout` and `SettingsLayout`.
 
-## Available Scripts
+## Design tokens
 
-- `npm run build` - Build the Tharaday design system for production (outputs to `dist/`)
-- `npm run build-storybook` - Build static Storybook site
-- `npm run storybook` - Start Storybook
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Run ESLint with auto-fix
-- `npm run format` - Check formatting with Prettier
-- `npm run format:fix` - Format code with Prettier
-- `npm run release` - Bump version, update changelog, and tag a release
-- `npm run release:alpha` - Create an alpha prerelease tag
-- `npm run release:beta` - Create a beta prerelease tag
-- `npm run release:patch` - Release a patch version
-- `npm run release:minor` - Release a minor version
-- `npm run release:major` - Release a major version
-- `npm run publish:npm` - Publish to npmjs (bypasses local .npmrc)
+Styles are built from three layers of CSS custom properties:
 
-## Git Hooks
+1. **Palette** (`--ds-p-*`): raw colour values.
+2. **Core tokens**: typography, spacing, radii and other scales.
+3. **Semantic tokens** (`--ds-*`): what components use, such as `--ds-surface-0` or
+   `--ds-text-1`. Each theme maps these to palette values.
 
-Husky runs on install and enforces a pre-commit hook that runs `npm run lint` and
-`npm run format`. Use `npm run format:fix` to resolve formatting issues locally.
+Override semantic tokens to restyle every component at once. See
+[Tokens and themes](docs/TOKENS_AND_THEMES.md) and [Customization](docs/CUSTOMIZATION.md).
+
+## Development
+
+Requires Node.js 24+.
+
+```bash
+npm install
+npm run storybook   # http://localhost:6006
+```
+
+| Task                | Command                                       |
+| ------------------- | --------------------------------------------- |
+| Tests (all)         | `npm test`                                    |
+| Unit tests          | `npm run test:unit`                           |
+| Lint / format       | `npm run lint` / `npm run format`             |
+| Type check          | `npm run typecheck`                           |
+| Build the package   | `npm run build`                               |
+| Build the Storybook | `npm run build-storybook`                     |
+| Release             | `npm run release:patch` / `:minor` / `:major` |
+
+Husky runs lint and format before each commit, and type check plus tests before each push.
+
+Each component lives in `src/components/<Name>/` with its implementation, CSS module, stories,
+types and tests. More in [Getting started](docs/GETTING_STARTED.md) and
+[Publishing](docs/PUBLISHING.md).
 
 ## Why the name Tharaday?
 
-Tharaday is a blend of the names of my two Thai (old-type Siamese) cats: Thales (after Thales of Miletus) and Faraday (after Michael Faraday).
-The name nods to curiosity and experimentation, which is how this design system evolves.
-It also keeps the project a bit more personal and memorable. 🐈🐈
+Tharaday blends the names of my two Thai (old-type Siamese) cats: Thales (after Thales of
+Miletus) and Faraday (after Michael Faraday). The name nods to curiosity and experimentation,
+which is how this design system evolves. 🐈🐈
 
-Thales
-![Thales, Thai cat (girl)](docs/assets/thales.png)
-
-Faraday
-![Faraday, Thai cat (boy)](docs/assets/faraday.png)
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/thales.png" alt="Thales, Thai cat (girl)" width="300" /><br />Thales</td>
+    <td align="center"><img src="docs/assets/faraday.png" alt="Faraday, Thai cat (boy)" width="300" /><br />Faraday</td>
+  </tr>
+</table>
 
 ## License
 

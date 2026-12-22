@@ -36,10 +36,20 @@ Six themes: `light` (default), `dark`, `retro-light`, `retro-dark`, `sanzo-152-l
 
 Try them here with the theme menu in the toolbar above each story.
 
-## Browse
+## What's inside
 
-- **Components** — the 36 building blocks, each with live examples and props.
-- **Layouts** — full-page compositions built from those components.
+Every component has a docs page in the sidebar with live examples and a props table.
+
+- **Inputs:** Button, Input, Textarea, Select, Checkbox, RadioButton, Switch, Slider, DatePicker
+- **Navigation:** Header, NavBar, Breadcrumbs, Tabs, Pagination, Stepper, Tree
+- **Feedback:** Notification, Loader, ProgressBar, Skeleton, EmptyState
+- **Overlays:** Modal, Drawer, Popover, Dropdown, Tooltip
+- **Content & display:** Accordion, Avatar, Badge, Box, Card, Divider, List, Table, Tag, Text
+- **Layouts:** AppLayout, AuthLayout, DashboardLayout, SettingsLayout
+
+## Design tokens
+
+Styles are built from three layers of CSS custom properties: a raw palette (`--ds-p-*`), core scales for typography, spacing and radii, and semantic tokens (`--ds-*`) such as `--ds-surface-0` or `--ds-text-1`. Components only use semantic tokens, so overriding them restyles everything at once. See [Tokens and themes](https://github.com/Wyrobowa/tharaday/blob/main/docs/TOKENS_AND_THEMES.md).
 
 ## Links
 
