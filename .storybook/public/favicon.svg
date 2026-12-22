@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Tharaday</title>
-  <path
-    d="M32 57 C17 57 7 49 7 37.5 C7 31 9.5 26 12.5 22.5 L11.2 9.5 Q11 6.5 13.6 7.8 L25 15.2 Q32 13 39 15.2 L50.4 7.8 Q53 6.5 52.8 9.5 L51.5 22.5 C54.5 26 57 31 57 37.5 C57 49 47 57 32 57 Z"
-    fill="#637ab3"
-  />
+  <defs>
+    <linearGradient id="tharaday-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ea2d8" />
+      <stop offset="1" stop-color="#4d5f91" />
+    </linearGradient>
+  </defs>
+  <path d="M8 22 L8 10.5 Q8 6.8 11 8.8 L20.5 15 L43.5 15 L53 8.8 Q56 6.8 56 10.5 L56 46 Q56 56 46 56 L18 56 Q8 56 8 46 Z M12 13.6 L12 21 L19 17 Z M52 13.6 L52 21 L45 17 Z M28 35 h8 q2 0 .8 1.6 l-3.3 4 q-1.5 1.6 -3 0 l-3.3 -4 q-1.2 -1.6 .8 -1.6 Z" fill="url(#tharaday-g)" fill-rule="evenodd" />
 </svg>
