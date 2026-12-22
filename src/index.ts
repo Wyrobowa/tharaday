@@ -61,6 +61,12 @@ export type {
 } from './components/Dropdown/Dropdown.types.ts';
 export { EmptyState } from './components/EmptyState/EmptyState.tsx';
 export type { EmptyStateProps, EmptyStateSize } from './components/EmptyState/EmptyState.types.ts';
+export { FileUpload } from './components/FileUpload/FileUpload.tsx';
+export type {
+  FileRejection,
+  FileRejectionReason,
+  FileUploadProps,
+} from './components/FileUpload/FileUpload.types.ts';
 export { Header } from './components/Header/Header.tsx';
 export type { HeaderProps } from './components/Header/Header.types.ts';
 export { Input } from './components/Input/Input.tsx';
