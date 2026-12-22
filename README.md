@@ -2,6 +2,8 @@
 
 Welcome to the Tharaday design system! This project was created to help you build and maintain a consistent UI library.
 
+**Browse the components:** [wyrobowa.github.io/tharaday](https://wyrobowa.github.io/tharaday/) (Storybook, updated on every push to `main`).
+
 ## Quick Start
 
 ```bash
