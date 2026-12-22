@@ -1,0 +1,10 @@
+.root {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Keep line width constant at any size, so a 10px and a 24px icon share one weight. */
+.root * {
+  vector-effect: non-scaling-stroke;
+}

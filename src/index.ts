@@ -143,6 +143,30 @@ export type { TreeProps } from './components/Tree/Tree.types.ts';
 export { TreeItem } from './components/Tree/TreeItem.tsx';
 export type { TreeItemProps } from './components/Tree/TreeItem.types.ts';
 
+// icons
+export {
+  CalendarIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  ClockIcon,
+  CloseIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  EyeOffIcon,
+  FileIcon,
+  MenuIcon,
+  MinusIcon,
+  MoreHorizontalIcon,
+  PlusIcon,
+  SearchIcon,
+  StarIcon,
+  UploadIcon,
+} from './icons/icons.tsx';
+export type { IconProps } from './icons/icons.types.ts';
+
 // layouts
 export { AppLayout } from './layouts/AppLayout/AppLayout.tsx';
 export type { AppLayoutProps } from './layouts/AppLayout/AppLayout.types.ts';

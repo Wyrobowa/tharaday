@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
 import { useFocusTrap } from '../../hooks/useFocusTrap.ts';
+import { CloseIcon } from '../../icons/icons.tsx';
 import { Button } from '../Button/Button.tsx';
 import styles from './Modal.module.css';
 import type { ModalProps } from './Modal.types.ts';
@@ -47,19 +48,10 @@ export const Modal = ({
             variant="subtle"
             size="sm"
             onClick={onClose}
-            className={styles.closeButton}
             aria-label="Close modal"
             disabled={isLoading}
-          >
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path
-                d="M1 1L9 9M9 1L1 9"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
-          </Button>
+            icon={<CloseIcon size={10} />}
+          />
         </div>
         <div className={styles.content}>{children}</div>
         {footer && <div className={styles.footer}>{footer}</div>}

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { PlusIcon } from '../../icons/icons.tsx';
 import { Button } from './Button.tsx';
 
 describe('Button', () => {
@@ -82,6 +83,38 @@ describe('Button', () => {
       );
       await userEvent.click(screen.getByRole('button'));
       expect(onClick).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('icon', () => {
+    it('renders an icon-only button named by aria-label', () => {
+      render(<Button icon={<PlusIcon />} aria-label="Add item" />);
+      expect(screen.getByRole('button', { name: 'Add item' })).toBeInTheDocument();
+    });
+
+    it('renders a leading icon next to the text', () => {
+      render(<Button icon={<PlusIcon />}>Add item</Button>);
+      const button = screen.getByRole('button', { name: 'Add item' });
+      expect(button.querySelector('svg')).toBeInTheDocument();
+    });
+
+    it('hides the icon from assistive tech', () => {
+      render(<Button icon={<PlusIcon />}>Add item</Button>);
+      expect(screen.queryByRole('img')).toBeNull();
+    });
+
+    it('shows only the spinner when an icon-only button is loading', () => {
+      render(<Button icon={<PlusIcon />} aria-label="Adding" isLoading />);
+      const button = screen.getByRole('button', { name: 'Adding' });
+      expect(button).toHaveAttribute('aria-busy', 'true');
+      expect(button.querySelectorAll('svg')).toHaveLength(1);
+    });
+
+    it('calls onClick when an icon-only button is clicked', async () => {
+      const onClick = vi.fn();
+      render(<Button icon={<PlusIcon />} aria-label="Add item" onClick={onClick} />);
+      await userEvent.click(screen.getByRole('button', { name: 'Add item' }));
+      expect(onClick).toHaveBeenCalledOnce();
     });
   });
 });

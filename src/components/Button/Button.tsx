@@ -10,11 +10,14 @@ export const Button = ({
   intent = 'neutral',
   fullWidth = false,
   isLoading = false,
+  icon,
   className,
   children,
   disabled,
   ...props
 }: ButtonProps) => {
+  const iconOnly = Boolean(icon) && (children === undefined || children === null);
+
   return (
     <button
       type={type}
@@ -25,6 +28,7 @@ export const Button = ({
         styles[intent],
         fullWidth && styles.fullWidth,
         isLoading && styles.loading,
+        iconOnly && styles.iconOnly,
         className
       )}
       disabled={disabled || isLoading}
@@ -43,6 +47,11 @@ export const Button = ({
             strokeDashoffset="10"
           />
         </svg>
+      )}
+      {icon && !(iconOnly && isLoading) && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
       )}
       {children}
     </button>

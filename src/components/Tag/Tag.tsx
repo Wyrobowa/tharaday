@@ -1,6 +1,7 @@
 import classnames from 'classnames';
 import type { KeyboardEvent } from 'react';
 
+import { CloseIcon } from '../../icons/icons.tsx';
 import styles from './Tag.module.css';
 import type { TagProps } from './Tag.types.ts';
 
@@ -59,14 +60,7 @@ export const Tag = ({
           disabled={disabled}
           tabIndex={disabled ? -1 : 0}
         >
-          <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
-            <path
-              d="M1 1L7 7M7 1L1 7"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <CloseIcon size={8} />
         </button>
       )}
     </span>

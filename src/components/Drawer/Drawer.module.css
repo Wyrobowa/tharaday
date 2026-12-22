@@ -94,14 +94,6 @@
 }
 
 /* Double class for specificity over Button size rules */
-.closeButton.closeButton {
-  padding: 0;
-  width: var(--ds-space-8);
-  height: var(--ds-space-8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 .content {
   padding: var(--ds-space-6);

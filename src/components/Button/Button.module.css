@@ -250,6 +250,18 @@
   cursor: wait;
 }
 
+/* Icon-only: square, with the height of its size */
+.iconOnly {
+  padding: 0;
+  aspect-ratio: 1;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .spinner {
   width: 1em;
   height: 1em;
