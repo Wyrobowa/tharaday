@@ -89,7 +89,11 @@ export type {
 export { Modal } from './components/Modal/Modal.tsx';
 export type { ModalProps } from './components/Modal/Modal.types.ts';
 export { NavBar } from './components/NavBar/NavBar.tsx';
-export type { NavBarItem, NavBarProps } from './components/NavBar/NavBar.types.ts';
+export type {
+  NavBarItem,
+  NavBarOrientation,
+  NavBarProps,
+} from './components/NavBar/NavBar.types.ts';
 export { Notification } from './components/Notification/Notification.tsx';
 export type {
   NotificationIntent,
@@ -165,6 +169,12 @@ export type {
 } from './components/Text/Text.types.ts';
 export { Textarea } from './components/Textarea/Textarea.tsx';
 export type { TextareaProps, TextareaSize } from './components/Textarea/Textarea.types.ts';
+export { Timeline } from './components/Timeline/Timeline.tsx';
+export type {
+  TimelineIntent,
+  TimelineItem,
+  TimelineProps,
+} from './components/Timeline/Timeline.types.ts';
 export { ToastProvider } from './components/Toast/Toast.tsx';
 export type {
   ToastApi,

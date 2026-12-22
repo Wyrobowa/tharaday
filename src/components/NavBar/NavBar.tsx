@@ -16,31 +16,64 @@ export const NavBar = ({
   onItemClick,
   className,
   maxWidth,
+  orientation = 'horizontal',
+  'aria-label': ariaLabel,
 }: NavBarProps) => {
   return (
-    <nav id={id} className={classnames(styles.root, className)}>
+    <nav
+      id={id}
+      aria-label={ariaLabel}
+      data-orientation={orientation}
+      className={classnames(styles.root, styles[orientation], className)}
+    >
       <div className={styles.container} style={{ maxWidth }}>
         {logo && <div className={styles.leftSection}>{logo}</div>}
 
         <div className={styles.nav}>
           <ul className={styles.navList}>
-            {items.map((item) => (
-              <li key={item.id} className={styles.navItem}>
-                <button
-                  type="button"
-                  className={classnames(
-                    styles.navLink,
-                    activeId === item.id && styles.active,
-                    item.disabled && styles.disabled
+            {items.map((item) => {
+              const isActive = activeId === item.id;
+              const className = classnames(
+                styles.navLink,
+                isActive && styles.active,
+                item.disabled && styles.disabled
+              );
+              const content = (
+                <>
+                  {item.icon && (
+                    <span className={styles.icon} aria-hidden="true">
+                      {item.icon}
+                    </span>
                   )}
-                  onClick={() => !item.disabled && onItemClick?.(item.id, item)}
-                  disabled={item.disabled}
-                  aria-current={activeId === item.id ? 'page' : undefined}
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
+                  <span className={styles.label}>{item.label}</span>
+                </>
+              );
+
+              return (
+                <li key={item.id} className={styles.navItem}>
+                  {item.href && !item.disabled ? (
+                    <a
+                      href={item.href}
+                      className={className}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => onItemClick?.(item.id, item)}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      className={className}
+                      onClick={() => !item.disabled && onItemClick?.(item.id, item)}
+                      disabled={item.disabled}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {content}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
 
