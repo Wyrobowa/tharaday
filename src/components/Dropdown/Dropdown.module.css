@@ -52,6 +52,54 @@
   cursor: not-allowed;
 }
 
+.searchField {
+  cursor: text;
+}
+
+.searchField:focus-within {
+  border-color: var(--ds-info);
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.triggerDisabled {
+  background-color: var(--ds-surface-disabled);
+  color: var(--ds-text-disabled);
+  border-color: var(--ds-border-disabled);
+  cursor: not-allowed;
+}
+
+.searchInput {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.searchInput::placeholder {
+  color: var(--ds-text-2);
+}
+
+.searchInput:disabled {
+  cursor: not-allowed;
+}
+
+.check {
+  display: inline-flex;
+  width: 14px;
+  flex-shrink: 0;
+  color: var(--ds-info);
+}
+
+.noResults {
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-2);
+}
+
 .error .trigger {
   border-color: var(--ds-danger);
 }

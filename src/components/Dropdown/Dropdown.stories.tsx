@@ -10,7 +10,7 @@ const meta: Meta<typeof Dropdown> = {
     docs: {
       description: {
         component: `
-A custom select built on a \`button\` + \`listbox\` pattern. Supports both controlled (\`value\` + \`onChange\`) and uncontrolled (\`defaultValue\`) usage. Options can carry an optional description and can be individually disabled.
+A custom select built on a \`button\` + \`listbox\` pattern. Supports both controlled (\`value\` + \`onChange\`) and uncontrolled (\`defaultValue\`) usage. Options can carry an optional description and can be individually disabled. Set \`searchable\` to type and filter the options (an autocomplete / combobox), and \`multiple\` to pick several; they combine.
 
 **When to use**
 Use Dropdown when you need richer option rendering (descriptions, icons) or tighter visual control over the trigger. For simple native selects, use the \`Select\` component instead.
@@ -107,4 +107,61 @@ export const FullWidth: Story = {
       <Dropdown {...args} />
     </div>
   ),
+};
+
+const countries = [
+  'Australia',
+  'Austria',
+  'Belgium',
+  'Brazil',
+  'Canada',
+  'Denmark',
+  'Finland',
+  'France',
+  'Germany',
+  'Ireland',
+  'Italy',
+  'Japan',
+  'Netherlands',
+  'Norway',
+  'Poland',
+  'Portugal',
+  'Spain',
+  'Sweden',
+  'Switzerland',
+  'United Kingdom',
+  'United States',
+].map((name) => ({ value: name.toLowerCase().replace(/ /g, '-'), label: name }));
+
+export const Searchable: Story = {
+  args: {
+    label: 'Country',
+    placeholder: 'Type to search',
+    options: countries,
+    searchable: true,
+    helperText: 'An autocomplete: type to filter, arrows to move, Enter to pick.',
+  },
+};
+
+export const Multiple: Story = {
+  args: {
+    label: 'Fruit',
+    placeholder: 'Pick any',
+    options,
+    multiple: true,
+    defaultValue: ['apple'],
+    helperText: 'The list stays open while you pick.',
+  },
+};
+
+export const SearchableMultiple: Story = {
+  name: 'Searchable + multiple',
+  args: {
+    label: 'Countries',
+    placeholder: 'Type to search',
+    options: countries,
+    multiple: true,
+    searchable: true,
+    defaultValue: ['poland', 'spain'],
+  },
 };

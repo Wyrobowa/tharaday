@@ -52,9 +52,12 @@ export { Drawer } from './components/Drawer/Drawer.tsx';
 export type { DrawerPlacement, DrawerProps, DrawerSize } from './components/Drawer/Drawer.types.ts';
 export { Dropdown } from './components/Dropdown/Dropdown.tsx';
 export type {
+  DropdownMultipleProps,
   DropdownOption,
   DropdownProps,
+  DropdownSingleProps,
   DropdownSize,
+  DropdownValue,
 } from './components/Dropdown/Dropdown.types.ts';
 export { EmptyState } from './components/EmptyState/EmptyState.tsx';
 export type { EmptyStateProps, EmptyStateSize } from './components/EmptyState/EmptyState.types.ts';

@@ -2,98 +2,150 @@ import classnames from 'classnames';
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
-import { ChevronDownIcon } from '../../icons/icons.tsx';
+import { CheckIcon, ChevronDownIcon } from '../../icons/icons.tsx';
 import styles from './Dropdown.module.css';
-import type { DropdownOption, DropdownProps } from './Dropdown.types.ts';
+import type { DropdownOption, DropdownProps, DropdownValue } from './Dropdown.types.ts';
 
-export const Dropdown = ({
-  options,
-  value,
-  defaultValue,
-  onChange,
-  placeholder = 'Select an option',
-  label,
-  helperText,
-  error,
-  disabled,
-  size = 'md',
-  className,
-  id,
-  fullWidth = false,
-}: DropdownProps) => {
+const toArray = (value: DropdownValue | DropdownValue[] | undefined): DropdownValue[] => {
+  if (value === undefined) {
+    return [];
+  }
+
+  return Array.isArray(value) ? value : [value];
+};
+
+export const Dropdown = (props: DropdownProps) => {
+  const {
+    options,
+    placeholder = 'Select an option',
+    label,
+    helperText,
+    error,
+    disabled,
+    size = 'md',
+    className,
+    id,
+    fullWidth = false,
+    searchable = false,
+    noResultsText = 'No results',
+  } = props;
+  const multiple = props.multiple === true;
+
   const componentId = useComponentId('dropdown', id);
   const labelId = label ? `${componentId}-label` : undefined;
   const helperId = helperText ? `${componentId}-help` : undefined;
+  const menuId = `${componentId}-menu`;
 
   const [isOpen, setIsOpen] = useState(false);
-  const [internalValue, setInternalValue] = useState(defaultValue);
+  const [internalValue, setInternalValue] = useState<DropdownValue[]>(() =>
+    toArray(props.defaultValue)
+  );
+  const [query, setQuery] = useState('');
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const fieldRef = useRef<HTMLButtonElement & HTMLInputElement>(null);
 
-  const currentValue = value !== undefined ? value : internalValue;
-  const selectedOption = options.find((opt) => opt.value === currentValue);
-  const activeOptionId = focusedIndex >= 0 ? `${componentId}-opt-${focusedIndex}` : undefined;
+  const isControlled = props.value !== undefined;
+  const selected = isControlled ? toArray(props.value) : internalValue;
+  const selectedText = options
+    .filter((option) => selected.includes(option.value))
+    .map((option) => option.label)
+    .join(', ');
 
-  const toggleDropdown = () => {
-    if (!disabled) {
-      const nextIsOpen = !isOpen;
-      setIsOpen(nextIsOpen);
+  const trimmedQuery = query.trim().toLowerCase();
+  const visibleOptions =
+    searchable && trimmedQuery
+      ? options.filter((option) => option.label.toLowerCase().includes(trimmedQuery))
+      : options;
+  const activeOptionId =
+    isOpen && focusedIndex >= 0 && focusedIndex < visibleOptions.length
+      ? `${componentId}-opt-${focusedIndex}`
+      : undefined;
 
-      if (nextIsOpen) {
-        if (focusedIndex === -1) {
-          const selectedIdx = options.findIndex((opt) => opt.value === currentValue);
-          setFocusedIndex(selectedIdx >= 0 ? selectedIdx : 0);
-        }
-      } else {
-        setFocusedIndex(-1);
+  const firstEnabled = (list: DropdownOption[] = visibleOptions) =>
+    list.findIndex((option) => !option.disabled);
+
+  const lastEnabled = () => {
+    for (let index = visibleOptions.length - 1; index >= 0; index -= 1) {
+      if (!visibleOptions[index].disabled) {
+        return index;
       }
     }
+
+    return -1;
   };
 
-  const handleOptionClick = (option: DropdownOption, index: number) => {
-    if (option.disabled) {
-      return;
-    }
-
-    if (value === undefined) {
-      setInternalValue(option.value);
-    }
-
-    onChange?.(option.value);
-    setIsOpen(false);
-    setFocusedIndex(index);
-    triggerRef.current?.focus();
-  };
-
-  const findNextEnabled = (from: number, direction: 1 | -1): number => {
-    let idx = from + direction;
-    while (idx >= 0 && idx < options.length) {
-      if (!options[idx].disabled) {
-        return idx;
+  const findNextEnabled = (from: number, direction: 1 | -1) => {
+    for (
+      let index = from + direction;
+      index >= 0 && index < visibleOptions.length;
+      index += direction
+    ) {
+      if (!visibleOptions[index].disabled) {
+        return index;
       }
-      idx += direction;
     }
 
     return from;
   };
 
-  const firstEnabled = () => {
-    const idx = options.findIndex((opt) => !opt.disabled);
+  /** Where the highlight starts on opening: the (first) selected option, else the first enabled one. */
+  const initialIndex = (list: DropdownOption[] = visibleOptions) => {
+    const selectedIndex = list.findIndex(
+      (option) => selected.includes(option.value) && !option.disabled
+    );
 
-    return idx >= 0 ? idx : 0;
+    return selectedIndex >= 0 ? selectedIndex : firstEnabled(list);
   };
 
-  const lastEnabled = () => {
-    let idx = options.length - 1;
-    while (idx >= 0 && options[idx].disabled) {
-      idx -= 1;
+  const open = () => {
+    if (disabled || isOpen) {
+      return;
+    }
+    setIsOpen(true);
+    setQuery('');
+    setFocusedIndex(initialIndex(options));
+  };
+
+  const close = () => {
+    setIsOpen(false);
+    setFocusedIndex(-1);
+    setQuery('');
+  };
+
+  const commit = (option: DropdownOption, index: number) => {
+    if (option.disabled) {
+      return;
     }
 
-    return idx >= 0 ? idx : options.length - 1;
+    if (props.multiple) {
+      const next = selected.includes(option.value)
+        ? selected.filter((value) => value !== option.value)
+        : [...selected, option.value];
+      if (!isControlled) {
+        setInternalValue(next);
+      }
+      props.onChange?.(next);
+      setFocusedIndex(index);
+    } else {
+      if (!isControlled) {
+        setInternalValue([option.value]);
+      }
+      props.onChange?.(option.value);
+      close();
+    }
+    fieldRef.current?.focus();
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+  const selectOrOpen = () => {
+    if (!isOpen) {
+      open();
+    } else if (focusedIndex >= 0 && focusedIndex < visibleOptions.length) {
+      commit(visibleOptions[focusedIndex], focusedIndex);
+    }
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (disabled) {
       return;
     }
@@ -101,58 +153,48 @@ export const Dropdown = ({
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
-        if (!isOpen) {
-          setIsOpen(true);
-          setFocusedIndex(options.findIndex((opt) => opt.value === currentValue) || 0);
+        if (isOpen) {
+          setFocusedIndex((previous) => findNextEnabled(previous, 1));
         } else {
-          setFocusedIndex((prev) => findNextEnabled(prev, 1));
+          open();
         }
         break;
       case 'ArrowUp':
         event.preventDefault();
-        if (!isOpen) {
-          setIsOpen(true);
-          setFocusedIndex(
-            options.findIndex((opt) => opt.value === currentValue) || options.length - 1
-          );
+        if (isOpen) {
+          setFocusedIndex((previous) => findNextEnabled(previous, -1));
         } else {
-          setFocusedIndex((prev) => findNextEnabled(prev, -1));
+          open();
+        }
+        break;
+      case ' ':
+        // In a search field a space is part of the search text.
+        if (!searchable) {
+          event.preventDefault();
+          selectOrOpen();
         }
         break;
       case 'Enter':
-      case ' ':
         event.preventDefault();
-        if (!isOpen) {
-          setIsOpen(true);
-          setFocusedIndex(options.findIndex((opt) => opt.value === currentValue) || 0);
-        } else if (focusedIndex >= 0) {
-          handleOptionClick(options[focusedIndex], focusedIndex);
-        }
+        selectOrOpen();
         break;
       case 'Escape':
         if (isOpen) {
           event.preventDefault();
-          setIsOpen(false);
-          setFocusedIndex(-1);
-          triggerRef.current?.focus();
+          close();
         }
         break;
       case 'Tab':
         if (isOpen) {
-          setIsOpen(false);
-          setFocusedIndex(-1);
+          close();
         }
         break;
       case 'Home':
-        if (isOpen) {
-          event.preventDefault();
-          setFocusedIndex(firstEnabled());
-        }
-        break;
       case 'End':
-        if (isOpen) {
+        // In a search field Home/End move the text cursor.
+        if (isOpen && !searchable) {
           event.preventDefault();
-          setFocusedIndex(lastEnabled());
+          setFocusedIndex(event.key === 'Home' ? firstEnabled() : lastEnabled());
         }
         break;
       default:
@@ -162,8 +204,9 @@ export const Dropdown = ({
 
   useEffect(() => {
     if (isOpen && focusedIndex >= 0) {
-      const element = document.getElementById(`${componentId}-opt-${focusedIndex}`);
-      element?.scrollIntoView({ block: 'nearest' });
+      document
+        .getElementById(`${componentId}-opt-${focusedIndex}`)
+        ?.scrollIntoView?.({ block: 'nearest' });
     }
   }, [focusedIndex, isOpen, componentId]);
 
@@ -172,6 +215,7 @@ export const Dropdown = ({
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
         setFocusedIndex(-1);
+        setQuery('');
       }
     };
 
@@ -181,6 +225,23 @@ export const Dropdown = ({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  const comboboxProps = {
+    id: componentId,
+    'aria-expanded': isOpen,
+    'aria-describedby': helperId,
+    'aria-invalid': error || undefined,
+    'aria-controls': isOpen ? menuId : undefined,
+    'aria-activedescendant': activeOptionId,
+    onKeyDown: handleKeyDown,
+    disabled,
+  };
+
+  const chevron = (
+    <span className={styles.icon} aria-hidden="true">
+      <ChevronDownIcon size={12} />
+    </span>
+  );
 
   return (
     <div
@@ -199,71 +260,113 @@ export const Dropdown = ({
         </label>
       )}
       <div className={styles.container}>
-        <button
-          id={componentId}
-          ref={triggerRef}
-          type="button"
-          className={classnames(styles.trigger, isOpen && styles.isOpen)}
-          onClick={toggleDropdown}
-          onKeyDown={handleKeyDown}
-          disabled={disabled}
-          aria-haspopup="listbox"
-          aria-expanded={isOpen}
-          aria-describedby={helperId}
-          aria-invalid={error || undefined}
-          aria-controls={isOpen ? `${componentId}-menu` : undefined}
-          aria-activedescendant={isOpen ? activeOptionId : undefined}
-        >
-          <span className={styles.selectedLabel}>
-            {selectedOption ? selectedOption.label : placeholder}
-          </span>
-          <span className={styles.icon} aria-hidden="true">
-            <ChevronDownIcon size={12} />
-          </span>
-        </button>
-
-        {isOpen && (
-          <ul
-            id={`${componentId}-menu`}
-            className={styles.menu}
-            role="listbox"
-            aria-labelledby={labelId ?? componentId}
+        {searchable ? (
+          <div
+            className={classnames(
+              styles.trigger,
+              styles.searchField,
+              isOpen && styles.isOpen,
+              disabled && styles.triggerDisabled
+            )}
+            onClick={() => {
+              if (!disabled) {
+                fieldRef.current?.focus();
+                open();
+              }
+            }}
           >
-            {options.map((option, index) => {
-              const isSelected = option.value === currentValue;
-              const isFocused = index === focusedIndex;
-
-              return (
-                <li
-                  key={option.value}
-                  id={`${componentId}-opt-${index}`}
-                  role="option"
-                  aria-selected={isSelected}
-                  className={classnames(
-                    styles.option,
-                    isSelected && styles.optionSelected,
-                    isFocused && styles.optionFocused,
-                    option.disabled && styles.optionDisabled
-                  )}
-                  onClick={() => handleOptionClick(option, index)}
-                  onMouseEnter={() => !option.disabled && setFocusedIndex(index)}
-                >
-                  {option.icon && (
-                    <span className={styles.optionIcon} aria-hidden="true">
-                      {option.icon}
-                    </span>
-                  )}
-                  <span className={styles.optionContent}>
-                    <span className={styles.optionLabel}>{option.label}</span>
-                    {option.description && (
-                      <span className={styles.optionDescription}>{option.description}</span>
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+            <input
+              {...comboboxProps}
+              ref={fieldRef}
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              autoComplete="off"
+              className={styles.searchInput}
+              value={isOpen ? query : selectedText}
+              placeholder={isOpen && selectedText ? selectedText : placeholder}
+              onChange={(event) => {
+                const nextQuery = event.target.value;
+                const term = nextQuery.trim().toLowerCase();
+                const matches = term
+                  ? options.filter((option) => option.label.toLowerCase().includes(term))
+                  : options;
+                setQuery(nextQuery);
+                setIsOpen(true);
+                setFocusedIndex(term ? firstEnabled(matches) : initialIndex(matches));
+              }}
+            />
+            {chevron}
+          </div>
+        ) : (
+          <button
+            {...comboboxProps}
+            ref={fieldRef}
+            type="button"
+            className={classnames(styles.trigger, isOpen && styles.isOpen)}
+            onClick={() => (isOpen ? close() : open())}
+            aria-haspopup="listbox"
+          >
+            <span className={styles.selectedLabel}>{selectedText || placeholder}</span>
+            {chevron}
+          </button>
         )}
+
+        {isOpen &&
+          (visibleOptions.length > 0 ? (
+            <ul
+              id={menuId}
+              className={styles.menu}
+              role="listbox"
+              aria-labelledby={labelId ?? componentId}
+              aria-multiselectable={multiple || undefined}
+            >
+              {visibleOptions.map((option, index) => {
+                const isSelected = selected.includes(option.value);
+
+                return (
+                  <li
+                    key={option.value}
+                    id={`${componentId}-opt-${index}`}
+                    role="option"
+                    aria-selected={isSelected}
+                    aria-disabled={option.disabled || undefined}
+                    className={classnames(
+                      styles.option,
+                      isSelected && styles.optionSelected,
+                      index === focusedIndex && styles.optionFocused,
+                      option.disabled && styles.optionDisabled
+                    )}
+                    // Keep focus in the field while clicking an option.
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => commit(option, index)}
+                    onMouseEnter={() => !option.disabled && setFocusedIndex(index)}
+                  >
+                    {multiple && (
+                      <span className={styles.check} aria-hidden="true">
+                        {isSelected && <CheckIcon size={14} />}
+                      </span>
+                    )}
+                    {option.icon && (
+                      <span className={styles.optionIcon} aria-hidden="true">
+                        {option.icon}
+                      </span>
+                    )}
+                    <span className={styles.optionContent}>
+                      <span className={styles.optionLabel}>{option.label}</span>
+                      {option.description && (
+                        <span className={styles.optionDescription}>{option.description}</span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <div id={menuId} className={styles.menu} role="status">
+              <p className={styles.noResults}>{noResultsText}</p>
+            </div>
+          ))}
       </div>
       {helperText && (
         <span id={helperId} className={classnames(styles.helperText, error && styles.errorText)}>
