@@ -10,7 +10,7 @@
 
 ### Features
 
-* **storybook:** add the Tharaday icon and brand theme ([1afe1bd](https://github.com/Wyrobowa/tharaday/commit/1afe1bde4ae37aef60b0cba4a3d2b99ec112544a)), closes [#637ab3](https://github.com/Wyrobowa/tharaday/issues/637ab3)
+* **storybook:** add the Tharaday icon and brand theme ([1afe1bd](https://github.com/Wyrobowa/tharaday/commit/1afe1bde4ae37aef60b0cba4a3d2b99ec112544a))
 * **storybook:** eared-tile Tharaday icon with gradient ([17e0960](https://github.com/Wyrobowa/tharaday/commit/17e09605232f5416a3eaf4aa0ae8323dcb811b97))
 * **storybook:** rounder Tharaday icon with ears set further in ([ffecca9](https://github.com/Wyrobowa/tharaday/commit/ffecca97e28283a63f225ef4c229407e7bdb7db1))
 * **storybook:** use a single smooth cat head for the Tharaday icon ([a3ecd1c](https://github.com/Wyrobowa/tharaday/commit/a3ecd1c89293cce0a4e12e19be7e61815d0b704b))
