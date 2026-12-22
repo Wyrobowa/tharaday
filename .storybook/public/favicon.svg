@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Tharaday</title>
-  <!-- Thales (front, round) and Faraday (behind, taller) -->
-  <g fill="#637ab3" stroke="#637ab3" stroke-width="3" stroke-linejoin="round">
-    <path d="M4 26 L14 32 Q19 30.5 24 32 L34 26 L34 42 A15 15 0 0 1 4 42 Z" />
-    <path d="M30 12 L39 19 Q45 17.5 51 19 L60 12 L60 32 C60 42 53 50 45 52 C37 50 30 42 30 32 Z" />
-  </g>
+  <path
+    d="M32 57 C17 57 7 49 7 37.5 C7 31 9.5 26 12.5 22.5 L11.2 9.5 Q11 6.5 13.6 7.8 L25 15.2 Q32 13 39 15.2 L50.4 7.8 Q53 6.5 52.8 9.5 L51.5 22.5 C54.5 26 57 31 57 37.5 C57 49 47 57 32 57 Z"
+    fill="#637ab3"
+  />
 </svg>
