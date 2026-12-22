@@ -108,3 +108,7 @@ export const IconOnly: Story = {
     </Box>
   ),
 };
+
+export const Loading: Story = {
+  args: { isLoading: true, children: 'Saving' },
+};

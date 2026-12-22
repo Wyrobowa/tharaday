@@ -10,7 +10,17 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   striped?: boolean;
   hoverable?: boolean;
   dense?: boolean;
+  /**
+   * Marks the table busy. An empty TableBody shows skeleton rows (first load);
+   * a TableBody with rows is dimmed instead (refreshing).
+   */
   isLoading?: boolean;
+  /** Skeleton rows on first load. */
+  loadingRows?: number;
+  /** Skeleton columns; counted from the header row when omitted. */
+  loadingColumns?: number;
+  /** Announced to screen readers while loading. */
+  loadingLabel?: string;
   caption?: string;
 }
 

@@ -15,6 +15,7 @@ const meta = {
     striped: { control: 'boolean' },
     hoverable: { control: 'boolean' },
     dense: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
   },
 } satisfies Meta<typeof Table>;
 
@@ -121,4 +122,61 @@ export const TanStackTableExample: Story = {
       </Table>
     );
   },
+};
+
+const UsersHeader = () => (
+  <TableHeader>
+    <TableRow>
+      <TableHead>Name</TableHead>
+      <TableHead>Email</TableHead>
+      <TableHead>Role</TableHead>
+      <TableHead>Status</TableHead>
+    </TableRow>
+  </TableHeader>
+);
+
+export const Loading: Story = {
+  name: 'Loading (first load)',
+  args: { isLoading: true, loadingRows: 4, loadingLabel: 'Loading users' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `isLoading` and no rows yet, the body shows skeleton rows matching the header. Screen readers hear the `loadingLabel` instead.',
+      },
+    },
+  },
+  render: (args) => (
+    <Table {...args}>
+      <UsersHeader />
+      <TableBody />
+    </Table>
+  ),
+};
+
+export const Refreshing: Story = {
+  args: { isLoading: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `isLoading` and rows already shown (sorting, paging, refetching), the rows stay and are dimmed, so the page doesn’t jump.',
+      },
+    },
+  },
+  render: (args) => (
+    <Table {...args}>
+      <UsersHeader />
+      <TableBody>
+        {data.slice(0, 3).map((row) => (
+          <TableRow key={row.id}>
+            <TableCell>{row.name}</TableCell>
+            <TableCell>{row.email}</TableCell>
+            <TableCell>{row.role}</TableCell>
+            <TableCell>{row.status}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
 };

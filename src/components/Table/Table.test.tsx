@@ -93,4 +93,75 @@ describe('Table', () => {
     );
     expect(screen.getByRole('cell', { name: 'Total' })).toBeInTheDocument();
   });
+
+  describe('loading', () => {
+    const LoadingTable = ({
+      rows = [] as string[],
+      ...props
+    }: { rows?: string[] } & React.ComponentProps<typeof Table>) => (
+      <Table caption="Users" {...props}>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Role</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((name) => (
+            <TableRow key={name}>
+              <TableCell>{name}</TableCell>
+              <TableCell>{name}@example.com</TableCell>
+              <TableCell>Admin</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    );
+
+    const skeletonRows = (container: HTMLElement) =>
+      container.querySelectorAll('tbody tr[data-state="skeleton"]');
+
+    it('shows skeleton rows matching the header when the body is empty', () => {
+      const { container } = render(<LoadingTable isLoading />);
+      const rows = skeletonRows(container);
+      expect(rows).toHaveLength(5);
+      expect(rows[0].querySelectorAll('td')).toHaveLength(3);
+    });
+
+    it('hides skeleton rows from screen readers and announces loading', () => {
+      render(<LoadingTable isLoading loadingLabel="Loading users" />);
+      expect(screen.getByRole('status')).toHaveTextContent('Loading users');
+      // Only the header row is exposed.
+      expect(screen.getAllByRole('row')).toHaveLength(1);
+    });
+
+    it('follows loadingRows and loadingColumns', () => {
+      const { container } = render(<LoadingTable isLoading loadingRows={2} loadingColumns={4} />);
+      const rows = skeletonRows(container);
+      expect(rows).toHaveLength(2);
+      expect(rows[0].querySelectorAll('td')).toHaveLength(4);
+    });
+
+    it('keeps existing rows while refreshing', () => {
+      const { container } = render(<LoadingTable isLoading rows={['Alice']} />);
+      expect(skeletonRows(container)).toHaveLength(0);
+      expect(screen.getByRole('cell', { name: 'Alice' })).toBeInTheDocument();
+      expect(screen.getByRole('table')).toHaveAttribute('aria-busy', 'true');
+    });
+
+    it('shows the data and clears the status once loaded', () => {
+      const { container, rerender } = render(<LoadingTable isLoading />);
+      rerender(<LoadingTable rows={['Alice', 'Bob']} />);
+      expect(skeletonRows(container)).toHaveLength(0);
+      expect(screen.getAllByRole('row')).toHaveLength(3);
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+      expect(screen.getByRole('table')).not.toHaveAttribute('aria-busy');
+    });
+
+    it('shows an empty body as is when not loading', () => {
+      const { container } = render(<LoadingTable />);
+      expect(skeletonRows(container)).toHaveLength(0);
+    });
+  });
 });

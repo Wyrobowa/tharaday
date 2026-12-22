@@ -1,0 +1,57 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ButtonStories from '../src/components/Button/Button.stories.tsx';
+import * as LoaderStories from '../src/components/Loader/Loader.stories.tsx';
+import * as ProgressBarStories from '../src/components/ProgressBar/ProgressBar.stories.tsx';
+import * as SkeletonStories from '../src/components/Skeleton/Skeleton.stories.tsx';
+import * as TableStories from '../src/components/Table/Table.stories.tsx';
+
+<Meta title="Patterns/Loading" />
+
+# Loading
+
+Pick the indicator by **what is loading** and **whether you know how long it takes**.
+
+- **A page or section whose layout you know:** [Skeleton](?path=/docs/components-skeleton--docs) shaped like the content.
+- **A table's first load:** `Table isLoading`, which shows skeleton rows matching the header.
+- **A table refreshing** (sort, page, refetch): `Table isLoading` with rows already shown, which dims them, so nothing jumps.
+- **An action the user just started:** `Button isLoading`.
+- **No known layout, or a short wait:** [Loader](?path=/docs/components-loader--docs).
+- **Progress you can measure** (upload, import): [ProgressBar](?path=/docs/components-progressbar--docs) with a value.
+
+## Content you can predict: Skeleton
+
+A skeleton keeps the layout steady, so nothing moves when the real content arrives. Match the shape: text lines for text, a circle for an avatar.
+
+<Canvas of={SkeletonStories.Combined} />
+
+## Tables
+
+The first load shows skeleton rows matching the header. Once there are rows, loading again keeps them and dims them, so sorting or paging doesn't flash the table empty.
+
+<Canvas of={TableStories.Loading} />
+
+<Canvas of={TableStories.Refreshing} />
+
+## After an action: Button
+
+Show the wait on the control that started it. The button keeps its size, so the layout doesn't shift.
+
+<Canvas of={ButtonStories.Loading} />
+
+## Unknown shape or a short wait: Loader
+
+<Canvas of={LoaderStories.Default} />
+
+## Measurable progress: ProgressBar
+
+When you know how far along it is, say so.
+
+<Canvas of={ProgressBarStories.Default} />
+
+## Accessibility
+
+- Mark the region busy (`aria-busy`) and tell screen readers in words — `Table` does both, using `loadingLabel`.
+- Keep skeletons and spinners hidden from screen readers: they are decoration. `Skeleton` is `aria-hidden` by default.
+- Don't move focus while loading, and don't announce every refresh.
+- Skeleton animation respects `prefers-reduced-motion`.

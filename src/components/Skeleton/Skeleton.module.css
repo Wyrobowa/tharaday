@@ -69,3 +69,12 @@
     transform: translateX(100%);
   }
 }
+
+/* No pulsing or shimmer for people who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .wave,
+  .wave::after {
+    animation: none;
+  }
+}
