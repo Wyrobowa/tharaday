@@ -10,7 +10,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ['Introduction', 'Components', 'Layouts'],
+        order: ['Introduction', 'Foundations', 'Components', 'Layouts'],
       },
     },
     controls: {

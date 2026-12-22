@@ -40,17 +40,6 @@
 }
 
 /* Double class increases specificity to (0,2,0) — wins over Button's single-class size rules */
-.closeButton.closeButton {
-  padding: 0;
-  width: var(--ds-space-8);
-  height: var(--ds-space-8);
-  font-size: var(--ds-font-size-lg);
-  font-weight: var(--ds-font-weight-semibold);
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 .content {
   padding: var(--ds-space-6);

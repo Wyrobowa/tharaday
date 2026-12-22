@@ -30,9 +30,6 @@
   flex-shrink: 0;
   margin-top: calc(var(--ds-space-1) * -1);
   margin-right: calc(var(--ds-space-2) * -1);
-  padding: 0;
-  width: var(--ds-space-6);
-  height: var(--ds-space-6);
   opacity: 0.6;
 }
 

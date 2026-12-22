@@ -1,5 +1,6 @@
 import classnames from 'classnames';
 
+import { CloseIcon } from '../../icons/icons.tsx';
 import { Button } from '../Button/Button.tsx';
 import styles from './Notification.module.css';
 import type { NotificationProps } from './Notification.types.ts';
@@ -25,16 +26,8 @@ export const Notification = ({
           onClick={onClose}
           className={styles.closeButton}
           aria-label="Close notification"
-        >
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-            <path
-              d="M1 1L9 9M9 1L1 9"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-        </Button>
+          icon={<CloseIcon size={10} />}
+        />
       )}
     </div>
   );

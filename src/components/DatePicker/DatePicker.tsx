@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 
 import { useClickOutside } from '../../hooks/useClickOutside.ts';
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons/icons.tsx';
 import styles from './DatePicker.module.css';
 import type { DatePickerProps } from './DatePicker.types.ts';
 
@@ -137,27 +138,7 @@ export const DatePicker = ({
         <span className={classnames(styles.triggerText, !value && styles.placeholder)}>
           {value ? formatDate(value) : placeholder}
         </span>
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          fill="none"
-          aria-hidden="true"
-          className={styles.calendarIcon}
-        >
-          <rect
-            x="1"
-            y="2"
-            width="12"
-            height="11"
-            rx="1.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <path d="M1 5.5H13" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M4.5 1V3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M9.5 1V3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+        <CalendarIcon size={14} className={styles.calendarIcon} />
       </button>
 
       {isOpen && (
@@ -175,15 +156,7 @@ export const DatePicker = ({
               onClick={prevMonth}
               aria-label="Previous month"
             >
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path
-                  d="M6.5 2L3.5 5L6.5 8"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ChevronLeftIcon size={10} />
             </button>
             <span className={styles.monthYear}>
               {MONTHS[viewMonth]} {viewYear}
@@ -194,15 +167,7 @@ export const DatePicker = ({
               onClick={nextMonth}
               aria-label="Next month"
             >
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path
-                  d="M3.5 2L6.5 5L3.5 8"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ChevronRightIcon size={10} />
             </button>
           </div>
 

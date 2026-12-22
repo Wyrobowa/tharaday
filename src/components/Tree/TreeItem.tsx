@@ -2,6 +2,7 @@ import classnames from 'classnames';
 import type { FocusEvent, KeyboardEvent, MouseEvent } from 'react';
 import { useRef, useState } from 'react';
 
+import { ChevronDownIcon, ChevronRightIcon } from '../../icons/icons.tsx';
 import styles from './TreeItem.module.css';
 import type { TreeItemProps } from './TreeItem.types.ts';
 
@@ -111,35 +112,9 @@ export const TreeItem = ({
     }
   };
 
-  const defaultExpandIcon = (
-    <svg
-      width="10"
-      height="10"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="9 18 15 12 9 6" />
-    </svg>
-  );
+  const defaultExpandIcon = <ChevronRightIcon size={10} />;
 
-  const defaultCollapseIcon = (
-    <svg
-      width="10"
-      height="10"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
+  const defaultCollapseIcon = <ChevronDownIcon size={10} />;
 
   const renderLeafContent = () => {
     if (data === undefined) {

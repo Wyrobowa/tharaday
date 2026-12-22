@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { CloseIcon, PlusIcon, SearchIcon } from '../../icons/icons.tsx';
 import { Box } from '../Box/Box.tsx';
 import { Button } from './Button.tsx';
 
@@ -88,6 +89,22 @@ export const All: Story = {
           </Box>
         </Box>
       ))}
+    </Box>
+  ),
+};
+
+export const WithIcon: Story = {
+  args: { children: 'Add item', icon: <PlusIcon />, variant: 'solid' },
+};
+
+export const IconOnly: Story = {
+  render: () => (
+    <Box display="flex" gap={3} alignItems="center">
+      <Button icon={<CloseIcon />} aria-label="Close" size="xs" variant="subtle" />
+      <Button icon={<SearchIcon />} aria-label="Search" size="sm" />
+      <Button icon={<PlusIcon />} aria-label="Add" variant="solid" />
+      <Button icon={<PlusIcon />} aria-label="Add" size="lg" variant="solid" intent="success" />
+      <Button icon={<PlusIcon />} aria-label="Adding" variant="solid" isLoading />
     </Box>
   ),
 };
