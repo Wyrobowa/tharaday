@@ -13,4 +13,4 @@ export interface TreeProps extends HTMLAttributes<HTMLDivElement> {
   collapseIcon?: ReactNode;
 }
 
-export * from './TreeItem.types';
+export * from './TreeItem.types.ts';

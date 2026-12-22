@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import type { BoxMargin, BoxPadding } from '../Box/Box.types';
+import type { BoxMargin, BoxPadding } from '../Box/Box.types.ts';
 
 export type ListVariant = 'unordered' | 'ordered' | 'none';
 
@@ -43,4 +43,4 @@ export interface ListProps extends HTMLAttributes<HTMLUListElement | HTMLOListEl
   paddingRight?: BoxPadding;
 }
 
-export * from './ListItem.types';
+export * from './ListItem.types.ts';

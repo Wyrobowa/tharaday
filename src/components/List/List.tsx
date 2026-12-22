@@ -1,10 +1,10 @@
 import classnames from 'classnames';
 import type { CSSProperties } from 'react';
 
-import { getSpacingStyles } from '../Box/helpers/getSpacingStyles';
+import { getSpacingStyles } from '../Box/helpers/getSpacingStyles.ts';
 import styles from './List.module.css';
-import type { ListProps } from './List.types';
-import { ListItem } from './ListItem';
+import type { ListProps } from './List.types.ts';
+import { ListItem } from './ListItem.tsx';
 
 export const List = ({
   children,

@@ -22,6 +22,8 @@
 npm install tharaday
 ```
 
+Works with React 18 and 19.
+
 ## Use
 
 Import the styles once at your app root, then use the components.

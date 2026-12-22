@@ -3,8 +3,8 @@ import type { KeyboardEvent } from 'react';
 import { useEffect, useRef } from 'react';
 
 import styles from './Tree.module.css';
-import type { TreeProps } from './Tree.types';
-import { TreeItem } from './TreeItem';
+import type { TreeProps } from './Tree.types.ts';
+import { TreeItem } from './TreeItem.tsx';
 
 export const Tree = ({
   data,
