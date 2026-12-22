@@ -60,4 +60,79 @@ describe('NavBar', () => {
     render(<NavBar items={items} />);
     expect(screen.getByRole('button', { name: 'Contact' })).toBeDisabled();
   });
+
+  describe('links', () => {
+    const linkItems = [
+      { id: 'home', label: 'Home', href: '/' },
+      { id: 'docs', label: 'Docs', href: '/docs' },
+      { id: 'beta', label: 'Beta', href: '/beta', disabled: true },
+    ];
+
+    it('renders items with href as links', () => {
+      render(<NavBar items={linkItems} activeId="docs" />);
+      expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+      expect(screen.getByRole('link', { name: 'Docs' })).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('still calls onItemClick for links', async () => {
+      const onItemClick = vi.fn();
+      render(<NavBar items={linkItems} onItemClick={onItemClick} />);
+      const link = screen.getByRole('link', { name: 'Docs' });
+      link.addEventListener('click', (event) => event.preventDefault());
+      await userEvent.click(link);
+      expect(onItemClick).toHaveBeenCalledWith('docs', linkItems[1]);
+    });
+
+    it('renders a disabled item with href as a disabled button, not a link', () => {
+      render(<NavBar items={linkItems} />);
+      expect(screen.queryByRole('link', { name: 'Beta' })).toBeNull();
+      expect(screen.getByRole('button', { name: 'Beta' })).toBeDisabled();
+    });
+
+    it('moves through links with Tab and Shift+Tab', async () => {
+      render(<NavBar items={linkItems} />);
+      await userEvent.tab();
+      expect(screen.getByRole('link', { name: 'Home' })).toHaveFocus();
+      await userEvent.tab();
+      expect(screen.getByRole('link', { name: 'Docs' })).toHaveFocus();
+      await userEvent.tab({ shift: true });
+      expect(screen.getByRole('link', { name: 'Home' })).toHaveFocus();
+    });
+  });
+
+  describe('vertical', () => {
+    it('exposes its orientation', () => {
+      render(<NavBar items={items} orientation="vertical" aria-label="Sidebar" />);
+      expect(screen.getByRole('navigation', { name: 'Sidebar' })).toHaveAttribute(
+        'data-orientation',
+        'vertical'
+      );
+    });
+
+    it('is horizontal by default', () => {
+      render(<NavBar items={items} />);
+      expect(screen.getByRole('navigation')).toHaveAttribute('data-orientation', 'horizontal');
+    });
+
+    it('names two navs apart', () => {
+      render(
+        <>
+          <NavBar items={items} aria-label="Main" />
+          <NavBar items={items} orientation="vertical" aria-label="Section" />
+        </>
+      );
+      expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
+      expect(screen.getByRole('navigation', { name: 'Section' })).toBeInTheDocument();
+    });
+
+    it('shows item icons without adding to the name', () => {
+      render(
+        <NavBar
+          orientation="vertical"
+          items={[{ id: 'home', label: 'Home', icon: <svg data-icon="home" /> }]}
+        />
+      );
+      expect(screen.getByRole('button', { name: 'Home' })).toBeInTheDocument();
+    });
+  });
 });

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
+import { CalendarIcon, FileIcon, SearchIcon, UploadIcon } from '../../icons/icons.tsx';
 import { Button } from '../Button/Button.tsx';
 import { NavBar } from './NavBar.tsx';
 
@@ -51,5 +52,53 @@ export const Simple: Story = {
   args: {
     items: defaultItems,
     activeId: 'services',
+  },
+};
+
+const sidebarItems = [
+  { id: 'files', label: 'Files', icon: <FileIcon size={16} /> },
+  { id: 'uploads', label: 'Uploads', icon: <UploadIcon size={16} /> },
+  { id: 'calendar', label: 'Calendar', icon: <CalendarIcon size={16} /> },
+  { id: 'search', label: 'Search', icon: <SearchIcon size={16} />, disabled: true },
+];
+
+export const Vertical: Story = {
+  name: 'Vertical (sidebar)',
+  args: {
+    orientation: 'vertical',
+    'aria-label': 'Sidebar',
+    items: sidebarItems,
+    activeId: 'uploads',
+    logo: <strong>Tharaday</strong>,
+    actions: (
+      <Button variant="outline" size="sm">
+        Settings
+      </Button>
+    ),
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ display: 'flex', height: '28rem', width: '15rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Links: Story = {
+  args: {
+    items: [
+      { id: 'home', label: 'Home', href: '#home' },
+      { id: 'docs', label: 'Docs', href: '#docs' },
+      { id: 'blog', label: 'Blog', href: '#blog' },
+    ],
+    activeId: 'docs',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Items with `href` render as links; `activeId` sets `aria-current="page"`.',
+      },
+    },
   },
 };
