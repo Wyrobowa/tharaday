@@ -3,7 +3,7 @@ import type { FocusEvent, KeyboardEvent, MouseEvent } from 'react';
 import { useRef, useState } from 'react';
 
 import styles from './TreeItem.module.css';
-import type { TreeItemProps } from './TreeItem.types';
+import type { TreeItemProps } from './TreeItem.types.ts';
 
 function focusTreeItem(item: HTMLElement) {
   const tree = item.closest('[role="tree"]');

@@ -6,6 +6,9 @@ export default defineConfig({
   plugins: [
     dts({
       include: ['src'],
+      exclude: ['src/**/*.stories.tsx', 'src/**/*.test.ts', 'src/**/*.test.tsx', 'src/test'],
+      // Pin the output layout (dist/index.d.ts); v5.1 changed the default.
+      entryRoot: 'src',
       tsconfigPath: './tsconfig.app.json',
     }),
   ],
