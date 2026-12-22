@@ -8,6 +8,11 @@ const preview: Preview = {
     a11y: {
       disable: false,
     },
+    options: {
+      storySort: {
+        order: ['Introduction', 'Components', 'Layouts'],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
