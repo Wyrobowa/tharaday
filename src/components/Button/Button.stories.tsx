@@ -78,7 +78,7 @@ export const All: Story = {
           </Box>
           <Box display="flex" flexWrap="wrap" gap={4}>
             {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map((intent) => (
-              <Box key={intent} display="flex" gap={2} alignItems="center">
+              <Box key={intent} display="flex" gap={2} alignItems="center" flexWrap="wrap">
                 {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
                   <Button key={size} variant={variant} intent={intent} size={size}>
                     Button
@@ -99,7 +99,7 @@ export const WithIcon: Story = {
 
 export const IconOnly: Story = {
   render: () => (
-    <Box display="flex" gap={3} alignItems="center">
+    <Box display="flex" gap={3} alignItems="center" flexWrap="wrap">
       <Button icon={<CloseIcon />} aria-label="Close" size="xs" variant="subtle" />
       <Button icon={<SearchIcon />} aria-label="Search" size="sm" />
       <Button icon={<PlusIcon />} aria-label="Add" variant="solid" />

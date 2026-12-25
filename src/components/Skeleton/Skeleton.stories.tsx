@@ -33,7 +33,7 @@ export const Circular: Story = {
 
 export const Text: Story = {
   render: () => (
-    <Box width="300px">
+    <Box width="300px" maxWidth="100%">
       <Skeleton variant="text" width="100%" />
       <Skeleton variant="text" width="80%" />
       <Skeleton variant="text" width="60%" />
@@ -43,7 +43,7 @@ export const Text: Story = {
 
 export const Combined: Story = {
   render: () => (
-    <Box display="flex" gap={4} width="300px">
+    <Box display="flex" gap={4} width="300px" maxWidth="100%">
       <Skeleton variant="circular" width={40} height={40} />
       <Box flex={1}>
         <Skeleton variant="text" width="100%" />

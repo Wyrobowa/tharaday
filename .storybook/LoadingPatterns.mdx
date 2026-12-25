@@ -51,7 +51,7 @@ When you know how far along it is, say so.
 
 ## Accessibility
 
-- Mark the region busy (`aria-busy`) and tell screen readers in words — `Table` does both, using `loadingLabel`.
-- Keep skeletons and spinners hidden from screen readers: they are decoration. `Skeleton` is `aria-hidden` by default.
+- Mark the region busy (`aria-busy`) and tell screen readers in words. `Table` does both, using `loadingLabel`; `Loader` says its `label`, "Loading" unless you change it.
+- `Skeleton` and the spinner in a `Button` are hidden from screen readers: they are decoration. A loading button is announced as busy and keeps focus.
 - Don't move focus while loading, and don't announce every refresh.
-- Skeleton animation respects `prefers-reduced-motion`.
+- With `prefers-reduced-motion`, spinners fade instead of turning and skeletons stay still.

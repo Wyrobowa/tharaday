@@ -7,6 +7,7 @@
 
 .tabList {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--ds-space-4);
   margin: 0;
   padding: 0;
@@ -66,6 +67,10 @@
 .pillItem.active {
   background-color: var(--ds-surface-0);
   color: var(--ds-text-1);
+}
+
+/* Leaves the focus ring alone, which is a shadow too. */
+.pillItem.active:not(:focus-visible) {
   box-shadow: var(--ds-shadow-sm);
 }
 

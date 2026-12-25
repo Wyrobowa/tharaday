@@ -69,7 +69,7 @@ export const All: Story = {
     children: '',
   },
   render: () => (
-    <Box display="flex" flexDirection="column" gap={4} width="500px">
+    <Box display="flex" flexDirection="column" gap={4} width="500px" maxWidth="100%">
       {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map((intent) => (
         <Notification key={intent} intent={intent} title={intent.toUpperCase()}>
           This is a {intent} notification with title and description.

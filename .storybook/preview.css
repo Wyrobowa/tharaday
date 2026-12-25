@@ -3,3 +3,10 @@
   background-color: var(--ds-surface-0);
   color: var(--ds-text-1);
 }
+
+/* Lets examples shrink on small screens and at high zoom. */
+#storybook-root {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}

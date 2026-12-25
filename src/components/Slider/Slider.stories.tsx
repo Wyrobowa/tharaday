@@ -44,7 +44,7 @@ export const Disabled: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <Box display="flex" flexDirection="column" gap={4} width="320px">
+    <Box display="flex" flexDirection="column" gap={4} width="320px" maxWidth="100%">
       <Slider size="sm" min={0} max={100} defaultValue={20} label="Small" showValue />
       <Slider size="md" min={0} max={100} defaultValue={50} label="Medium" showValue />
       <Slider size="lg" min={0} max={100} defaultValue={80} label="Large" showValue />
@@ -54,7 +54,7 @@ export const Sizes: Story = {
 
 export const FullWidth: Story = {
   render: () => (
-    <Box width="420px">
+    <Box width="420px" maxWidth="100%">
       <Slider
         min={0}
         max={200}
@@ -93,7 +93,7 @@ export const WithInputs: Story = {
     fullWidth: true,
   },
   render: (args) => (
-    <Box width="420px">
+    <Box width="420px" maxWidth="100%">
       <Slider {...args} />
     </Box>
   ),

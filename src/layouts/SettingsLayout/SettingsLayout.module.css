@@ -33,6 +33,7 @@
 
 .content {
   flex-grow: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-6);
@@ -41,4 +42,15 @@
 /* Focused only by the skip link; the whole page needs no ring. */
 .main:focus {
   outline: none;
+}
+
+@media (max-width: 40rem) {
+  .layoutBody {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
 }

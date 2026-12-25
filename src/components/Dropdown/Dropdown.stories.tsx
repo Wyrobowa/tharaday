@@ -103,7 +103,7 @@ export const FullWidth: Story = {
     fullWidth: true,
   },
   render: (args) => (
-    <div style={{ width: '400px' }}>
+    <div style={{ width: '400px', maxWidth: '100%' }}>
       <Dropdown {...args} />
     </div>
   ),

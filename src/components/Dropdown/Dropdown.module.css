@@ -4,6 +4,7 @@
   gap: var(--ds-space-1);
   font-family: var(--ds-font-family-base);
   width: fit-content;
+  max-width: 100%;
 }
 
 .fullWidth {
@@ -25,6 +26,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ds-space-2);
+  box-sizing: border-box;
   width: 100%;
   padding: var(--ds-space-2) var(--ds-space-3);
   background-color: var(--ds-surface-0);

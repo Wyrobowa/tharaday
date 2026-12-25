@@ -10,6 +10,7 @@ import {
 
 import { useClickOutside } from '../../hooks/useClickOutside.ts';
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { useKeepInView } from '../../hooks/useKeepInView.ts';
 import styles from './Popover.module.css';
 import type { PopoverProps } from './Popover.types.ts';
 
@@ -31,6 +32,7 @@ export const Popover = ({
   const componentId = useComponentId('popover', id);
   const contentId = `${componentId}-content`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const triggerId = isValidElement(trigger)
     ? ((trigger as ReactElement<{ id?: string }>).props.id ?? `${componentId}-trigger`)
     : undefined;
@@ -51,6 +53,7 @@ export const Popover = ({
   };
 
   useClickOutside(rootRef, close, isOpen);
+  useKeepInView(contentRef, isOpen);
 
   const triggerElement = isValidElement(trigger)
     ? cloneElement(trigger as ReactElement<Record<string, unknown>>, {
@@ -72,6 +75,7 @@ export const Popover = ({
     <div ref={rootRef} className={classnames(styles.root, className)}>
       <div className={styles.trigger}>{triggerElement}</div>
       <div
+        ref={contentRef}
         id={contentId}
         role={role}
         aria-labelledby={labelledBy ?? triggerId}

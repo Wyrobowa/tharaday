@@ -1,6 +1,6 @@
 // Design system styles (foundation -> theme refs -> semantics)
 import '../src/styles/ds.css';
-import './docs.css';
+import './preview.css';
 
 import type { Preview } from '@storybook/react-vite';
 

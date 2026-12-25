@@ -155,7 +155,7 @@ export const NoWrap: Story = {
     noWrap: true,
   },
   render: (args) => (
-    <Box width="200px" border padding={2}>
+    <Box width="200px" maxWidth="100%" border padding={2}>
       <Text {...args} />
     </Box>
   ),

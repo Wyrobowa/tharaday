@@ -89,7 +89,7 @@ export const Gallery: Story = {
           <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>
             Size: {size}
           </Box>
-          <Box display="flex" gap={4}>
+          <Box display="flex" flexWrap="wrap" gap={4}>
             <RadioButton size={size} name={`radio-${size}`} label="Default" />
             <RadioButton size={size} name={`radio-${size}`} label="Checked" defaultChecked />
             <RadioButton

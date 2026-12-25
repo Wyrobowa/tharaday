@@ -53,7 +53,7 @@ export const Vertical: Story = {
     orientation: 'vertical',
   },
   render: (args) => (
-    <Box width="360px">
+    <Box width="360px" maxWidth="100%">
       <Stepper {...args} />
     </Box>
   ),
@@ -76,7 +76,7 @@ export const Clickable: Story = {
     currentStep: 0,
   },
   render: (args) => (
-    <Box width="520px">
+    <Box width="520px" maxWidth="100%">
       <Stepper
         {...args}
         onStepClick={(step) => {

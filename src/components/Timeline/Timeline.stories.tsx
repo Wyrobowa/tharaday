@@ -50,7 +50,7 @@ The marker colour (\`intent\`) is decoration — say what happened in the title 
   },
   decorators: [
     (Story) => (
-      <div style={{ width: '22rem' }}>
+      <div style={{ width: '22rem', maxWidth: '100%' }}>
         <Story />
       </div>
     ),

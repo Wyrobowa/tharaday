@@ -31,13 +31,7 @@
   margin-bottom: 0;
 }
 
-.ghost .heading {
-  margin: 0;
-  font: inherit;
-}
-
-.header {
-  color: var(--ds-text-1);
+.ghost .header {
   background-color: transparent;
 }
 
@@ -74,35 +68,17 @@
 }
 
 /* Sizes */
-.sm .heading {
-  margin: 0;
-  font: inherit;
-}
-
-.header {
-  color: var(--ds-text-1);
+.sm .header {
   padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-font-size-xs);
 }
 
-.md .heading {
-  margin: 0;
-  font: inherit;
-}
-
-.header {
-  color: var(--ds-text-1);
+.md .header {
   padding: var(--ds-space-4) var(--ds-space-5);
   font-size: var(--ds-font-size-sm);
 }
 
-.lg .heading {
-  margin: 0;
-  font: inherit;
-}
-
-.header {
-  color: var(--ds-text-1);
+.lg .header {
   padding: var(--ds-space-5) var(--ds-space-6);
   font-size: var(--ds-font-size-base);
 }
@@ -113,6 +89,7 @@
 
 .header:focus-visible {
   outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
+  outline-offset: -2px; /* the root clips what is outside */
   box-shadow:
     inset 0 0 0 2px var(--ds-ring-offset),
     inset 0 0 0 4px var(--ds-ring);

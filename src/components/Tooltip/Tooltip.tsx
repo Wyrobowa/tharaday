@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { useKeepInView } from '../../hooks/useKeepInView.ts';
 import styles from './Tooltip.module.css';
 import type { TooltipProps } from './Tooltip.types.ts';
 
@@ -25,6 +26,9 @@ export const Tooltip = ({
   const timeoutRef = useRef<number | null>(null);
   const componentId = useComponentId('tooltip', id);
   const tooltipId = `${componentId}-content`;
+  const tooltipRef = useRef<HTMLDivElement>(null);
+
+  useKeepInView(tooltipRef, isVisible);
 
   const showTooltip = () => {
     timeoutRef.current = window.setTimeout(() => {
@@ -86,6 +90,7 @@ export const Tooltip = ({
     >
       <div className={styles.trigger}>{trigger}</div>
       <div
+        ref={tooltipRef}
         className={classnames(styles.tooltip, styles[position], styles[variant])}
         data-state={isVisible ? 'visible' : 'hidden'}
         id={tooltipId}
