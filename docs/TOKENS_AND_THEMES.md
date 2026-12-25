@@ -18,7 +18,7 @@ Edit `src/styles/semantic.css` to map the base scales to semantic usage:
 
 - Surface/background levels
 - Text and icon colors
-- Border and focus rings
+- Border and focus rings. `--ds-border-control` draws the edges of fields and controls and needs at least 3:1 contrast with the surface behind it
 - Intent (success, warning, danger)
 
 ## Themes
@@ -31,6 +31,8 @@ Theme values live in `src/styles/themes/`:
 - `retro-dark.css`
 - `sanzo-152-light.css`
 - `sanzo-152-dark.css`
+
+`src/styles/themes.browser.test.ts` checks that each theme's colors meet WCAG AA contrast; add new themes to its list.
 
 You can add more themes and swap them by setting a `data-theme` attribute.
 

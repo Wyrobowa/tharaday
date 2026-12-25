@@ -7,7 +7,7 @@ import type { AuthLayoutProps } from './AuthLayout.types.tsx';
 
 export const AuthLayout = ({ logo, title, description, children, className }: AuthLayoutProps) => {
   return (
-    <Box className={classnames(styles.root, className)}>
+    <Box as="main" className={classnames(styles.root, className)}>
       <Box className={styles.card}>
         <Box className={styles.header}>
           {logo && <Box className={styles.logo}>{logo}</Box>}

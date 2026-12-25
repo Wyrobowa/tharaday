@@ -1,5 +1,4 @@
 import classnames from 'classnames';
-import type { KeyboardEvent } from 'react';
 
 import { CloseIcon } from '../../icons/icons.tsx';
 import styles from './Tag.module.css';
@@ -18,12 +17,16 @@ export const Tag = ({
 }: TagProps) => {
   const isClickable = !!onClick && !disabled;
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLSpanElement>) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onClick?.();
-    }
-  };
+  const content = (
+    <>
+      {icon && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
+      )}
+      <span className={styles.label}>{label}</span>
+    </>
+  );
 
   return (
     <span
@@ -35,27 +38,22 @@ export const Tag = ({
         disabled && styles.disabled,
         className
       )}
-      onClick={isClickable ? onClick : undefined}
-      role={isClickable ? 'button' : undefined}
-      tabIndex={isClickable ? 0 : undefined}
       aria-disabled={disabled || undefined}
-      onKeyDown={isClickable ? handleKeyDown : undefined}
       {...props}
     >
-      {icon && (
-        <span className={styles.icon} aria-hidden="true">
-          {icon}
-        </span>
+      {/* A button beside the remove button, never around it. */}
+      {isClickable ? (
+        <button type="button" className={styles.action} onClick={() => onClick()}>
+          {content}
+        </button>
+      ) : (
+        content
       )}
-      <span className={styles.label}>{label}</span>
       {onRemove && (
         <button
           type="button"
           className={styles.removeButton}
-          onClick={(e) => {
-            e.stopPropagation();
-            onRemove();
-          }}
+          onClick={() => onRemove()}
           aria-label={`Remove ${label}`}
           disabled={disabled}
           tabIndex={disabled ? -1 : 0}

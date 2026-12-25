@@ -8,9 +8,11 @@ describe('Loader', () => {
     expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
-  it('has aria-label="Loading"', () => {
-    render(<Loader />);
-    expect(screen.getByRole('status')).toHaveAttribute('aria-label', 'Loading');
+  it('says what is happening', () => {
+    const { rerender } = render(<Loader />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading');
+    rerender(<Loader label="Saving" />);
+    expect(screen.getByRole('status')).toHaveTextContent('Saving');
   });
 
   it('applies md size class by default', () => {

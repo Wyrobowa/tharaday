@@ -15,6 +15,8 @@ interface DropdownBaseProps {
   options: DropdownOption[];
   placeholder?: string;
   label?: string;
+  /** Names the field when there is no visible `label`. */
+  'aria-label'?: string;
   helperText?: string;
   error?: boolean;
   disabled?: boolean;

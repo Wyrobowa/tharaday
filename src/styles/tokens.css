@@ -64,3 +64,11 @@
   --ds-transition-fast: 150ms ease;
   --ds-transition-base: 250ms ease;
 }
+
+/* Every component transition uses these, so this turns them all off. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-transition-fast: 0ms;
+    --ds-transition-base: 0ms;
+  }
+}

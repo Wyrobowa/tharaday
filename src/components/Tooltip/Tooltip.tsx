@@ -2,8 +2,8 @@ import classnames from 'classnames';
 import {
   cloneElement,
   isValidElement,
-  type KeyboardEvent,
   type ReactElement,
+  useEffect,
   useRef,
   useState,
 } from 'react';
@@ -39,11 +39,29 @@ export const Tooltip = ({
     setIsVisible(false);
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') {
-      hideTooltip();
+  // On the document, so Escape also works when the tooltip was opened by hovering.
+  useEffect(() => {
+    if (!isVisible) {
+      return;
     }
-  };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsVisible(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isVisible]);
+
+  useEffect(
+    () => () => {
+      if (timeoutRef.current) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    },
+    []
+  );
 
   const trigger = isValidElement(children)
     ? (() => {
@@ -65,7 +83,6 @@ export const Tooltip = ({
       onMouseLeave={hideTooltip}
       onFocus={showTooltip}
       onBlur={hideTooltip}
-      onKeyDown={handleKeyDown}
     >
       <div className={styles.trigger}>{trigger}</div>
       <div

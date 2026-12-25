@@ -19,6 +19,11 @@
 .choice {
   position: relative;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* At least a 24px target at every size (WCAG 2.5.8) */
+  min-width: 1.5rem;
+  min-height: 1.5rem;
   border-radius: var(--ds-radius-sm);
   cursor: pointer;
 }
@@ -37,6 +42,7 @@
 }
 
 .choice:has(.input:focus-visible) {
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);
@@ -53,9 +59,9 @@
   flex-shrink: 0;
 }
 
-/* Empty stars still need about 3:1 contrast to be seen (WCAG 1.4.11). */
+/* Empty stars still need 3:1 contrast to be seen (WCAG 1.4.11). */
 .empty {
-  color: var(--ds-text-disabled);
+  color: var(--ds-border-control);
 }
 
 .fill {
@@ -64,4 +70,14 @@
   display: flex;
   overflow: hidden;
   color: var(--ds-warning);
+}
+
+@media (forced-colors: active) {
+  .empty {
+    color: GrayText;
+  }
+
+  .fill {
+    color: Highlight;
+  }
 }

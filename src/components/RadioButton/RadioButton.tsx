@@ -1,6 +1,7 @@
 import classnames from 'classnames';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { mergeIds } from '../../utils/mergeIds.ts';
 import styles from './RadioButton.module.css';
 import type { RadioButtonProps } from './RadioButton.types.ts';
 
@@ -11,6 +12,7 @@ export const RadioButton = ({
   error,
   className,
   id,
+  'aria-describedby': describedBy,
   ...props
 }: RadioButtonProps) => {
   const componentId = useComponentId('radio', id);
@@ -24,7 +26,7 @@ export const RadioButton = ({
             type="radio"
             id={componentId}
             className={classnames(styles.radioRoot, styles[size], error && styles.error)}
-            aria-describedby={helperId}
+            aria-describedby={mergeIds(describedBy, helperId)}
             aria-invalid={error || undefined}
             {...props}
           />

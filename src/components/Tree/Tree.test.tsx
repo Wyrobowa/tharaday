@@ -152,4 +152,14 @@ describe('Tree', () => {
       .filter((el) => el.getAttribute('aria-level') === '2');
     expect(nested.length).toBeGreaterThan(0);
   });
+
+  it('names array items that hold other values by position', () => {
+    render(<Tree data={[{ id: 1 }, { id: 2 }]} />);
+    expect(screen.getByRole('treeitem', { name: 'Item 2' })).toBeInTheDocument();
+  });
+
+  it('renders a single value as an item', () => {
+    render(<Tree data="Hello" />);
+    expect(screen.getByRole('treeitem', { name: 'Hello' })).toBeInTheDocument();
+  });
 });

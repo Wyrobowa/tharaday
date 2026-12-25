@@ -6,6 +6,8 @@
 }
 
 .container {
+  position: relative;
+  min-height: var(--ds-space-6);
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
@@ -20,10 +22,14 @@
 
 .input {
   position: absolute;
+  left: 0;
+  margin: 0;
   opacity: 0;
-  cursor: pointer;
-  height: 0;
-  width: 0;
+  cursor: inherit;
+  /* As big as the box, so touch screen readers can find it. */
+  width: var(--ds-checkbox-size);
+  height: var(--ds-checkbox-size);
+  z-index: 1;
 }
 
 .control {
@@ -31,7 +37,7 @@
   height: var(--ds-checkbox-size);
   width: var(--ds-checkbox-size);
   background-color: var(--ds-surface-0);
-  border: var(--ds-border-width-2) solid var(--ds-border-1);
+  border: var(--ds-border-width-2) solid var(--ds-border-control);
   border-radius: var(--ds-radius-sm);
   transition: all var(--ds-transition-fast);
   display: flex;
@@ -46,6 +52,7 @@
 }
 
 .input:focus-visible ~ .control {
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);

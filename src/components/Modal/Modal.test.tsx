@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { Popover } from '../Popover/Popover.tsx';
 import { Modal } from './Modal.tsx';
 
 describe('Modal', () => {
@@ -87,5 +88,24 @@ describe('Modal', () => {
   it('omits aria-labelledby when no title is provided', () => {
     render(<Modal isOpen onClose={vi.fn()} />);
     expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-labelledby');
+  });
+
+  it('can be named without a visible title', () => {
+    render(<Modal isOpen onClose={vi.fn()} aria-label="Preview" />);
+    expect(screen.getByRole('dialog', { name: 'Preview' })).toBeInTheDocument();
+  });
+
+  it('stays open when Escape closes something inside it', async () => {
+    const onClose = vi.fn();
+    render(
+      <Modal isOpen onClose={onClose} title="Edit">
+        <Popover trigger={<button type="button">More</button>}>Details</Popover>
+      </Modal>
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'More' }));
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });

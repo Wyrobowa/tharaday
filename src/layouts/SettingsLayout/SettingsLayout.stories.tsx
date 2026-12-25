@@ -74,6 +74,7 @@ export const ProfileSettings: Story = {
 
         <Card bordered>
           <CardHeader
+            titleAs="h2"
             title="General Information"
             subtitle="Update your personal details and how others see you."
           />
@@ -96,7 +97,11 @@ export const ProfileSettings: Story = {
         </Card>
 
         <Card bordered borderColor="danger">
-          <CardHeader title="Danger Zone" subtitle="Irreversible actions for your account." />
+          <CardHeader
+            titleAs="h2"
+            title="Danger Zone"
+            subtitle="Irreversible actions for your account."
+          />
           <CardContent>
             <Text color="subtle" className="mb-4">
               Once you delete your account, there is no going back. Please be certain.

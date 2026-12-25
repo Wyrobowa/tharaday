@@ -227,8 +227,11 @@ export const FileUpload = ({
           </span>
         ))}
       </div>
+      <span role="status" className={styles.visuallyHidden}>
+        {files.length > 0 && `Chosen: ${files.map((file) => file.name).join(', ')}`}
+      </span>
       {files.length > 0 && (
-        <ul className={styles.files} aria-label={`${label}: chosen files`}>
+        <ul role="list" className={styles.files} aria-label={`${label}: chosen files`}>
           {files.map((file, index) => (
             <li key={`${file.name}-${file.size}-${index}`} className={styles.file}>
               <FileIcon size={16} className={styles.fileIcon} />

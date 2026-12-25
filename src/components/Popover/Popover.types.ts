@@ -12,7 +12,7 @@ export interface PopoverProps {
   /** What the content is; also sets the trigger's `aria-haspopup`. Menu uses `menu`. */
   role?: 'dialog' | 'menu';
   className?: string;
-  /** Id of the element that names the content, e.g. the trigger. */
+  /** Id of the element that names the content. Defaults to the trigger. */
   labelledBy?: string;
   /** Class for the floating content, e.g. to change its padding. */
   contentClassName?: string;

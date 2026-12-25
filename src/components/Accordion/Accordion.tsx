@@ -12,10 +12,12 @@ export const Accordion = ({
   defaultExpanded = [],
   variant = 'default',
   size = 'md',
+  headingLevel = 3,
   className,
   id,
 }: AccordionProps) => {
   const componentId = useComponentId('accordion', id);
+  const Heading = `h${headingLevel}` as const;
   const [expandedItems, setExpandedItems] = useState<string[]>(defaultExpanded);
 
   const toggleItem = (id: string) => {
@@ -41,23 +43,25 @@ export const Accordion = ({
 
         return (
           <div key={item.id} className={styles.item}>
-            <button
-              type="button"
-              id={`${componentId}-header-${item.id}`}
-              className={styles.header}
-              onClick={() => toggleItem(item.id)}
-              disabled={item.isDisabled}
-              aria-expanded={isExpanded}
-              aria-controls={`${componentId}-content-${item.id}`}
-            >
-              <span>{item.title}</span>
-              <span
-                className={classNames(styles.icon, isExpanded && styles.iconExpanded)}
-                aria-hidden="true"
+            <Heading className={styles.heading}>
+              <button
+                type="button"
+                id={`${componentId}-header-${item.id}`}
+                className={styles.header}
+                onClick={() => toggleItem(item.id)}
+                disabled={item.isDisabled}
+                aria-expanded={isExpanded}
+                aria-controls={`${componentId}-content-${item.id}`}
               >
-                <ChevronDownIcon size={12} />
-              </span>
-            </button>
+                <span>{item.title}</span>
+                <span
+                  className={classNames(styles.icon, isExpanded && styles.iconExpanded)}
+                  aria-hidden="true"
+                >
+                  <ChevronDownIcon size={12} />
+                </span>
+              </button>
+            </Heading>
             <div
               id={`${componentId}-content-${item.id}`}
               role="region"

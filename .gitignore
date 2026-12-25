@@ -31,3 +31,6 @@ dist
 *storybook.log
 storybook-static
 coverage
+
+# Vitest failure screenshots
+.vitest/

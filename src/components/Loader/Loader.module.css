@@ -47,3 +47,32 @@
     transform: rotate(360deg);
   }
 }
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fades instead of spinning, so it still reads as busy. */
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (forced-colors: active) {
+  .loader {
+    border-color: GrayText;
+    border-top-color: Highlight;
+  }
+}

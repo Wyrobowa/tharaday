@@ -15,8 +15,8 @@ Renders any JavaScript value — object, array, or primitive — as an expandabl
 **Usage**
 Pass any serialisable value to \`data\`. Control the initial expand state with \`defaultExpanded\` (default: \`true\`). Custom expand/collapse icons can be provided via \`expandIcon\` and \`collapseIcon\`.
 
-**Limitations**
-This component is a data visualiser, not a navigation tree. It does not implement the [ARIA Tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) — there is no keyboard navigation between nodes. For navigable trees (e.g. file explorers, side nav), a fully accessible tree widget should be used instead.
+**Accessibility**
+Follows the [ARIA Tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/): arrow keys move between items and open or close them, Home and End jump to the ends. Name it with \`aria-label\` or \`aria-labelledby\`.
         `,
       },
     },

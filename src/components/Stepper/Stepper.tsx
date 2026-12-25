@@ -22,7 +22,9 @@ export const Stepper = ({
   const listLabel = ariaLabel ?? 'Progress';
 
   return (
+    // Safari drops the list role from lists without bullets.
     <ol
+      role="list"
       id={componentId}
       className={classnames(styles.root, styles[orientation], styles[size], className)}
       aria-label={listLabel}

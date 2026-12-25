@@ -6,7 +6,7 @@ import type { TimelineProps } from './Timeline.types.ts';
 /** A history of events, oldest or newest first, as an ordered list. */
 export const Timeline = ({ items, 'aria-label': ariaLabel, className, id }: TimelineProps) => {
   return (
-    <ol id={id} aria-label={ariaLabel} className={classnames(styles.root, className)}>
+    <ol role="list" id={id} aria-label={ariaLabel} className={classnames(styles.root, className)}>
       {items.map((item) => (
         <li key={item.id} className={styles.item} data-intent={item.intent ?? 'neutral'}>
           <span

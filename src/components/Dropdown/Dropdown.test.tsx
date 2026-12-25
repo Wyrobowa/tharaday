@@ -15,12 +15,12 @@ const options = [
 describe('Dropdown', () => {
   it('renders the trigger button', () => {
     render(<Dropdown options={options} />);
-    expect(screen.getByRole('button')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
   });
 
   it('shows placeholder when no value is selected', () => {
     render(<Dropdown options={options} placeholder="Pick a fruit" />);
-    expect(screen.getByRole('button')).toHaveTextContent('Pick a fruit');
+    expect(screen.getByRole('combobox')).toHaveTextContent('Pick a fruit');
   });
 
   it('renders label and links it to the trigger', () => {
@@ -30,35 +30,35 @@ describe('Dropdown', () => {
 
   it('is closed by default', () => {
     render(<Dropdown options={options} />);
-    expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
   it('opens listbox on click', async () => {
     render(<Dropdown options={options} />);
-    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(screen.getByRole('listbox')).toBeInTheDocument();
-    expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('shows all options when open', async () => {
     render(<Dropdown options={options} />);
-    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(screen.getAllByRole('option')).toHaveLength(3);
   });
 
   it('selects an option on click and closes', async () => {
     render(<Dropdown options={options} />);
-    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(screen.getByRole('option', { name: 'Banana' }));
-    expect(screen.getByRole('button')).toHaveTextContent('Banana');
+    expect(screen.getByRole('combobox')).toHaveTextContent('Banana');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
   it('calls onChange when an option is selected', async () => {
     const onChange = vi.fn();
     render(<Dropdown options={options} onChange={onChange} />);
-    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(screen.getByRole('option', { name: 'Apple' }));
     expect(onChange).toHaveBeenCalledWith('a');
   });
@@ -66,15 +66,15 @@ describe('Dropdown', () => {
   it('does not select a disabled option', async () => {
     const onChange = vi.fn();
     render(<Dropdown options={options} onChange={onChange} />);
-    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(screen.getByRole('option', { name: 'Cherry' }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(screen.getByRole('button')).not.toHaveTextContent('Cherry');
+    expect(screen.getByRole('combobox')).not.toHaveTextContent('Cherry');
   });
 
   it('closes on Escape key', async () => {
     render(<Dropdown options={options} />);
-    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(screen.getByRole('listbox')).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
@@ -82,14 +82,14 @@ describe('Dropdown', () => {
 
   it('opens and navigates with ArrowDown', async () => {
     render(<Dropdown options={options} />);
-    screen.getByRole('button').focus();
+    screen.getByRole('combobox').focus();
     await userEvent.keyboard('{ArrowDown}');
     expect(screen.getByRole('listbox')).toBeInTheDocument();
   });
 
   it('is disabled when disabled prop is set', () => {
     render(<Dropdown options={options} disabled />);
-    expect(screen.getByRole('button')).toBeDisabled();
+    expect(screen.getByRole('combobox')).toBeDisabled();
   });
 
   it('renders helper text', () => {
@@ -99,7 +99,7 @@ describe('Dropdown', () => {
 
   it('sets aria-invalid when error is true', () => {
     render(<Dropdown options={options} error />);
-    expect(screen.getByRole('button')).toHaveAttribute('aria-invalid');
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-invalid');
   });
 
   it('renders option icons when provided', async () => {
@@ -107,7 +107,7 @@ describe('Dropdown', () => {
       { value: 'a', label: 'Apple', icon: <span data-testid="icon-a">🍎</span> },
     ];
     render(<Dropdown options={optionsWithIcons} />);
-    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(screen.getByTestId('icon-a')).toBeInTheDocument();
   });
 
@@ -115,7 +115,7 @@ describe('Dropdown', () => {
     render(<Dropdown options={options} label="Fruit" />);
     await userEvent.tab();
     await userEvent.keyboard('{ArrowDown}');
-    const trigger = screen.getByRole('button', { name: 'Fruit' });
+    const trigger = screen.getByRole('combobox', { name: 'Fruit' });
     expect(trigger).toHaveAttribute(
       'aria-activedescendant',
       screen.getByRole('option', { name: 'Apple' }).id
@@ -214,14 +214,14 @@ describe('Dropdown', () => {
   describe('multiple', () => {
     it('marks the listbox as multi-select', async () => {
       render(<Dropdown options={options} label="Fruit" multiple />);
-      await userEvent.click(screen.getByRole('button', { name: 'Fruit' }));
+      await userEvent.click(screen.getByRole('combobox', { name: 'Fruit' }));
       expect(screen.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true');
     });
 
     it('toggles options and stays open', async () => {
       const onChange = vi.fn();
       render(<Dropdown options={options} label="Fruit" multiple onChange={onChange} />);
-      await userEvent.click(screen.getByRole('button', { name: 'Fruit' }));
+      await userEvent.click(screen.getByRole('combobox', { name: 'Fruit' }));
       await userEvent.click(screen.getByRole('option', { name: 'Apple' }));
       await userEvent.click(screen.getByRole('option', { name: 'Banana' }));
       expect(onChange).toHaveBeenLastCalledWith(['a', 'b']);
@@ -236,7 +236,7 @@ describe('Dropdown', () => {
 
     it('shows the selected labels on the trigger', async () => {
       render(<Dropdown options={options} label="Fruit" multiple defaultValue={['a', 'b']} />);
-      expect(screen.getByRole('button', { name: 'Fruit' })).toHaveTextContent('Apple, Banana');
+      expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveTextContent('Apple, Banana');
     });
 
     it('toggles with Space from the keyboard', async () => {
@@ -252,7 +252,7 @@ describe('Dropdown', () => {
       render(
         <Dropdown options={options} label="Fruit" multiple value={['b']} onChange={onChange} />
       );
-      await userEvent.click(screen.getByRole('button', { name: 'Fruit' }));
+      await userEvent.click(screen.getByRole('combobox', { name: 'Fruit' }));
       await userEvent.click(screen.getByRole('option', { name: 'Apple' }));
       expect(onChange).toHaveBeenLastCalledWith(['b', 'a']);
       expect(screen.getByRole('option', { name: 'Apple' })).toHaveAttribute(
@@ -269,5 +269,20 @@ describe('Dropdown', () => {
       expect(onChange).toHaveBeenLastCalledWith(['b']);
       expect(box).toHaveAttribute('aria-expanded', 'true');
     });
+  });
+
+  it('is named by aria-label, or by the placeholder without one', () => {
+    const { rerender } = render(<Dropdown options={options} placeholder="Pick a fruit" />);
+    expect(screen.getByRole('combobox', { name: 'Pick a fruit' })).toBeInTheDocument();
+    rerender(<Dropdown options={options} aria-label="Fruit" />);
+    expect(screen.getByRole('combobox', { name: 'Fruit' })).toBeInTheDocument();
+  });
+
+  it('jumps to an option by its first letter', async () => {
+    const onChange = vi.fn();
+    render(<Dropdown options={options} label="Fruit" onChange={onChange} />);
+    await userEvent.tab();
+    await userEvent.keyboard('b{Enter}');
+    expect(onChange).toHaveBeenCalledWith('b');
   });
 });

@@ -31,6 +31,9 @@ export const Popover = ({
   const componentId = useComponentId('popover', id);
   const contentId = `${componentId}-content`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerId = isValidElement(trigger)
+    ? ((trigger as ReactElement<{ id?: string }>).props.id ?? `${componentId}-trigger`)
+    : undefined;
 
   const close = useCallback(() => {
     if (!isControlled) {
@@ -51,6 +54,7 @@ export const Popover = ({
 
   const triggerElement = isValidElement(trigger)
     ? cloneElement(trigger as ReactElement<Record<string, unknown>>, {
+        id: triggerId,
         onClick: (e: React.MouseEvent) => {
           const existing = (trigger as ReactElement<Record<string, unknown>>).props.onClick;
           if (typeof existing === 'function') {
@@ -70,9 +74,15 @@ export const Popover = ({
       <div
         id={contentId}
         role={role}
-        aria-labelledby={labelledBy}
+        aria-labelledby={labelledBy ?? triggerId}
         aria-modal={role === 'dialog' ? false : undefined}
         aria-hidden={!isOpen}
+        onKeyDown={(event) => {
+          // The content is about to be hidden, so hand focus back first.
+          if (event.key === 'Escape' && !event.defaultPrevented && triggerId) {
+            document.getElementById(triggerId)?.focus();
+          }
+        }}
         className={classnames(
           styles.content,
           styles[placement],

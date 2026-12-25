@@ -26,6 +26,9 @@
 .item:focus-visible,
 .item:focus {
   background-color: var(--ds-neutral-subtle);
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--ds-ring);
 }
 
 .item[data-intent='danger'] {

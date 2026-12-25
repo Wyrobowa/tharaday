@@ -32,7 +32,9 @@
 
 .sliderRoot {
   --range-track-height: 0.25rem;
-  --range-thumb-size: 1rem;
+  --range-dot-size: 1rem;
+  /* The dot looks smaller, but the target is 24px (WCAG 2.5.8). */
+  --range-thumb-size: 1.5rem;
   position: relative;
   width: 100%;
   min-width: 11rem;
@@ -51,7 +53,7 @@
   height: var(--range-track-height);
   transform: translateY(-50%);
   border-radius: var(--ds-radius-full);
-  background-color: var(--ds-border-1);
+  background-color: var(--ds-border-control);
 }
 
 .activeTrack {
@@ -100,10 +102,11 @@
   width: var(--range-thumb-size);
   height: var(--range-thumb-size);
   margin-top: 0;
-  border: 2px solid var(--ds-surface-0);
+  box-sizing: border-box;
+  border: calc((var(--range-thumb-size) - var(--range-dot-size)) / 2) solid transparent;
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-info);
-  box-shadow: var(--ds-shadow-sm);
+  background-clip: padding-box;
   transition: transform var(--ds-transition-fast);
 }
 
@@ -126,10 +129,11 @@
   pointer-events: auto;
   width: var(--range-thumb-size);
   height: var(--range-thumb-size);
-  border: 2px solid var(--ds-surface-0);
+  box-sizing: border-box;
+  border: calc((var(--range-thumb-size) - var(--range-dot-size)) / 2) solid transparent;
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-info);
-  box-shadow: var(--ds-shadow-sm);
+  background-clip: padding-box;
   transition: transform var(--ds-transition-fast);
 }
 
@@ -157,17 +161,17 @@
 
 .sm {
   --range-track-height: 0.2rem;
-  --range-thumb-size: 0.85rem;
+  --range-dot-size: 0.85rem;
 }
 
 .md {
   --range-track-height: 0.25rem;
-  --range-thumb-size: 1rem;
+  --range-dot-size: 1rem;
 }
 
 .lg {
   --range-track-height: 0.35rem;
-  --range-thumb-size: 1.15rem;
+  --range-dot-size: 1.15rem;
 }
 
 .helperText {
@@ -193,4 +197,29 @@
   font-size: var(--ds-font-size-sm);
   color: var(--ds-text-2);
   line-height: 1;
+}
+
+@media (forced-colors: active) {
+  .track {
+    background-color: GrayText;
+  }
+
+  .activeTrack {
+    background-color: Highlight;
+  }
+
+  .inputRoot::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  .inputRoot::-moz-range-thumb {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  .inputRoot:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }

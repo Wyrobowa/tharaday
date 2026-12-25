@@ -162,4 +162,14 @@ describe('Input', () => {
       expect(screen.getByRole('button', { name: 'Decrease' })).toBeDisabled();
     });
   });
+
+  it('keeps both the given description and the helper text', () => {
+    render(
+      <>
+        <span id="extra">Extra</span>
+        <Input label="Email" helperText="Work address" aria-describedby="extra" />
+      </>
+    );
+    expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Extra Work address');
+  });
 });

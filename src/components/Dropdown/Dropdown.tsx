@@ -28,6 +28,7 @@ export const Dropdown = (props: DropdownProps) => {
     fullWidth = false,
     searchable = false,
     noResultsText = 'No results',
+    'aria-label': ariaLabel,
   } = props;
   const multiple = props.multiple === true;
 
@@ -145,6 +146,19 @@ export const Dropdown = (props: DropdownProps) => {
     }
   };
 
+  /** Jumps to the next option starting with the typed letter, as a native select does. */
+  const typeAhead = (letter: string) => {
+    const from = isOpen ? focusedIndex : initialIndex();
+    const order = options.map((_, offset) => (from + 1 + offset) % options.length);
+    const match = order.find(
+      (index) => !options[index].disabled && options[index].label.toLowerCase().startsWith(letter)
+    );
+    if (match !== undefined) {
+      setIsOpen(true);
+      setFocusedIndex(match);
+    }
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (disabled) {
       return;
@@ -198,6 +212,15 @@ export const Dropdown = (props: DropdownProps) => {
         }
         break;
       default:
+        if (
+          !searchable &&
+          /^\S$/.test(event.key) &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey
+        ) {
+          typeAhead(event.key.toLowerCase());
+        }
         break;
     }
   };
@@ -228,6 +251,9 @@ export const Dropdown = (props: DropdownProps) => {
 
   const comboboxProps = {
     id: componentId,
+    role: 'combobox',
+    // A combobox isn't named by its text, which is its value.
+    'aria-label': label ? undefined : (ariaLabel ?? placeholder),
     'aria-expanded': isOpen,
     'aria-describedby': helperId,
     'aria-invalid': error || undefined,
@@ -279,7 +305,6 @@ export const Dropdown = (props: DropdownProps) => {
               {...comboboxProps}
               ref={fieldRef}
               type="text"
-              role="combobox"
               aria-autocomplete="list"
               autoComplete="off"
               className={styles.searchInput}
@@ -358,6 +383,14 @@ export const Dropdown = (props: DropdownProps) => {
                         <span className={styles.optionDescription}>{option.description}</span>
                       )}
                     </span>
+                    {!multiple && isSelected && (
+                      <span
+                        className={classnames(styles.check, styles.selectedMark)}
+                        aria-hidden="true"
+                      >
+                        <CheckIcon size={14} />
+                      </span>
+                    )}
                   </li>
                 );
               })}

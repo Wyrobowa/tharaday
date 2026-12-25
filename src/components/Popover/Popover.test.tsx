@@ -61,4 +61,18 @@ describe('Popover', () => {
     const menu = screen.getByRole('menu', { name: 'Actions' });
     expect(menu).not.toHaveAttribute('aria-modal');
   });
+
+  it('is named by its trigger and returns focus there on Escape', async () => {
+    render(
+      <Popover trigger={<button type="button">Filters</button>}>
+        <button type="button">Inside</button>
+      </Popover>
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Inside' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: 'Filters' })).toHaveFocus();
+  });
 });

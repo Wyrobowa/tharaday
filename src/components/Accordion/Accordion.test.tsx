@@ -79,4 +79,9 @@ describe('Accordion', () => {
     const region = document.getElementById(btn.getAttribute('aria-controls')!);
     expect(region).toHaveAttribute('aria-labelledby', btn.id);
   });
+
+  it('puts titles in headings of the given level', () => {
+    render(<Accordion items={[{ id: 'a', title: 'First', content: 'One' }]} headingLevel={2} />);
+    expect(screen.getByRole('heading', { level: 2, name: 'First' })).toBeInTheDocument();
+  });
 });

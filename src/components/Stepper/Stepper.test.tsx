@@ -48,4 +48,19 @@ describe('Stepper', () => {
     await userEvent.click(screen.getByRole('button', { name: /Profile/i }));
     expect(onStepClick).toHaveBeenCalledWith(steps[1], 1);
   });
+
+  it('says in words which steps are completed or failed', () => {
+    render(
+      <Stepper
+        steps={[
+          { id: 'a', label: 'Cart' },
+          { id: 'b', label: 'Payment', status: 'error' },
+        ]}
+        currentStep={1}
+        onStepClick={vi.fn()}
+      />
+    );
+    expect(screen.getByRole('button', { name: 'Cart (completed)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Payment (error)' })).toBeInTheDocument();
+  });
 });
