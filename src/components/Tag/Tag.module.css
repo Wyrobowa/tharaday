@@ -8,8 +8,8 @@
   border: 1px solid transparent;
   white-space: nowrap;
   transition:
-    background-color 0.15s,
-    border-color 0.15s;
+    background-color var(--ds-transition-fast),
+    border-color var(--ds-transition-fast);
 }
 
 /* Sizes */
@@ -56,15 +56,31 @@
   border-color: var(--ds-info);
 }
 
-/* Clickable */
+/* Clickable: the button covers the whole tag */
 .clickable {
+  position: relative;
+}
+.action {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
   cursor: pointer;
+}
+.action::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--ds-radius-full);
 }
 .clickable:hover {
   filter: brightness(0.95);
 }
-.clickable:focus-visible {
+.action:focus-visible {
   outline: none;
+}
+.action:focus-visible::after {
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);
@@ -86,6 +102,8 @@
 
 .removeButton {
   all: unset;
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -94,17 +112,27 @@
   padding: 0.125rem;
   margin-left: var(--ds-space-1);
   margin-right: calc(-1 * var(--ds-space-1));
-  opacity: 0.6;
+  opacity: 0.85;
   transition:
-    opacity 0.15s,
-    background-color 0.15s;
+    opacity var(--ds-transition-fast),
+    background-color var(--ds-transition-fast);
+}
+/* A 24px target around the small icon (WCAG 2.5.8) */
+.removeButton::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: translate(-50%, -50%);
 }
 .removeButton:hover {
   opacity: 1;
   background-color: color-mix(in srgb, currentColor 15%, transparent);
 }
 .removeButton:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);

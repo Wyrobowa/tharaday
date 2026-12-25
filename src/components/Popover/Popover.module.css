@@ -62,3 +62,10 @@
   right: calc(100% + var(--ds-space-2));
   top: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .visible {
+    transition: none;
+  }
+}

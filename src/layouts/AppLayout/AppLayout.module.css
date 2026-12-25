@@ -14,3 +14,8 @@
   margin: 0 auto;
   padding: 0 var(--ds-space-4);
 }
+
+/* Focused only by the skip link; the whole page needs no ring. */
+.main:focus {
+  outline: none;
+}

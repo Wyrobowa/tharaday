@@ -15,4 +15,6 @@ export interface TabsProps {
   onChange?: (id: string) => void;
   className?: string;
   variant?: 'line' | 'pill';
+  /** Names the set of tabs for screen readers. */
+  'aria-label'?: string;
 }

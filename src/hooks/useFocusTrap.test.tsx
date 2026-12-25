@@ -94,4 +94,11 @@ describe('useFocusTrap', () => {
 
     expect(document.activeElement).toBe(screen.getByTestId('trigger'));
   });
+
+  it('keeps focus where it is when loading starts', () => {
+    const { rerender } = render(<TestComponent isOpen onClose={vi.fn()} />);
+    screen.getByTestId('second').focus();
+    rerender(<TestComponent isOpen isLoading onClose={vi.fn()} />);
+    expect(screen.getByTestId('second')).toHaveFocus();
+  });
 });

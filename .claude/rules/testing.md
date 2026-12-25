@@ -75,10 +75,10 @@ afterEach(() => vi.restoreAllMocks());
 
 ## Test projects
 
-| Project     | Environment   | Matches                   |
-| ----------- | ------------- | ------------------------- |
-| `unit`      | jsdom         | `*.test.{ts,tsx}`         |
-| `browser`   | real Chromium | `*.browser.test.{ts,tsx}` |
-| `storybook` | real Chromium | story files               |
+| Project             | Environment   | Matches                     |
+| ------------------- | ------------- | --------------------------- |
+| `unit`              | jsdom         | `*.test.{ts,tsx}`           |
+| `browser`           | real Chromium | `*.browser.test.{ts,tsx}`   |
+| `storybook-<theme>` | real Chromium | story files, once per theme |
 
 Use the `browser` project for anything that requires CSS resolution (token tests, computed styles).

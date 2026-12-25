@@ -39,4 +39,19 @@ describe('Tag', () => {
     render(<Tag label="React" data-testid="tag" />);
     expect(screen.getByTestId('tag')).toBeInTheDocument();
   });
+
+  it('keeps the tag and remove buttons separate', async () => {
+    const onClick = vi.fn();
+    const onRemove = vi.fn();
+    render(<Tag label="React" onClick={onClick} onRemove={onRemove} />);
+    const tag = screen.getByRole('button', { name: 'React' });
+    const remove = screen.getByRole('button', { name: 'Remove React' });
+    expect(tag).not.toContainElement(remove);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(onRemove).toHaveBeenCalledOnce();
+  });
 });

@@ -1,5 +1,5 @@
 import classnames from 'classnames';
-import { useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
 import { Button } from '../Button/Button.tsx';
@@ -71,6 +71,10 @@ const getPageItems = (
 
   return items;
 };
+
+/** Custom text names its own button; the default text and icons get a fuller name. */
+const controlLabel = (custom: ReactNode, fallback: string) =>
+  typeof custom === 'string' ? undefined : fallback;
 
 export const Pagination = ({
   id,
@@ -159,7 +163,7 @@ export const Pagination = ({
               className={styles.pageButton}
               onClick={handleFirst}
               disabled={disabled || currentPage === 1}
-              aria-label="Go to first page"
+              aria-label={controlLabel(labels?.first, 'Go to first page')}
             >
               {labels?.first ?? 'First'}
             </Button>
@@ -174,9 +178,9 @@ export const Pagination = ({
               className={styles.pageButton}
               onClick={handlePrev}
               disabled={disabled || currentPage === 1}
-              aria-label="Go to previous page"
+              aria-label={controlLabel(labels?.prev, 'Go to previous page')}
             >
-              {labels?.prev ?? 'Prev'}
+              {labels?.prev ?? 'Previous'}
             </Button>
           </li>
         )}
@@ -219,7 +223,7 @@ export const Pagination = ({
               className={styles.pageButton}
               onClick={handleNext}
               disabled={disabled || currentPage === safeCount}
-              aria-label="Go to next page"
+              aria-label={controlLabel(labels?.next, 'Go to next page')}
             >
               {labels?.next ?? 'Next'}
             </Button>
@@ -234,7 +238,7 @@ export const Pagination = ({
               className={styles.pageButton}
               onClick={handleLast}
               disabled={disabled || currentPage === safeCount}
-              aria-label="Go to last page"
+              aria-label={controlLabel(labels?.last, 'Go to last page')}
             >
               {labels?.last ?? 'Last'}
             </Button>

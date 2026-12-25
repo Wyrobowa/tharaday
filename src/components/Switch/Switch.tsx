@@ -1,10 +1,19 @@
 import classnames from 'classnames';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { mergeIds } from '../../utils/mergeIds.ts';
 import styles from './Switch.module.css';
 import type { SwitchProps } from './Switch.types.ts';
 
-export const Switch = ({ label, helperText, className, disabled, id, ...props }: SwitchProps) => {
+export const Switch = ({
+  label,
+  helperText,
+  className,
+  disabled,
+  id,
+  'aria-describedby': describedBy,
+  ...props
+}: SwitchProps) => {
   const componentId = useComponentId('switch', id);
   const helperId = helperText ? `${componentId}-help` : undefined;
 
@@ -20,7 +29,7 @@ export const Switch = ({ label, helperText, className, disabled, id, ...props }:
           role="switch"
           disabled={disabled}
           className={styles.input}
-          aria-describedby={helperId}
+          aria-describedby={mergeIds(describedBy, helperId)}
           {...props}
         />
         <span className={styles.track}>

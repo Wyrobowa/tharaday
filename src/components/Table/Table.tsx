@@ -1,5 +1,13 @@
 import classnames from 'classnames';
-import { Children, createContext, useContext, useLayoutEffect, useRef, useState } from 'react';
+import {
+  Children,
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import styles from './Table.module.css';
@@ -34,8 +42,34 @@ export const Table = ({
   caption,
   ...props
 }: TableProps) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+
+  // A table wider than its container has to be reachable, to scroll it with the keyboard.
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+    const observer = new ResizeObserver(() =>
+      setScrolls(wrapper.scrollWidth > wrapper.clientWidth)
+    );
+    observer.observe(wrapper);
+    Array.from(wrapper.children).forEach((child) => observer.observe(child));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className={classnames(styles.wrapper, className)}>
+    <div
+      ref={wrapperRef}
+      className={classnames(styles.wrapper, className)}
+      {...(scrolls && {
+        role: 'region',
+        tabIndex: 0,
+        'aria-label': caption ?? props['aria-label'] ?? 'Table',
+      })}
+    >
       <span role="status" className={styles.visuallyHidden}>
         {isLoading ? loadingLabel : ''}
       </span>
@@ -128,7 +162,11 @@ export const TableRow = ({ children, className, ...props }: TableRowProps) => (
 );
 
 export const TableHead = ({ children, className, align, ...props }: TableHeadProps) => (
-  <th className={classnames(styles.th, align && styles[`align-${align}`], className)} {...props}>
+  <th
+    scope="col"
+    className={classnames(styles.th, align && styles[`align-${align}`], className)}
+    {...props}
+  >
     {children}
   </th>
 );

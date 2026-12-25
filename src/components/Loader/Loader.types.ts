@@ -5,5 +5,7 @@ export interface LoaderProps {
   id?: string;
   size?: LoaderSize;
   intent?: LoaderIntent;
+  /** Read by screen readers. */
+  label?: string;
   className?: string;
 }

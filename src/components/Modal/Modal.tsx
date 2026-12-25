@@ -18,6 +18,7 @@ export const Modal = ({
   isLoading = false,
   className,
   id,
+  'aria-label': ariaLabel,
 }: ModalProps) => {
   const modalRef = useFocusTrap<HTMLDivElement>({ isOpen, onClose, isLoading });
   const componentId = useComponentId('modal', id);
@@ -36,6 +37,8 @@ export const Modal = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
+        aria-label={title ? undefined : ariaLabel}
+        tabIndex={-1}
         ref={modalRef}
       >
         <div className={styles.header}>

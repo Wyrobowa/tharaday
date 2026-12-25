@@ -58,36 +58,44 @@ export const Overview: Story = {
     stats: (
       <Box display="grid" gridTemplateColumns="repeat(4, 1fr)" gap={4}>
         <Card padding="md">
-          <CardHeader title="Total Components" />
+          <CardHeader titleAs="h2" title="Total Components" />
           <CardContent>
-            <Text variant="h3">12</Text>
+            <Text variant="h3" as="p">
+              12
+            </Text>
             <Badge intent="success" size="sm">
               +2 this week
             </Badge>
           </CardContent>
         </Card>
         <Card padding="md">
-          <CardHeader title="Active Tokens" />
+          <CardHeader titleAs="h2" title="Active Tokens" />
           <CardContent>
-            <Text variant="h3">156</Text>
+            <Text variant="h3" as="p">
+              156
+            </Text>
             <Badge intent="neutral" size="sm">
               Stable
             </Badge>
           </CardContent>
         </Card>
         <Card padding="md">
-          <CardHeader title="System Health" />
+          <CardHeader titleAs="h2" title="System Health" />
           <CardContent>
-            <Text variant="h3">98%</Text>
+            <Text variant="h3" as="p">
+              98%
+            </Text>
             <Badge intent="info" size="sm">
               Optimal
             </Badge>
           </CardContent>
         </Card>
         <Card padding="md">
-          <CardHeader title="Open Issues" />
+          <CardHeader titleAs="h2" title="Open Issues" />
           <CardContent>
-            <Text variant="h3">3</Text>
+            <Text variant="h3" as="p">
+              3
+            </Text>
             <Badge intent="danger" size="sm">
               Requires action
             </Badge>
@@ -98,6 +106,7 @@ export const Overview: Story = {
     children: (
       <Card bordered>
         <CardHeader
+          titleAs="h2"
           title="Recent Activity"
           subtitle="Updates from your team in the last 24 hours"
         />

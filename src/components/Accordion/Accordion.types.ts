@@ -16,6 +16,8 @@ export interface AccordionProps {
   defaultExpanded?: string[];
   variant?: AccordionVariant;
   size?: AccordionSize;
+  /** Heading level of the item titles, to fit the page's outline. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   className?: string;
   id?: string;
 }

@@ -21,7 +21,7 @@
   box-sizing: border-box;
   width: auto;
   font-family: var(--ds-font-family-base);
-  border: 1px solid var(--ds-border-1);
+  border: 1px solid var(--ds-border-control);
   border-radius: var(--ds-radius-md);
   background-color: var(--ds-surface-0);
   color: var(--ds-text-1);
@@ -37,7 +37,7 @@
 }
 
 .textareaRoot:focus {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   border-color: var(--ds-ring);
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
@@ -77,7 +77,6 @@
 
 .error:focus {
   border-color: var(--ds-danger);
-  box-shadow: 0 0 0 0.125rem var(--ds-danger-subtle);
 }
 
 .helperText {
@@ -87,5 +86,11 @@
 }
 
 .helperText.errorText {
+  color: var(--ds-danger);
+}
+
+/* Marks required fields; the empty text keeps it out of the field's name. */
+.label:has(~ :required)::after {
+  content: ' *' / '';
   color: var(--ds-danger);
 }

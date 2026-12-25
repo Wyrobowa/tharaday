@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { Button } from '../Button/Button.tsx';
@@ -69,5 +69,19 @@ describe('Tooltip', () => {
     expect(screen.getByRole('tooltip')).toHaveAttribute('data-state', 'visible');
     await userEvent.keyboard('{Escape}');
     expect(screen.getByRole('tooltip')).toHaveAttribute('data-state', 'hidden');
+  });
+
+  it('closes a hovered tooltip with Escape, without focus', async () => {
+    render(
+      <Tooltip content="Help" delay={0}>
+        <button type="button">Info</button>
+      </Tooltip>
+    );
+    await userEvent.hover(screen.getByRole('button'));
+    await waitFor(() =>
+      expect(screen.getByRole('tooltip')).toHaveAttribute('data-state', 'visible')
+    );
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByText('Help')).toHaveAttribute('data-state', 'hidden');
   });
 });

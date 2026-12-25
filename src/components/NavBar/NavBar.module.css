@@ -54,7 +54,7 @@
   border-left: none;
   border-right: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--ds-transition-fast);
 }
 
 .navLink:hover:not(.disabled) {
@@ -78,7 +78,7 @@
 }
 
 .navLink:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);
@@ -148,4 +148,15 @@
   align-items: stretch;
   margin-top: auto;
   padding: 0 var(--ds-space-3);
+}
+
+/* Transparent borders are drawn in this mode, so mark the active link explicitly. */
+@media (forced-colors: active) {
+  .navLink {
+    border-bottom: var(--ds-border-width-2) solid Canvas;
+  }
+
+  .active {
+    border-bottom-color: Highlight;
+  }
 }

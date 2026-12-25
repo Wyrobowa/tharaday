@@ -155,8 +155,7 @@ export const Slider = ({
           type="range"
           className={classnames(styles.inputRoot, isDual && styles.inputStart)}
           aria-describedby={helperId}
-          aria-label={!label ? (isDual ? 'Slider minimum' : 'Slider') : undefined}
-          aria-valuetext={showValue ? showValueText : undefined}
+          aria-label={isDual ? `${label ?? 'Slider'} minimum` : label ? undefined : 'Slider'}
           {...props}
           min={min}
           max={max}
@@ -178,8 +177,7 @@ export const Slider = ({
             type="range"
             className={classnames(styles.inputRoot, styles.inputEnd)}
             aria-describedby={helperId}
-            aria-label={label ? `${label} maximum` : 'Slider maximum'}
-            aria-valuetext={showValue ? showValueText : undefined}
+            aria-label={`${label ?? 'Slider'} maximum`}
             {...props}
             min={min}
             max={max}
@@ -204,7 +202,7 @@ export const Slider = ({
             max={isDual ? endValue : max}
             step={step}
             aria-label={
-              label ? `${label} minimum input` : isDual ? 'Slider minimum input' : 'Slider input'
+              isDual ? `${label ?? 'Slider'} minimum input` : `${label ?? 'Slider'} input`
             }
             fullWidth
             onBlur={(event) => {
@@ -229,7 +227,7 @@ export const Slider = ({
               min={startValue}
               max={max}
               step={step}
-              aria-label={label ? `${label} maximum input` : 'Slider maximum input'}
+              aria-label={`${label ?? 'Slider'} maximum input`}
               fullWidth
               onBlur={(event) => {
                 commitEndInput(event.target.value);

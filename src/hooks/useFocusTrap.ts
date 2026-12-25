@@ -1,7 +1,12 @@
 import { useEffect, useRef } from 'react';
 
 const FOCUSABLE_SELECTORS =
-  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const getFocusable = (container: HTMLElement) =>
+  Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)).filter(
+    (element) => element.tabIndex !== -1 && !element.closest('[aria-hidden="true"], [inert]')
+  );
 
 interface UseFocusTrapOptions {
   isOpen: boolean;
@@ -15,9 +20,10 @@ interface UseFocusTrapOptions {
  * - Locks body scroll and moves focus to the first focusable element on open
  * - Cycles Tab / Shift+Tab within the container
  * - Closes on Escape (unless isLoading)
+ * - Falls back to the container itself when nothing in it can take focus
  * - Restores focus to the previously focused element on close
  *
- * Returns a ref that must be attached to the container element.
+ * Returns a ref that must be attached to the container element, which needs `tabIndex={-1}`.
  */
 export const useFocusTrap = <T extends HTMLElement>({
   isOpen,
@@ -27,31 +33,48 @@ export const useFocusTrap = <T extends HTMLElement>({
   const containerRef = useRef<T>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
+  const isLoadingRef = useRef(isLoading);
 
   useEffect(() => {
     onCloseRef.current = onClose;
-  }, [onClose]);
+    isLoadingRef.current = isLoading;
+  }, [onClose, isLoading]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !isLoading) {
-        onCloseRef.current();
+      if (event.key === 'Escape') {
+        // Already handled by something open inside, such as a menu or a date picker.
+        if (!event.defaultPrevented && !isLoadingRef.current) {
+          onCloseRef.current();
+        }
 
         return;
       }
 
       if (event.key === 'Tab' && containerRef.current) {
-        const focusableElements =
-          containerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS);
+        const focusableElements = getFocusable(containerRef.current);
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
 
         if (!firstElement || !lastElement) {
+          event.preventDefault();
+          containerRef.current.focus();
+
+          return;
+        }
+
+        if (!containerRef.current.contains(document.activeElement)) {
+          event.preventDefault();
+          firstElement.focus();
+
           return;
         }
 
         if (event.shiftKey) {
-          if (document.activeElement === firstElement) {
+          if (
+            document.activeElement === firstElement ||
+            document.activeElement === containerRef.current
+          ) {
             lastElement.focus();
             event.preventDefault();
           }
@@ -70,10 +93,9 @@ export const useFocusTrap = <T extends HTMLElement>({
       window.addEventListener('keydown', handleKeyDown);
 
       requestAnimationFrame(() => {
-        const focusableElements =
-          containerRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS);
-        if (focusableElements && focusableElements.length > 0) {
-          focusableElements[0].focus();
+        const container = containerRef.current;
+        if (container) {
+          (getFocusable(container)[0] ?? container).focus();
         }
       });
     }
@@ -83,7 +105,7 @@ export const useFocusTrap = <T extends HTMLElement>({
       window.removeEventListener('keydown', handleKeyDown);
       previousFocus.current?.focus();
     };
-  }, [isOpen, isLoading]);
+  }, [isOpen]);
 
   return containerRef;
 };

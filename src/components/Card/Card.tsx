@@ -49,9 +49,16 @@ export const Card = ({
   );
 };
 
-export const CardHeader = ({ title, subtitle, className, children, ...props }: CardHeaderProps) => (
+export const CardHeader = ({
+  title,
+  titleAs: Title = 'h3',
+  subtitle,
+  className,
+  children,
+  ...props
+}: CardHeaderProps) => (
   <div className={classnames(styles.header, className)} {...props}>
-    {title && <h3 className={styles.title}>{title}</h3>}
+    {title && <Title className={styles.title}>{title}</Title>}
     {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
     {children}
   </div>

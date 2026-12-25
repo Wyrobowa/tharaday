@@ -83,6 +83,8 @@ export const List = ({
         className
       )}
       style={listStyles}
+      // Safari drops the list role from lists without bullets.
+      role={variant === 'none' ? 'list' : undefined}
       {...props}
     >
       {children}

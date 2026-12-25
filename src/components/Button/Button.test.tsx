@@ -49,9 +49,25 @@ describe('Button', () => {
   });
 
   describe('isLoading', () => {
-    it('disables the button when loading', () => {
-      render(<Button isLoading>Submit</Button>);
-      expect(screen.getByRole('button')).toBeDisabled();
+    it('is marked disabled but keeps keyboard focus when loading starts', async () => {
+      const { rerender } = render(<Button>Submit</Button>);
+      await userEvent.tab();
+      rerender(<Button isLoading>Submit</Button>);
+      expect(screen.getByRole('button')).toHaveAttribute('aria-disabled', 'true');
+      expect(screen.getByRole('button')).toHaveFocus();
+    });
+
+    it('does not submit a form when loading', async () => {
+      const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+      render(
+        <form onSubmit={onSubmit}>
+          <Button type="submit" isLoading>
+            Submit
+          </Button>
+        </form>
+      );
+      await userEvent.click(screen.getByRole('button'));
+      expect(onSubmit).not.toHaveBeenCalled();
     });
 
     it('sets aria-busy when loading', () => {

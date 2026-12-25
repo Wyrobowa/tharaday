@@ -14,6 +14,7 @@ export const Button = ({
   className,
   children,
   disabled,
+  onClick,
   ...props
 }: ButtonProps) => {
   const iconOnly = Boolean(icon) && (children === undefined || children === null);
@@ -31,9 +32,12 @@ export const Button = ({
         iconOnly && styles.iconOnly,
         className
       )}
-      disabled={disabled || isLoading}
+      disabled={disabled}
+      // Not `disabled` while loading: that would drop keyboard focus from the button.
+      aria-disabled={isLoading || undefined}
       aria-busy={isLoading || undefined}
       {...props}
+      onClick={isLoading ? (event) => event.preventDefault() : onClick}
     >
       {isLoading && (
         <svg className={styles.spinner} viewBox="0 0 16 16" fill="none" aria-hidden="true">

@@ -150,8 +150,9 @@ export const TreeItem = ({
     />
   ));
 
-  if (isRoot) {
-    return hasChildren ? <>{childrenNodes}</> : <>{renderLeafContent()}</>;
+  // A single value still renders as an item, since a tree must contain one.
+  if (isRoot && hasChildren) {
+    return <>{childrenNodes}</>;
   }
 
   return (
@@ -159,6 +160,8 @@ export const TreeItem = ({
       ref={itemRef}
       role="treeitem"
       aria-expanded={hasChildren ? isExpanded : undefined}
+      // Array items have no key to show, so name them by position.
+      aria-label={hasChildren && label === undefined ? `Item ${posInSet}` : undefined}
       aria-level={level}
       aria-setsize={setSize}
       aria-posinset={posInSet}

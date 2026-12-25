@@ -1,6 +1,7 @@
 import classnames from 'classnames';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { mergeIds } from '../../utils/mergeIds.ts';
 import styles from './Textarea.module.css';
 import type { TextareaProps } from './Textarea.types.ts';
 
@@ -13,6 +14,7 @@ export const Textarea = ({
   className,
   id,
   rows = 4,
+  'aria-describedby': describedBy,
   ...props
 }: TextareaProps) => {
   const componentId = useComponentId('textarea', id);
@@ -29,7 +31,7 @@ export const Textarea = ({
         id={componentId}
         rows={rows}
         className={classnames(styles.textareaRoot, styles[size], error && styles.error)}
-        aria-describedby={helperId}
+        aria-describedby={mergeIds(describedBy, helperId)}
         aria-invalid={error || undefined}
         {...props}
       />

@@ -20,7 +20,8 @@ export const useClickOutside = <T extends HTMLElement>(
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
+        e.preventDefault(); // so a surrounding Modal or Drawer stays open
         onClose();
       }
     };

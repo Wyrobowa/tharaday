@@ -30,6 +30,7 @@
   --sanzo-sand-700: color-mix(in srgb, var(--sanzo-sand) 65%, #000000);
   --sanzo-sand-800: color-mix(in srgb, var(--sanzo-sand) 50%, #000000);
   --sanzo-sand-900: color-mix(in srgb, var(--sanzo-sand) 30%, #000000);
+  --sanzo-sand-950: color-mix(in srgb, var(--sanzo-sand) 20%, #000000);
 
   --sanzo-ochre-50: color-mix(in srgb, var(--sanzo-ochre) 30%, #ffffff);
   --sanzo-ochre-100: color-mix(in srgb, var(--sanzo-ochre) 50%, #ffffff);

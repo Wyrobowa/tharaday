@@ -31,7 +31,13 @@
   margin-bottom: 0;
 }
 
-.ghost .header {
+.ghost .heading {
+  margin: 0;
+  font: inherit;
+}
+
+.header {
+  color: var(--ds-text-1);
   background-color: transparent;
 }
 
@@ -48,7 +54,13 @@
   border-bottom: none;
 }
 
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
 .header {
+  color: var(--ds-text-1);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -62,17 +74,35 @@
 }
 
 /* Sizes */
-.sm .header {
+.sm .heading {
+  margin: 0;
+  font: inherit;
+}
+
+.header {
+  color: var(--ds-text-1);
   padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-font-size-xs);
 }
 
-.md .header {
+.md .heading {
+  margin: 0;
+  font: inherit;
+}
+
+.header {
+  color: var(--ds-text-1);
   padding: var(--ds-space-4) var(--ds-space-5);
   font-size: var(--ds-font-size-sm);
 }
 
-.lg .header {
+.lg .heading {
+  margin: 0;
+  font: inherit;
+}
+
+.header {
+  color: var(--ds-text-1);
   padding: var(--ds-space-5) var(--ds-space-6);
   font-size: var(--ds-font-size-base);
 }
@@ -82,7 +112,7 @@
 }
 
 .header:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     inset 0 0 0 2px var(--ds-ring-offset),
     inset 0 0 0 4px var(--ds-ring);
@@ -106,12 +136,20 @@
 .contentWrapper {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
   overflow: hidden;
+  /* Keeps closed content away from the keyboard and screen readers. */
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 0s linear 0.45s;
 }
 
 .contentExpanded {
   grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 0s;
 }
 
 .content {
@@ -155,4 +193,13 @@
 .ghost .contentBody {
   background-color: transparent;
   border-top: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .icon,
+  .contentWrapper,
+  .contentBody {
+    transition: none;
+  }
 }

@@ -8,13 +8,18 @@
 
   /* Text */
   --ds-text-1: var(--sanzo-teal);
-  --ds-text-2: color-mix(in srgb, var(--sanzo-teal) 65%, #ffffff);
+  --ds-text-2: color-mix(in srgb, var(--sanzo-teal) 92%, #ffffff);
   --ds-text-on-brand: #f6efe6;
   --ds-text-disabled: var(--sanzo-teal-200);
 
   /* Borders */
   --ds-border-1: color-mix(in srgb, var(--sanzo-teal) 15%, #ffffff);
   --ds-border-2: color-mix(in srgb, var(--sanzo-teal) 8%, #ffffff);
+  --ds-border-control: color-mix(
+    in srgb,
+    var(--sanzo-teal) 70%,
+    #ffffff
+  ); /* edges of fields and controls: at least 3:1 */
   --ds-border-disabled: var(--sanzo-teal-100);
 
   /* Focus */
@@ -24,29 +29,29 @@
   /* Intents (base) */
   --ds-info: var(--sanzo-blue-dark-400);
   --ds-success: var(--sanzo-teal-500);
-  --ds-warning: var(--sanzo-ochre-500);
-  --ds-danger: var(--sanzo-rose-500);
-  --ds-neutral: var(--sanzo-sand-600);
+  --ds-warning: var(--sanzo-ochre-600);
+  --ds-danger: var(--sanzo-rose-600);
+  --ds-neutral: var(--sanzo-sand-800);
 
   /* Intents (states) */
   --ds-info-hover: var(--sanzo-blue-dark-600);
   --ds-info-active: var(--sanzo-blue-dark-700);
-  --ds-info-subtle: var(--sanzo-blue-dark-100);
+  --ds-info-subtle: color-mix(in srgb, var(--sanzo-blue-dark) 18%, #ffffff);
 
   --ds-success-hover: var(--sanzo-teal-900);
   --ds-success-active: var(--sanzo-teal-900);
-  --ds-success-subtle: var(--sanzo-teal-100);
+  --ds-success-subtle: color-mix(in srgb, var(--sanzo-teal) 18%, #ffffff);
 
   --ds-warning-hover: var(--sanzo-ochre-700);
   --ds-warning-active: var(--sanzo-ochre-800);
-  --ds-warning-subtle: var(--sanzo-ochre-100);
+  --ds-warning-subtle: color-mix(in srgb, var(--sanzo-ochre) 18%, #ffffff);
 
   --ds-danger-hover: var(--sanzo-rose-700);
   --ds-danger-active: var(--sanzo-rose-800);
-  --ds-danger-subtle: var(--sanzo-rose-100);
+  --ds-danger-subtle: color-mix(in srgb, var(--sanzo-rose) 18%, #ffffff);
 
-  --ds-neutral-hover: var(--sanzo-sand-800);
-  --ds-neutral-active: var(--sanzo-sand-900);
+  --ds-neutral-hover: var(--sanzo-sand-900);
+  --ds-neutral-active: var(--sanzo-sand-950);
   --ds-neutral-subtle: var(--sanzo-sand-100);
 
   /* Disabled */

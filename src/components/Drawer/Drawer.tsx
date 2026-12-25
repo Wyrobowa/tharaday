@@ -19,6 +19,7 @@ export const Drawer = ({
   isLoading = false,
   className,
   id,
+  'aria-label': ariaLabel,
 }: DrawerProps) => {
   const drawerRef = useFocusTrap<HTMLDivElement>({ isOpen, onClose, isLoading });
   const componentId = useComponentId('drawer', id);
@@ -44,6 +45,8 @@ export const Drawer = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
+        aria-label={title ? undefined : ariaLabel}
+        tabIndex={-1}
       >
         <div className={styles.header}>
           {title && (

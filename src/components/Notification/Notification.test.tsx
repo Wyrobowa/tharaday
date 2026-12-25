@@ -4,9 +4,14 @@ import userEvent from '@testing-library/user-event';
 import { Notification } from './Notification.tsx';
 
 describe('Notification', () => {
-  it('renders with role="alert"', () => {
-    render(<Notification>Something happened</Notification>);
+  it.each(['danger', 'warning'] as const)('interrupts screen readers for %s', (intent) => {
+    render(<Notification intent={intent}>Message</Notification>);
     expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
+
+  it.each(['neutral', 'info', 'success'] as const)('waits its turn for %s', (intent) => {
+    render(<Notification intent={intent}>Message</Notification>);
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
   it('renders children as the message', () => {

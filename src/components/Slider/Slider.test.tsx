@@ -64,11 +64,13 @@ describe('Slider', () => {
     expect(screen.getByLabelText('Price maximum input')).toBeInTheDocument();
   });
 
-  it('shows aria-valuetext on both range inputs when showValue is true', () => {
-    render(<Slider defaultValue={[10, 90]} showValue />);
-    const [start, end] = screen.getAllByRole('slider');
-    expect(start).toHaveAttribute('aria-valuetext', '10 - 90');
-    expect(end).toHaveAttribute('aria-valuetext', '10 - 90');
+  it('names each handle, and leaves its own value to be read', () => {
+    render(<Slider label="Price" defaultValue={[10, 90]} showValue />);
+    expect(screen.getByRole('slider', { name: 'Price minimum' })).toHaveValue('10');
+    expect(screen.getByRole('slider', { name: 'Price maximum' })).toHaveValue('90');
+    expect(screen.getByRole('slider', { name: 'Price minimum' })).not.toHaveAttribute(
+      'aria-valuetext'
+    );
   });
 
   describe('thumb movement', () => {

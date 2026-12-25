@@ -59,11 +59,11 @@ Theme switching uses a `[data-theme='dark']` attribute selector. Six themes: `li
 - **No CSS module class assertions** — surface state via `data-state` attribute instead (e.g. `data-state="visible|hidden"`)
 - Always test keyboard interactions (Escape, Tab, Shift+Tab) and ARIA attributes
 
-Three test projects in vitest config:
+Test projects in vitest config:
 
 - `unit` — jsdom, matches `*.test.{ts,tsx}`
 - `browser` — real Chromium via Playwright, matches `*.browser.test.{ts,tsx}` (CSS token resolution)
-- `storybook` — real Chromium via Playwright, story files
+- `storybook-<theme>` — real Chromium via Playwright, story files, once per theme; accessibility violations fail
 
 ## Code Style
 

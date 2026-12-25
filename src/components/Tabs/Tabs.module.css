@@ -30,7 +30,7 @@
 }
 
 .tabItem:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);
@@ -71,4 +71,15 @@
 
 .tabPanel {
   padding-top: var(--ds-space-4);
+}
+
+/* Transparent borders are drawn in this mode, so mark the active tab explicitly. */
+@media (forced-colors: active) {
+  .tabItem {
+    border-bottom: 0.125rem solid Canvas;
+  }
+
+  .tabItem.active {
+    border-bottom-color: Highlight;
+  }
 }

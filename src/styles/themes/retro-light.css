@@ -15,34 +15,35 @@
   /* Borders */
   --ds-border-1: var(--retro-brown-200);
   --ds-border-2: var(--retro-brown-100);
+  --ds-border-control: var(--retro-brown-400); /* edges of fields and controls: at least 3:1 */
   --ds-border-disabled: var(--retro-brown-200);
 
   /* Focus */
-  --ds-ring: var(--retro-teal-500);
+  --ds-ring: var(--retro-teal-800);
   --ds-ring-offset: var(--ds-surface-0);
 
   /* Intents (base) */
-  --ds-info: var(--retro-teal-500);
-  --ds-success: var(--retro-green-600);
-  --ds-warning: var(--retro-orange-500);
-  --ds-danger: var(--retro-red-600);
+  --ds-info: var(--retro-teal-800);
+  --ds-success: var(--retro-green-700);
+  --ds-warning: var(--retro-orange-800);
+  --ds-danger: var(--retro-red-700);
   --ds-neutral: var(--retro-brown-600);
 
   /* Intents (states) */
-  --ds-info-hover: var(--retro-teal-600);
-  --ds-info-active: var(--retro-teal-700);
+  --ds-info-hover: var(--retro-teal-900);
+  --ds-info-active: var(--retro-teal-950);
   --ds-info-subtle: var(--retro-teal-100);
 
-  --ds-success-hover: var(--retro-green-700);
-  --ds-success-active: var(--retro-green-800);
+  --ds-success-hover: var(--retro-green-800);
+  --ds-success-active: var(--retro-green-900);
   --ds-success-subtle: var(--retro-green-100);
 
-  --ds-warning-hover: var(--retro-orange-600);
-  --ds-warning-active: var(--retro-orange-700);
+  --ds-warning-hover: var(--retro-orange-900);
+  --ds-warning-active: var(--retro-orange-950);
   --ds-warning-subtle: var(--retro-orange-100);
 
-  --ds-danger-hover: var(--retro-red-700);
-  --ds-danger-active: var(--retro-red-800);
+  --ds-danger-hover: var(--retro-red-800);
+  --ds-danger-active: var(--retro-red-900);
   --ds-danger-subtle: var(--retro-red-100);
 
   --ds-neutral-hover: var(--retro-brown-700);

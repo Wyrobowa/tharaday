@@ -13,6 +13,8 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 export interface CardHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   title?: ReactNode;
+  /** Heading level of the title, to fit the page's outline. */
+  titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   subtitle?: ReactNode;
 }
 

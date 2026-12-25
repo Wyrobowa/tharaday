@@ -8,6 +8,8 @@ import { defineConfig, defineProject } from 'vitest/config';
 const dirname =
   typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
+const themes = ['light', 'dark', 'retro-light', 'retro-dark', 'sanzo-152-light', 'sanzo-152-dark'];
+
 export default defineConfig({
   test: {
     projects: [
@@ -44,20 +46,23 @@ export default defineConfig({
           include: ['src/**/*.browser.test.{ts,tsx}'],
         },
       }),
-      // Storybook story tests running in a real browser via Playwright
-      defineProject({
-        plugins: [storybookTest({ configDir: path.join(dirname, '.storybook') })],
-        test: {
-          name: 'storybook',
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright(),
-            instances: [{ browser: 'chromium' }],
+      // Every story in a real browser, once per theme, with accessibility checks
+      ...themes.map((theme) =>
+        defineProject({
+          plugins: [storybookTest({ configDir: path.join(dirname, '.storybook') })],
+          test: {
+            name: `storybook-${theme}`,
+            env: { VITE_STORYBOOK_THEME: theme },
+            browser: {
+              enabled: true,
+              headless: true,
+              provider: playwright(),
+              instances: [{ browser: 'chromium' }],
+            },
+            setupFiles: ['.storybook/vitest.setup.ts'],
           },
-          setupFiles: ['.storybook/vitest.setup.ts'],
-        },
-      }),
+        })
+      ),
     ],
   },
 });

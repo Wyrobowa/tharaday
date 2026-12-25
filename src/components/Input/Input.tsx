@@ -10,6 +10,7 @@ import {
   PlusIcon,
   SearchIcon,
 } from '../../icons/icons.tsx';
+import { mergeIds } from '../../utils/mergeIds.ts';
 import { Button } from '../Button/Button.tsx';
 import styles from './Input.module.css';
 import type { InputProps, InputSize } from './Input.types.ts';
@@ -37,6 +38,7 @@ export const Input = ({
   value,
   defaultValue,
   onChange,
+  'aria-describedby': describedBy,
   ...props
 }: InputProps) => {
   const componentId = useComponentId('input', id);
@@ -157,7 +159,7 @@ export const Input = ({
             type === 'number' && styles.hasStepper,
             (type === 'password' || type === 'search') && styles.hasEnd
           )}
-          aria-describedby={helperId}
+          aria-describedby={mergeIds(describedBy, helperId)}
           aria-invalid={error || undefined}
           disabled={disabled}
           readOnly={readOnly}

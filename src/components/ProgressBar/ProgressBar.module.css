@@ -69,3 +69,13 @@
 .danger .indicator {
   background-color: var(--ds-danger);
 }
+
+@media (forced-colors: active) {
+  .progressRoot {
+    border: 1px solid CanvasText;
+  }
+
+  .wrapper .indicator {
+    background-color: Highlight;
+  }
+}

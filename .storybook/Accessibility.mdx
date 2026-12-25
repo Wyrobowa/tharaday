@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Accessibility" />
+
+# Accessibility
+
+Tharaday aims for WCAG 2.2 level AA. Automated checks can't prove that on their own, so test your finished pages with a keyboard and a screen reader too.
+
+## What the components do
+
+- **Keyboard:** everything that can be clicked can be reached and used from the keyboard, with a visible focus ring.
+- **Screen readers:** controls have a name, a role and a state. Errors and helper text are tied to their field.
+- **Low vision:** text has at least 4.5:1 contrast and field edges at least 3:1, in all six themes. Sizes use `rem`, so they follow the browser's font size.
+- **Motor:** small controls such as checkboxes, stars and remove buttons have a target of at least 24 by 24 pixels.
+- **Motion:** with "reduce motion" on, transitions are off and spinners fade instead of turning.
+- **High contrast:** focus and selection stay visible in Windows contrast themes.
+
+## Keyboard
+
+- **DatePicker:** arrows move by day and week, Home and End to the ends of the week, Page Up and Page Down by month, with Shift by year. Enter chooses, Escape closes.
+- **Dropdown:** arrows move, Home and End jump, a letter jumps to a match, Enter or Space chooses, Escape closes.
+- **Menu:** arrows open it and move, Home and End jump, a letter jumps to a match, Escape closes and returns to the button.
+- **Tabs, SegmentedControl, RadioButton, Rating:** arrows move and choose.
+- **Tree:** up and down move, right opens, left closes, Home and End jump.
+- **Modal and Drawer:** Tab stays inside, Escape closes, focus returns to where it was.
+- **Layouts:** the first Tab shows a link that skips to the main content.
+
+## What you need to do
+
+- Give every field a `label`, or an `aria-label` when there is no room for one.
+- Give a Modal or Drawer a `title`, or an `aria-label`.
+- Give icon-only buttons an `aria-label` that says what they do.
+- Name each `NavBar`, `Tabs`, `Tree` and `Timeline` with `aria-label` when a page has more than one.
+- Keep headings in order: `CardHeader` takes `titleAs`, `Accordion` takes `headingLevel`.
+- Put related RadioButtons and Checkboxes in a `<fieldset>` with a `<legend>`.
+- Write `alt` text for an Avatar that isn't next to the person's name.
+- Say errors in words in `helperText`; `error` alone only changes the color and the state.
+
+## How it is tested
+
+Every story runs in a real browser in all six themes, with [axe](https://github.com/dequelabs/axe-core) checks that fail the build. A separate test measures the contrast of each theme's colors, including hover and pressed states.

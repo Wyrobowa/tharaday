@@ -1,6 +1,7 @@
 import classnames from 'classnames';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { mergeIds } from '../../utils/mergeIds.ts';
 import styles from './Checkbox.module.css';
 import type { CheckboxProps } from './Checkbox.types.ts';
 
@@ -11,6 +12,7 @@ export const Checkbox = ({
   className,
   disabled,
   id,
+  'aria-describedby': describedBy,
   ...props
 }: CheckboxProps) => {
   const componentId = useComponentId('checkbox', id);
@@ -27,7 +29,7 @@ export const Checkbox = ({
           id={componentId}
           disabled={disabled}
           className={styles.input}
-          aria-describedby={helperId}
+          aria-describedby={mergeIds(describedBy, helperId)}
           aria-invalid={error || undefined}
           {...props}
         />

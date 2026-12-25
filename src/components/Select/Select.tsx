@@ -1,6 +1,7 @@
 import classnames from 'classnames';
 
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { mergeIds } from '../../utils/mergeIds.ts';
 import styles from './Select.module.css';
 import type { SelectProps } from './Select.types.ts';
 
@@ -14,6 +15,7 @@ export const Select = ({
   id,
   options,
   children,
+  'aria-describedby': describedBy,
   ...props
 }: SelectProps) => {
   const componentId = useComponentId('select', id);
@@ -29,7 +31,7 @@ export const Select = ({
       <select
         id={componentId}
         className={classnames(styles.selectRoot, styles[size], error && styles.error)}
-        aria-describedby={helperId}
+        aria-describedby={mergeIds(describedBy, helperId)}
         aria-invalid={error || undefined}
         {...props}
       >

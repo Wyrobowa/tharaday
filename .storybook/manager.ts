@@ -8,7 +8,7 @@ addons.setConfig({
     brandUrl: 'https://github.com/Wyrobowa/tharaday',
     brandImage: './tharaday-logo.svg',
     brandTarget: '_blank',
-    colorPrimary: '#637ab3',
-    colorSecondary: '#637ab3',
+    colorPrimary: '#546898',
+    colorSecondary: '#546898',
   }),
 });

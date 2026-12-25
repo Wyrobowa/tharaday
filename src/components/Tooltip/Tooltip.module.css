@@ -13,10 +13,12 @@
   padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-font-size-xs);
   border-radius: var(--ds-radius-sm);
-  white-space: nowrap;
+  width: max-content;
+  max-width: 20rem;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s;
+  visibility: hidden;
+  transition: opacity var(--ds-transition-fast);
 }
 
 .dark {
@@ -33,6 +35,16 @@
 
 .tooltip[data-state='visible'] {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Fills the gap to the trigger, so the pointer can move onto the tooltip (WCAG 1.4.13). */
+.tooltip::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--ds-space-2));
 }
 
 /* Positions */

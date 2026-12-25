@@ -13,6 +13,7 @@ export const Tabs = ({
   className,
   variant = 'line',
   id,
+  'aria-label': ariaLabel,
 }: TabsProps) => {
   const componentId = useComponentId('tabs', id);
   const [uncontrolledActiveId, setUncontrolledActiveId] = useState(
@@ -67,6 +68,7 @@ export const Tabs = ({
     <div id={componentId} className={classnames(styles.root, className)}>
       <div
         role="tablist"
+        aria-label={ariaLabel}
         ref={tabListRef}
         className={classnames(styles.tabList, variant === 'pill' && styles.pillList)}
         onKeyDown={handleKeyDown}
@@ -79,10 +81,11 @@ export const Tabs = ({
           return (
             <button
               key={item.id}
+              type="button"
               role="tab"
               id={`${componentId}-tab-${item.id}`}
               aria-selected={isSelected}
-              aria-controls={`${componentId}-panel-${item.id}`}
+              aria-controls={isSelected ? `${componentId}-panel-${item.id}` : undefined}
               aria-disabled={isDisabled}
               tabIndex={tabIndex}
               disabled={isDisabled}

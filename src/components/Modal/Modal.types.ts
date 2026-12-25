@@ -9,5 +9,7 @@ export interface ModalProps {
   footer?: ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
   isLoading?: boolean;
+  /** Names the dialog for screen readers; needed when there is no `title`. */
+  'aria-label'?: string;
   className?: string;
 }

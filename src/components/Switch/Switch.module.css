@@ -5,6 +5,8 @@
 }
 
 .container {
+  position: relative;
+  min-height: var(--ds-space-6);
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
@@ -19,16 +21,21 @@
 
 .input {
   position: absolute;
+  left: 0;
+  margin: 0;
   opacity: 0;
-  width: 0;
-  height: 0;
+  cursor: inherit;
+  /* As big as the track, so touch screen readers can find it. */
+  width: 2.5rem;
+  height: 1.25rem;
+  z-index: 1;
 }
 
 .track {
   position: relative;
   width: 2.5rem;
   height: 1.25rem;
-  background-color: var(--ds-border-1);
+  background-color: var(--ds-border-control);
   border-radius: var(--ds-radius-full);
   transition: background-color var(--ds-transition-fast);
 }
@@ -38,6 +45,7 @@
 }
 
 .input:focus-visible ~ .track {
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);
@@ -49,7 +57,7 @@
   left: 0.125rem;
   width: 1rem;
   height: 1rem;
-  background-color: white;
+  background-color: var(--ds-surface-0);
   border-radius: var(--ds-radius-full);
   transition: transform var(--ds-transition-fast);
   box-shadow: var(--ds-shadow-sm);
@@ -71,4 +79,27 @@
   font-size: var(--ds-font-size-xs);
   color: var(--ds-text-2);
   margin-left: calc(2.5rem + var(--ds-space-3));
+}
+
+@media (forced-colors: active) {
+  .track {
+    outline: 1px solid ButtonText;
+  }
+
+  .thumb {
+    background-color: ButtonText;
+  }
+
+  .input:checked ~ .track {
+    background-color: Highlight;
+  }
+
+  .input:checked ~ .track .thumb {
+    background-color: HighlightText;
+  }
+
+  .input:focus-visible ~ .track {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }

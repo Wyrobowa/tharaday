@@ -1,16 +1,25 @@
 // Design system styles (foundation -> theme refs -> semantics)
 import '../src/styles/ds.css';
+import './docs.css';
 
 import type { Preview } from '@storybook/react-vite';
 
 const preview: Preview = {
   parameters: {
     a11y: {
-      disable: false,
+      // Fails the Storybook tests, which run every story in every theme.
+      test: 'error',
     },
     options: {
       storySort: {
-        order: ['Introduction', 'Foundations', 'Patterns', 'Components', 'Layouts'],
+        order: [
+          'Introduction',
+          'Accessibility',
+          'Foundations',
+          'Patterns',
+          'Components',
+          'Layouts',
+        ],
       },
     },
     controls: {
@@ -22,7 +31,8 @@ const preview: Preview = {
   },
 
   initialGlobals: {
-    theme: 'light',
+    // Set per theme by the Storybook test projects in vitest.config.ts.
+    theme: import.meta.env.VITE_STORYBOOK_THEME ?? 'light',
   },
 
   globalTypes: {
@@ -53,6 +63,10 @@ const preview: Preview = {
       } else {
         root.dataset.theme = theme;
       }
+
+      // The page around a story belongs to the theme too.
+      document.body.style.backgroundColor = 'var(--ds-surface-0)';
+      document.body.style.color = 'var(--ds-text-1)';
 
       return Story();
     },

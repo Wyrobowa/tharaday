@@ -1,0 +1,5 @@
+/* Examples on docs pages sit on the chosen theme's background, as they do in the canvas. */
+.docs-story {
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
+}

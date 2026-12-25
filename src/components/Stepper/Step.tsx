@@ -4,6 +4,12 @@ import type { ElementType, KeyboardEvent } from 'react';
 import styles from './Step.module.css';
 import type { StepProps } from './Step.types.ts';
 
+/** Said by screen readers; sighted users see the marker. `current` is `aria-current`. */
+const statusText: Partial<Record<StepProps['status'], string>> = {
+  completed: 'completed',
+  error: 'error',
+};
+
 export const Step = ({
   step,
   index,
@@ -50,7 +56,12 @@ export const Step = ({
           {markerContent}
         </span>
         <span className={styles.text}>
-          <span className={styles.label}>{step.label}</span>
+          <span className={styles.label}>
+            {step.label}{' '}
+            {statusText[status] && (
+              <span className={styles.visuallyHidden}>{`(${statusText[status]})`}</span>
+            )}
+          </span>
           {step.description && <span className={styles.description}>{step.description}</span>}
         </span>
       </StepContent>
