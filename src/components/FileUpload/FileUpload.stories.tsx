@@ -28,7 +28,7 @@ Checks here are for the user's sake only — always validate uploads on the serv
   },
   decorators: [
     (Story) => (
-      <div style={{ width: '24rem' }}>
+      <div style={{ width: '24rem', maxWidth: '100%' }}>
         <Story />
       </div>
     ),

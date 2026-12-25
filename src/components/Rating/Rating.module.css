@@ -73,8 +73,11 @@
 }
 
 @media (forced-colors: active) {
-  .empty {
-    color: GrayText;
+  /* Outlined, so the score doesn't depend on telling two system colors apart. */
+  .star .empty {
+    fill: none;
+    stroke: CanvasText;
+    stroke-width: 1.5;
   }
 
   .fill {

@@ -79,7 +79,7 @@ export const FullWidth: Story = {
   args: { fullWidth: true },
   decorators: [
     (Story) => (
-      <div style={{ width: '24rem' }}>
+      <div style={{ width: '24rem', maxWidth: '100%' }}>
         <Story />
       </div>
     ),

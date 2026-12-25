@@ -75,18 +75,12 @@
   font-size: var(--stepper-font-size);
   font-weight: var(--ds-font-weight-medium);
   color: var(--ds-text-1);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .description {
   font-size: var(--stepper-description-size);
   color: var(--ds-text-2);
   line-height: var(--ds-line-height-tight);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .connector {
@@ -168,4 +162,15 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* No room side by side: steps stack instead of being cut off. */
+@media (max-width: 40rem) {
+  [data-orientation='horizontal'] .step {
+    flex: none;
+  }
+
+  [data-orientation='horizontal'] .connector {
+    display: none;
+  }
 }

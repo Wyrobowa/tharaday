@@ -9,8 +9,9 @@
   margin: 0 auto;
   padding: 0 var(--ds-space-4);
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
-  height: var(--ds-space-16);
+  min-height: var(--ds-space-16);
 }
 
 .leftSection {
@@ -27,6 +28,7 @@
 
 .navList {
   display: flex;
+  flex-wrap: wrap;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -43,6 +45,7 @@
   align-items: center;
   gap: var(--ds-space-2);
   height: 100%;
+  min-height: var(--ds-space-10);
   padding: 0 var(--ds-space-2);
   color: var(--ds-text-2);
   text-decoration: none;
@@ -99,7 +102,7 @@
 }
 
 .vertical .container {
-  flex-direction: column;
+  flex-flow: column nowrap;
   height: 100%;
   min-height: 100%;
   padding: var(--ds-space-4) var(--ds-space-3);
@@ -117,7 +120,7 @@
 }
 
 .vertical .navList {
-  flex-direction: column;
+  flex-flow: column nowrap;
   gap: var(--ds-space-1);
 }
 
@@ -128,6 +131,7 @@
 .vertical .navLink {
   width: 100%;
   height: auto;
+  min-height: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
   border-bottom: none;
   border-radius: var(--ds-radius-sm);

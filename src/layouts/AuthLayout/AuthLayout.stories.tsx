@@ -80,7 +80,11 @@ export const SignUp: Story = {
         gap={6}
         onSubmit={(e) => e.preventDefault()}
       >
-        <Box display="grid" gridTemplateColumns="1fr 1fr" gap={4}>
+        <Box
+          display="grid"
+          gridTemplateColumns="repeat(auto-fit, minmax(min(9rem, 100%), 1fr))"
+          gap={4}
+        >
           <Input label="First Name" placeholder="Jane" required />
           <Input label="Last Name" placeholder="Doe" required />
         </Box>

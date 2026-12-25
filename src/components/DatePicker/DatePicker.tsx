@@ -3,6 +3,7 @@ import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 
 import { useClickOutside } from '../../hooks/useClickOutside.ts';
 import { useComponentId } from '../../hooks/useComponentId.ts';
+import { useKeepInView } from '../../hooks/useKeepInView.ts';
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons/icons.tsx';
 import { mergeIds } from '../../utils/mergeIds.ts';
 import styles from './DatePicker.module.css';
@@ -64,6 +65,7 @@ export const DatePicker = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const calendarRef = useRef<HTMLDivElement>(null);
   const focusDay = useRef(false);
   const componentId = useComponentId('datepicker', id);
   const inputId = `${componentId}-input`;
@@ -97,6 +99,7 @@ export const DatePicker = ({
   };
 
   useClickOutside(rootRef, close, isOpen);
+  useKeepInView(calendarRef, isOpen);
 
   // After opening, or moving with the keyboard, focus follows the active day.
   useEffect(() => {
@@ -193,6 +196,7 @@ export const DatePicker = ({
 
       {isOpen && (
         <div
+          ref={calendarRef}
           id={calendarId}
           role="dialog"
           aria-label="Date picker calendar"

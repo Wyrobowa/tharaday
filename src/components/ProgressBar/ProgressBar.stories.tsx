@@ -41,7 +41,7 @@ export const Intents: Story = {
     value: 50,
   },
   render: (args) => (
-    <Box display="flex" flexDirection="column" gap={4} width="300px">
+    <Box display="flex" flexDirection="column" gap={4} width="300px" maxWidth="100%">
       <ProgressBar {...args} intent="info" label="Info" value={25} showLabel />
       <ProgressBar {...args} intent="success" label="Success" value={50} showLabel />
       <ProgressBar {...args} intent="warning" label="Warning" value={75} showLabel />
@@ -55,7 +55,7 @@ export const Sizes: Story = {
     value: 50,
   },
   render: (args) => (
-    <Box display="flex" flexDirection="column" gap={4} width="300px">
+    <Box display="flex" flexDirection="column" gap={4} width="300px" maxWidth="100%">
       <ProgressBar {...args} size="sm" label="Small" value={40} />
       <ProgressBar {...args} size="md" label="Medium" value={60} />
       <ProgressBar {...args} size="lg" label="Large" value={80} />
@@ -68,7 +68,7 @@ export const All: Story = {
     value: 60,
   },
   render: (args) => (
-    <Box display="flex" flexDirection="column" gap={8} width="400px">
+    <Box display="flex" flexDirection="column" gap={8} width="400px" maxWidth="100%">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Box key={size} display="flex" flexDirection="column" gap={4}>
           <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>

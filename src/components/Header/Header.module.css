@@ -76,4 +76,8 @@
   .actions {
     flex-wrap: wrap;
   }
+
+  .welcome {
+    white-space: normal;
+  }
 }

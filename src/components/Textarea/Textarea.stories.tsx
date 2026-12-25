@@ -74,7 +74,7 @@ export const Large: Story = {
 
 export const Gallery: Story = {
   render: () => (
-    <Box display="flex" flexDirection="column" gap={8} width="400px">
+    <Box display="flex" flexDirection="column" gap={8} width="400px" maxWidth="100%">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Box key={size} display="flex" flexDirection="column" gap={4}>
           <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>

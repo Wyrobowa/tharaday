@@ -271,11 +271,12 @@ describe('Dropdown', () => {
     });
   });
 
-  it('is named by aria-label, or by the placeholder without one', () => {
+  it('is named by aria-label, or by the placeholder without one', async () => {
     const { rerender } = render(<Dropdown options={options} placeholder="Pick a fruit" />);
     expect(screen.getByRole('combobox', { name: 'Pick a fruit' })).toBeInTheDocument();
     rerender(<Dropdown options={options} aria-label="Fruit" />);
-    expect(screen.getByRole('combobox', { name: 'Fruit' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('combobox', { name: 'Fruit' }));
+    expect(screen.getByRole('listbox', { name: 'Fruit' })).toBeInTheDocument();
   });
 
   it('jumps to an option by its first letter', async () => {
