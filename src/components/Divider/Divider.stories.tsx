@@ -8,6 +8,7 @@ const meta = {
   title: 'Components/Divider',
   component: Divider,
   tags: ['autodocs'],
+  parameters: { docs: { description: { component: 'A thin line between groups of content.' } } },
   args: {
     orientation: 'horizontal',
   },

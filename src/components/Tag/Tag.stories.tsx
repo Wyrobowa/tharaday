@@ -7,7 +7,15 @@ const meta = {
   title: 'Components/Tag',
   component: Tag,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A small label that can be clicked or removed, such as a chosen filter. For a plain status, use [Badge](?path=/docs/components-badge--docs).',
+      },
+    },
+  },
   argTypes: {
     intent: { control: 'select', options: ['neutral', 'success', 'warning', 'danger', 'info'] },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },

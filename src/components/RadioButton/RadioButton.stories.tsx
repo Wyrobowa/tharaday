@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Picks one option from a few that are all visible. Give the buttons in a group the same `name`. For many options, use [Select](?path=/docs/components-select--docs).',
+      },
+    },
   },
   argTypes: {
     size: {

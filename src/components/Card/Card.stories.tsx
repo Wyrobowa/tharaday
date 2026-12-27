@@ -10,6 +10,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Groups related content in a box. Build it from `CardHeader`, `CardContent` and `CardFooter`; each one is optional.',
+      },
+    },
   },
   argTypes: {
     padding: {

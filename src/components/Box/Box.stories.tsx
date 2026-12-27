@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/Box',
   component: Box,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A building block for layout: spacing, flex, grid, backgrounds and borders, all from the design tokens.',
+      },
+    },
+  },
   argTypes: {
     display: {
       control: 'select',

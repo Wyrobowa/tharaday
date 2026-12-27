@@ -7,6 +7,14 @@ const meta = {
   title: 'Components/Text',
   component: Text,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Headings and text in the styles of the design system. The variant also picks the right HTML element; change it with `as`.',
+      },
+    },
+  },
   argTypes: {
     variant: {
       control: 'select',

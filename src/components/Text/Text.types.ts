@@ -10,12 +10,20 @@ export type FontWeight = 'regular' | 'medium' | 'bold';
 export type TextColor = 'main' | 'subtle' | 'on-brand' | 'danger' | 'success' | 'warning' | 'info';
 
 export interface TextProps extends HTMLAttributes<HTMLElement>, SpacingProps {
+  /** Extra class for the text. */
   className?: string;
+  /** The text. */
   children: ReactNode;
+  /** Text style. It also picks the HTML element, e.g. `h2` or `p`. */
   variant?: TextVariant;
+  /** HTML element to use instead, when the look and the heading level differ. */
   as?: ElementType;
+  /** Lines up the text. */
   align?: TextAlign;
+  /** How bold it is. */
   weight?: FontWeight;
+  /** Text color from the theme. */
   color?: TextColor;
+  /** Keeps the text on one line. */
   noWrap?: boolean;
 }

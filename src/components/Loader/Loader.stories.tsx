@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A spinner for short waits. When you know how much is done, use [ProgressBar](?path=/docs/components-progressbar--docs); when you know the shape of the content, use [Skeleton](?path=/docs/components-skeleton--docs).',
+      },
+    },
   },
   argTypes: {
     size: {

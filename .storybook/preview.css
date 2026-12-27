@@ -10,3 +10,22 @@
   max-width: 100%;
   box-sizing: border-box;
 }
+
+/* Props tables are wider than a phone, so they scroll instead of the whole page. */
+:has(> .docblock-argstable) {
+  overflow-x: auto;
+}
+
+/* Storybook's own colors for these are too pale on the tinted light themes. */
+.sbdocs.sbdocs-content .token.attr-name {
+  color: var(--ds-danger);
+}
+
+.sbdocs.sbdocs-content .token.class-name {
+  color: var(--ds-info);
+}
+
+/* The unchosen side of the true/false control is half transparent, which is too pale to read. */
+.sbdocs.sbdocs-content .docblock-argstable label span[aria-hidden='true'] {
+  color: var(--ds-text-2);
+}

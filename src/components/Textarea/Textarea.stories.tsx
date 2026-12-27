@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A field for several lines of text. For one line, use [Input](?path=/docs/components-input--docs).',
+      },
+    },
   },
   argTypes: {
     size: {

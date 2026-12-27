@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          "Picks one option from a list, using the browser's own menu. For searching, picking several, or options with descriptions, use [Dropdown](?path=/docs/components-dropdown--docs).",
+      },
+    },
   },
   argTypes: {
     size: {

@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Gray shapes in place of content that is still loading, so the page does not jump. Screen readers skip them.',
+      },
+    },
   },
 } satisfies Meta<typeof Skeleton>;
 

@@ -38,7 +38,7 @@ const logo = (
 export const ProfileSettings: Story = {
   args: {
     header: (
-      <Header logo={logo} title="DS Creator" user={{ name: 'Design Creator' }} onLogout={fn()} />
+      <Header logo={logo} title="Tharaday" user={{ name: 'Design Creator' }} onLogout={fn()} />
     ),
     breadcrumbs: (
       <Breadcrumbs>

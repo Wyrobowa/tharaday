@@ -7,7 +7,15 @@ const meta = {
   title: 'Components/DatePicker',
   component: DatePicker,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Picks one date from a calendar. In the calendar, arrow keys move by day and week, Page Up and Page Down by month, and with Shift by year.',
+      },
+    },
+  },
 } satisfies Meta<typeof DatePicker>;
 
 export default meta;

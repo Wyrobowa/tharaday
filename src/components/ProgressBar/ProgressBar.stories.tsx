@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Shows how much of a task is done. When you cannot tell, use [Loader](?path=/docs/components-loader--docs).',
+      },
+    },
   },
   argTypes: {
     value: {

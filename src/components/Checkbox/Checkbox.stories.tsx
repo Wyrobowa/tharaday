@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Turns an option on or off, or picks several from a list. For a setting that applies right away, use [Switch](?path=/docs/components-switch--docs).',
+      },
+    },
   },
 } satisfies Meta<typeof Checkbox>;
 

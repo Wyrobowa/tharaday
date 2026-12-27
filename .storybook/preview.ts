@@ -4,12 +4,16 @@ import './preview.css';
 
 import type { Preview } from '@storybook/react-vite';
 
+import { applyTheme } from './theme.ts';
+import { ThemedDocsContainer } from './ThemedDocsContainer.tsx';
+
 const preview: Preview = {
   parameters: {
     a11y: {
       // Fails the Storybook tests, which run every story in every theme.
       test: 'error',
     },
+    docs: { container: ThemedDocsContainer },
     options: {
       storySort: {
         order: [
@@ -54,15 +58,7 @@ const preview: Preview = {
 
   decorators: [
     (Story, context) => {
-      const theme = context.globals.theme as
-        'light' | 'dark' | 'retro-light' | 'retro-dark' | 'sanzo-152-light' | 'sanzo-152-dark';
-      const root = document.documentElement;
-
-      if (theme === 'light') {
-        delete root.dataset.theme;
-      } else {
-        root.dataset.theme = theme;
-      }
+      applyTheme(context.globals.theme);
 
       // The page around a story belongs to the theme too.
       document.body.style.backgroundColor = 'var(--ds-surface-0)';

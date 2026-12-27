@@ -10,6 +10,12 @@ const meta = {
   component: Button,
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Starts an action, such as saving or opening a dialog. Use one `solid` button for the main action. To go to another page, use [Link](?path=/docs/components-link--docs).',
+      },
+    },
   },
   tags: ['autodocs'],
   args: { onClick: fn() },

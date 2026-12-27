@@ -9,6 +9,11 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component: 'Moves between the pages of a long list. Pass the number of pages in `count`.',
+      },
+    },
   },
 } satisfies Meta<typeof Pagination>;
 

@@ -8,6 +8,14 @@ const meta: Meta<typeof Accordion> = {
   title: 'Components/Accordion',
   component: Accordion,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Sections that open and close, to keep long content short. Use it when people need only some of the content at a time.',
+      },
+    },
+  },
 };
 
 export default meta;

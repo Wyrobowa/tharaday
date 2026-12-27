@@ -8,6 +8,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Shows where the page sits in the site, with links back up. Put a `BreadcrumbItem` for each level inside, and mark the last one with `isCurrent`.',
+      },
+    },
   },
 } satisfies Meta<typeof Breadcrumbs>;
 

@@ -10,6 +10,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
+    docs: {
+      description: {
+        component:
+          'Rows and columns of data. Build it from `TableHeader`, `TableBody`, `TableRow`, `TableHead` and `TableCell`. On small screens it scrolls sideways.',
+      },
+    },
   },
   argTypes: {
     striped: { control: 'boolean' },

@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A small label for a status or a count. It cannot be clicked or removed; for that, use [Tag](?path=/docs/components-tag--docs).',
+      },
+    },
   },
   argTypes: {
     intent: {
