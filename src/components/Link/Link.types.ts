@@ -3,6 +3,7 @@ import type { AnchorHTMLAttributes, ElementType, ReactNode } from 'react';
 export type LinkVariant = 'inline' | 'standalone';
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  /** Text of the link. */
   children: ReactNode;
   /** `inline` is underlined, for links inside text; `standalone` is underlined on hover. */
   variant?: LinkVariant;

@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A picture of a person. Without a picture, it shows their initials, and without a name, a general icon.',
+      },
+    },
   },
 } satisfies Meta<typeof Avatar>;
 

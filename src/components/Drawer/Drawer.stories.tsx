@@ -8,7 +8,15 @@ const meta = {
   title: 'Components/Drawer',
   component: Drawer,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A panel that slides in from an edge of the screen, for details or a longer form. It keeps keyboard focus inside until it closes. For a short question, use [Modal](?path=/docs/components-modal--docs).',
+      },
+    },
+  },
   argTypes: {
     placement: { control: 'select', options: ['left', 'right', 'top', 'bottom'] },
     size: { control: 'select', options: ['sm', 'md', 'lg', 'xl', 'full'] },

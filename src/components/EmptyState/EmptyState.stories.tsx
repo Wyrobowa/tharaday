@@ -14,7 +14,15 @@ const meta = {
   title: 'Components/EmptyState',
   component: EmptyState,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Fills the space when there is nothing to show yet. Say what is missing and offer a next step.',
+      },
+    },
+  },
   argTypes: {
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
   },

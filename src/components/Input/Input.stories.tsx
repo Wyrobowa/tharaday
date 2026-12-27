@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A field for one line of text. The `password`, `search` and `number` types add their own buttons: show, clear, and plus and minus.',
+      },
+    },
   },
   argTypes: {
     size: {

@@ -10,6 +10,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A message that stays on the page until it is closed or no longer true. For one that goes away by itself, use [Toast](?path=/docs/components-toast--docs).',
+      },
+    },
   },
   argTypes: {
     intent: {

@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component: `
-A dialog overlay that traps focus while open and restores it to the trigger element on close. Renders into the normal DOM tree (no portal) and is controlled via \`isOpen\` + \`onClose\`.
+A dialog overlay that traps focus while open and restores it to the trigger element on close. Renders at the end of \`body\` (a portal) and is controlled via \`isOpen\` + \`onClose\`.
 
 **Usage**
 Always provide a \`title\` — it is wired to \`aria-labelledby\` on the dialog element. Pass action buttons via the \`footer\` prop to keep them visually anchored to the bottom.

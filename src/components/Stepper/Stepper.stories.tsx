@@ -10,6 +10,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Shows the steps of a task and which one the person is on. For things that already happened, use [Timeline](?path=/docs/components-timeline--docs).',
+      },
+    },
   },
 } satisfies Meta<typeof Stepper>;
 

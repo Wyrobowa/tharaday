@@ -1,18 +1,22 @@
 import type { ReactNode } from 'react';
 
 export interface NavBarItem {
+  /** Identifies the item, e.g. for `activeId`. */
   id: string;
+  /** What the item says. */
   label: ReactNode;
   /** Renders the item as a link instead of a button. */
   href?: string;
   /** Shown before the label; handy in a vertical sidebar. */
   icon?: ReactNode;
+  /** Shows the item, but it cannot be used. */
   disabled?: boolean;
 }
 
 export type NavBarOrientation = 'horizontal' | 'vertical';
 
 export interface NavBarProps {
+  /** Id of the nav element. */
   id?: string;
   /**
    * The list of navigation items

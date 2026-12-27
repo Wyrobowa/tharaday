@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Turns a setting on or off right away. In a form that is saved later, use [Checkbox](?path=/docs/components-checkbox--docs).',
+      },
+    },
   },
 } satisfies Meta<typeof Switch>;
 

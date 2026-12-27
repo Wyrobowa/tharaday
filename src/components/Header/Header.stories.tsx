@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
+    docs: {
+      description: {
+        component:
+          "The top bar of an app: its logo, its name, and signing in or out. For links to the app's sections, use [NavBar](?path=/docs/components-navbar--docs).",
+      },
+    },
   },
   args: {
     onLogin: fn(),

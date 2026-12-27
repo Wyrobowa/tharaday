@@ -9,7 +9,15 @@ const meta = {
   title: 'Components/Popover',
   component: Popover,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Extra content that opens next to a button when it is clicked. Escape or a click outside closes it. For a list of actions, use [Menu](?path=/docs/components-menu--docs); for a short hint, use [Tooltip](?path=/docs/components-tooltip--docs).',
+      },
+    },
+  },
   argTypes: {
     placement: {
       control: 'select',

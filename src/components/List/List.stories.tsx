@@ -6,6 +6,13 @@ const meta = {
   title: 'Components/List',
   component: List,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: 'A bulleted, numbered or plain list. Put a `ListItem` inside for each entry.',
+      },
+    },
+  },
   argTypes: {
     variant: {
       control: 'select',

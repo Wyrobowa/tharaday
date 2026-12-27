@@ -9,6 +9,12 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Picks a number, or a range with two handles, by dragging or with the arrow keys. When people need an exact number, add `showInputs`.',
+      },
+    },
   },
   argTypes: {
     size: {
