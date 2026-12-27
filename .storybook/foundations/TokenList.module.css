@@ -1,0 +1,72 @@
+.grid,
+.rows {
+  display: grid;
+  gap: var(--ds-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-3);
+  font-size: var(--ds-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-family: var(--ds-font-family-mono);
+}
+
+.value {
+  color: var(--ds-text-2);
+}
+
+.swatch {
+  height: var(--ds-space-16);
+  border: var(--ds-border-width) solid var(--ds-border-control);
+  border-radius: var(--ds-radius-sm);
+  /* Swatches are the content here, so keep them in high contrast mode. */
+  forced-color-adjust: none;
+}
+
+.bar {
+  max-width: 100%;
+  height: var(--ds-space-4);
+  background-color: var(--ds-info);
+  forced-color-adjust: none;
+}
+
+.track {
+  position: relative;
+  height: var(--ds-space-8);
+  border-radius: var(--ds-radius-sm);
+  background-color: var(--ds-surface-2);
+}
+
+.mover {
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--ds-space-8);
+  height: 100%;
+  border-radius: var(--ds-radius-sm);
+  background-color: var(--ds-info);
+  forced-color-adjust: none;
+}
+
+.moved {
+  inset-inline-start: calc(100% - var(--ds-space-8));
+}
