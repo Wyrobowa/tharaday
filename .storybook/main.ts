@@ -5,6 +5,7 @@ const config: StorybookConfig = {
     './Introduction.mdx',
     './Accessibility.mdx',
     './LoadingPatterns.mdx',
+    './foundations/*.stories.tsx',
     '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)',
   ],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],

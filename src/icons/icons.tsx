@@ -111,3 +111,56 @@ export const StarIcon = createIcon(
   <path d="M12 2.5L14.9 8.6L21.5 9.4L16.6 14L17.9 20.6L12 17.3L6.1 20.6L7.4 14L2.5 9.4L9.1 8.6L12 2.5Z" />,
   true
 );
+export const TrashIcon = createIcon(
+  'TrashIcon',
+  <path d="M4 6H20M9 6V4C9 3.4 9.4 3 10 3H14C14.6 3 15 3.4 15 4V6M6 6L7 20C7 20.6 7.4 21 8 21H16C16.6 21 17 20.6 17 20L18 6M10 10.5V16.5M14 10.5V16.5" />
+);
+export const EditIcon = createIcon(
+  'EditIcon',
+  <path d="M4 20L5 15.5L16 4.5C16.8 3.7 18.1 3.7 18.9 4.5L19.5 5.1C20.3 5.9 20.3 7.2 19.5 8L8.5 19L4 20ZM14 6.5L17.5 10" />
+);
+export const SaveIcon = createIcon(
+  'SaveIcon',
+  <path d="M5 4H16L20 8V19C20 19.6 19.6 20 19 20H5C4.4 20 4 19.6 4 19V5C4 4.4 4.4 4 5 4ZM8 4V8.5H15V4M7.5 20V13.5H16.5V20" />
+);
+export const DownloadIcon = createIcon(
+  'DownloadIcon',
+  <path d="M12 4V15M7 10L12 15L17 10M4 15V19C4 19.6 4.4 20 5 20H19C19.6 20 20 19.6 20 19V15" />
+);
+export const ArrowLeftIcon = createIcon(
+  'ArrowLeftIcon',
+  <path d="M20 12H4M10.5 5.5L4 12L10.5 18.5" />
+);
+export const ArrowRightIcon = createIcon(
+  'ArrowRightIcon',
+  <path d="M4 12H20M13.5 5.5L20 12L13.5 18.5" />
+);
+export const InfoIcon = createIcon(
+  'InfoIcon',
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11V16.5M12 7.5V7.51" />
+  </>
+);
+export const SuccessIcon = createIcon(
+  'SuccessIcon',
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M8 12.5L11 15.5L16 9.5" />
+  </>
+);
+export const WarningIcon = createIcon(
+  'WarningIcon',
+  <path d="M12 3.5L2.5 20H21.5L12 3.5ZM12 10V14.5M12 17.2V17.21" />
+);
+export const ErrorIcon = createIcon(
+  'ErrorIcon',
+  <path d="M8.3 3H15.7L21 8.3V15.7L15.7 21H8.3L3 15.7V8.3L8.3 3ZM12 7.5V13M12 16.4V16.41" />
+);
+export const UserIcon = createIcon(
+  'UserIcon',
+  <>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 20.5C4 16.5 7.6 14.5 12 14.5C16.4 14.5 20 16.5 20 20.5" />
+  </>
+);

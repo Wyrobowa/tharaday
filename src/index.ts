@@ -192,6 +192,8 @@ export { useToast } from './hooks/useToast.ts';
 
 // icons
 export {
+  ArrowLeftIcon,
+  ArrowRightIcon,
   CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
@@ -200,17 +202,26 @@ export {
   ChevronUpIcon,
   ClockIcon,
   CloseIcon,
+  DownloadIcon,
+  EditIcon,
+  ErrorIcon,
   ExternalLinkIcon,
   EyeIcon,
   EyeOffIcon,
   FileIcon,
+  InfoIcon,
   MenuIcon,
   MinusIcon,
   MoreHorizontalIcon,
   PlusIcon,
+  SaveIcon,
   SearchIcon,
   StarIcon,
+  SuccessIcon,
+  TrashIcon,
   UploadIcon,
+  UserIcon,
+  WarningIcon,
 } from './icons/icons.tsx';
 export type { IconProps } from './icons/icons.types.ts';
 
