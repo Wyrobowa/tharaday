@@ -1,5 +1,16 @@
 # Changelog
 
+# [0.10.0](https://github.com/Wyrobowa/tharaday/compare/v0.9.0...v0.10.0) (2026-12-28)
+
+### Bug Fixes
+
+* fit small screens and high zoom, and restore Accordion sizes ([e27315f](https://github.com/Wyrobowa/tharaday/commit/e27315f46dbb76f9f60a3c0d7d7fa7646592fda2))
+
+### Features
+
+* 11 new icons and Foundations pages for the design tokens ([fc7087f](https://github.com/Wyrobowa/tharaday/commit/fc7087f57187c8a20d85349216c3bcd1cc507117))
+* make every component and theme accessible, and enforce it in tests ([d3278aa](https://github.com/Wyrobowa/tharaday/commit/d3278aa7a71e110bcce7b22d29133709dded5825))
+
 # [0.9.0](https://github.com/Wyrobowa/tharaday/compare/v0.8.13...v0.9.0) (2026-12-22)
 
 ### Features
